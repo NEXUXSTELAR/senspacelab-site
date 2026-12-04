@@ -1,0 +1,185 @@
+/* GaindéLab v7 — design tokens « Calcaire et nuit d'orbite ».
+ * Source of truth: docs/DESIGN.md §2 (plan docs/11_refonte_v7.md §2). Contrasts and OKLab distances are
+ * recomputed by tests/unit/tokens.test.js from the hex values below: change a value, run `npm test`.
+ * Fonts are self-hosted (file:// offline): Newsreader (story), IBM Plex Sans (tool), IBM Plex Mono (figures).
+ */
+
+/* ---------------------------------------------------------------- fonts */
+@font-face { font-family: 'Newsreader'; src: url('../fonts/newsreader-latin-opsz-normal.woff2') format('woff2-variations'), url('../fonts/newsreader-latin-opsz-normal.woff2') format('woff2'); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plex Sans'; src: url('../fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plex Sans'; src: url('../fonts/ibm-plex-sans-latin-ext-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plex Sans'; src: url('../fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plex Sans'; src: url('../fonts/ibm-plex-sans-latin-ext-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plex Sans'; src: url('../fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plex Sans'; src: url('../fonts/ibm-plex-sans-latin-ext-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plex Sans'; src: url('../fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plex Sans'; src: url('../fonts/ibm-plex-sans-latin-ext-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plex Sans'; src: url('../fonts/ibm-plex-sans-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Plex Mono'; src: url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plex Mono'; src: url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+:root {
+  color-scheme: light;
+
+  /* ---------------------------------------------------------- light interface (§2.2) */
+  --bg: #F3F2EE;            /* limestone page */
+  --surface: #FFFFFF;       /* fixed bar, panels, inspector */
+  --surface-2: #EAE8E2;     /* recessed zone, hovered row */
+  --sand: #E9E2D3;          /* ONLY impact sections and steps */
+  --line: #DAD7CF;          /* decorative rules, never the only cue of a control */
+  --line-strong: #8F8B80;   /* field and control borders (never on sand: use --ink-3) */
+  --ink: #111418;           /* text, strong strokes, status Real */
+  --ink-2: #454A52;         /* secondary text */
+  --ink-3: #5E636B;         /* captions, 13 px minimum */
+  --accent: #1D377B;        /* control blue: links, focus, primary button */
+  --accent-hover: #15295E;
+  --accent-tint: #E9EDF7;   /* selected row, current item */
+  --on-accent: #FFFFFF;
+  --ok: #2F6B3A;            /* verdict "holds" */
+  --warn: #7F5F00;          /* verdict "limit" (never for Announced) */
+  --ko: #A51D2B;            /* verdict "fails", error */
+  --imagined: #6A3FB5;      /* status Projet imaginé */
+  --mine: #8F410E;          /* laterite: yours, now (time cursor, current step, your mission) + Atelier tab */
+  --sun: #FFC629;           /* reserved for the Sun */
+  --ok-tint: #E9F1EA; --warn-tint: #F6EFD9; --ko-tint: #F8E6E7; --imagined-tint: #F1ECFA; --mine-tint: #FEF0E9;
+
+  /* the five software spaces (pass C1 « couleur », DESIGN.md §2): they say WHERE you are — tab trait, rail, slider,
+   * pressed segment, toolbar band, section mark (couleurs.css). Never a status. Trait = text-safe (>= 4.5:1 on bg,
+   * surface, surface-2, its tint and its wash); tint = selected row; wash = the very light band of the space. */
+  --sp-cours: #2D5A9D;     --sp-cours-tint: #ECF4FF;     --sp-cours-night: #8BB9FD;     --sp-cours-wash: #F2F6FB;
+  --sp-sims: #006D78;      --sp-sims-tint: #E6F7FA;      --sp-sims-night: #4FCBDB;      --sp-sims-wash: #F0F7F8;
+  --sp-atelier: #8F410E;   --sp-atelier-tint: #FEF0E9;   --sp-atelier-night: #F4917A;   --sp-atelier-wash: #FBF4F1;
+  --sp-missions: #853C70;  --sp-missions-tint: #FCEFF7;  --sp-missions-night: #E79BCE;  --sp-missions-wash: #FAF4F7;
+  --sp-observer: #484E13;  --sp-observer-tint: #EFF3DC;  --sp-observer-wash: #F5F6F0;   /* vert sahel, dark: >= 0.08 OKLab from --ok and --warn */
+  --tint: var(--ink);      /* current space trait; set by [data-space] below */
+  --tint-soft: var(--surface-2);
+  --wash: var(--surface);  /* current space band; neutral pages keep white */
+
+  /* category dots (pass C1): mission sectors, lesson strands, simulation themes. Mid tones, NEVER text, never alone
+   * (always next to their written label), >= 3:1 on white and bg, >= 0.08 OKLab from every status colour. */
+  --cat-ciel: #7267B6;      /* sky: Échelles et ciel, Le ciel ; sector Formation */
+  --cat-fleuve: #3481B6;    /* river: Orbites ; sector Eau */
+  --cat-ocean: #3396A0;     /* ocean: Communications, Signaux ; sector Côte */
+  --cat-mangrove: #3E8562;  /* mangrove: sector Pêche */
+  --cat-sahel: #779243;     /* sahel green: Observation de la Terre ; sector Agriculture */
+  --cat-ocre: #B17F21;      /* ochre: Énergie et thermique ; sector Climat */
+  --cat-terre: #B86838;     /* red earth: Lancement, Énergie et fusées */
+  --cat-bissap: #B45971;    /* bissap: sector Santé */
+  --cat-ardoise: #5C6B7A;   /* slate: Bord et données ; sector Sécurité */
+  --cat-banco: #9A816A;     /* banco: Système et opérations ; sector Ville */
+
+  /* ---------------------------------------------------------- night scene ([data-surface="night"]) */
+  --night: #0A0D14;
+  --night-2: #121722;
+  --night-line: #2A3446;
+  --n-text: #ECEAE4;
+  --n-text-2: #A7ADB8;
+  --n-accent: #7FB2FF;     /* plan: #9AA8FF, moved: only 0.044 OKLab from imagined */
+  --n-real: #6FD3E8;
+  --n-announced: #F0B54A;   /* amber exists only at night */
+  --n-imagined: #C59BFF;   /* plan: #B9A2FF (see n-accent) */
+  --n-mine: #F4917A;       /* plan: #F1A278, moved: only 0.077 OKLab from announced amber */
+
+  /* graphite variant of the bar (A/B capture for the owner, question 5) */
+  --chrome: #111418; --chrome-text: #ECEAE4; --chrome-text-2: #A7ADB8;
+
+  /* ---------------------------------------------------------- type (§2.4, §2.5) */
+  --f-serif: 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --f-sans: 'Plex Sans', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --f-mono: 'Plex Mono', Consolas, ui-monospace, 'SFMono-Regular', monospace;
+  --t-hero: 64px;     --lh-hero: 68px;      /* home h1 */
+  --t-page: 44px;     --lh-page: 50px;      /* page, sheet, lesson title */
+  --t-section: 30px;  --lh-section: 36px;
+  --t-story: 21px;    --lh-story: 32px;     /* story text, editorial lead */
+  --t-lead: 20px;     --lh-lead: 30px;      /* home lead */
+  --t-panel: 15px;    --lh-panel: 20px;     /* panel title (600) */
+  --t-body: 16px;     --lh-body: 26px;
+  --t-lesson: 17px;   --lh-lesson: 28px;
+  --t-dense: 14px;    --lh-dense: 20px;
+  --t-small: 13px;    --lh-small: 18px;     /* caption, --ink-3 */
+  --t-mono: 13px;
+
+  /* ---------------------------------------------------------- space, radii, rules, shadow (§2.6) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 120px;
+  --r-sm: 4px;      /* fields, labels */
+  --r: 8px;         /* buttons, menus, blocks */
+  --r-lg: 12px;     /* palette, peek, home Atelier window */
+  --r-scene: 0;     /* scenes and real images are documents */
+  --shadow-float: 0 1px 2px rgb(17 20 24 / .08), 0 8px 24px rgb(17 20 24 / .10);   /* the only shadow: what floats */
+  --margin-page: 80px; --gutter: 24px;
+
+  /* software grid (§2.6) */
+  --bar-h: 56px; --toolbar-h: 44px; --rail-w: 240px; --rail-w-folded: 56px; --inspector-w: 320px; --timeline-h: 160px; --status-h: 28px;
+  --tabbar-h: 0px;  /* phone bottom bar, set below 768 px */
+
+  /* ---------------------------------------------------------- motion (§2.7) */
+  --dur-1: 80ms;  --dur-2: 120ms; --dur-3: 180ms; --dur-4: 240ms; --dur-5: 320ms; --dur-enter: 600ms; --dur-scene: 1200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-ui-k: 400; --spring-ui-c: 40;           /* critically damped (mass 1) */
+  --spring-object-k: 300; --spring-object-c: 20;   /* zeta ~ 0.58 */
+  --move: 1;   /* multiply translations by this; 0 in reduced motion (fade instead of move) */
+
+  /* ---------------------------------------------------------- v6 aliases (pages not yet rebuilt keep working) */
+  --bg-2: var(--surface-2); --sheet: var(--surface); --sheet-2: var(--surface-2);
+  --line-2: var(--line-strong);
+  --blue: var(--accent); --blue-2: var(--accent-hover); --blue-tint: var(--accent-tint);
+  --t-warn: var(--warn); --t-ko: var(--ko);
+  --violet: var(--imagined); --violet-tint: var(--imagined-tint); --violet-line: var(--imagined);
+  --sun-2: #E0A800; --sun-tint: #FBF1D2;
+  --green: var(--ok); --green-2: #24532D; --green-tint: var(--ok-tint);
+  --laterite: var(--ko); --laterite-tint: var(--ko-tint);
+  --space: var(--night); --space-2: var(--night-2); --space-line: var(--night-line);
+  --d-cyan: var(--n-real); --d-green: #6FD39A; --d-yellow: var(--sun); --d-red: #FF8A7A; --d-violet: var(--n-imagined);
+  --paper: var(--bg); --paper-2: var(--surface-2); --rule: var(--line); --rule-2: var(--line-strong);
+  --yellow: var(--sun); --yellow-2: var(--sun-2); --yellow-tint: var(--sun-tint);
+  --f-title: var(--f-sans); --f-text: var(--f-sans); --f-data: var(--f-mono);
+  --r-pill: 999px; --wrap: 1280px; --header-h: var(--bar-h); --ease: var(--ease-standard);
+}
+
+/* current space: the 2 px tab trait, rail rule and slider cursor take its hue */
+[data-space="cours"] { --tint: var(--sp-cours); --tint-soft: var(--sp-cours-tint); --wash: var(--sp-cours-wash); }
+[data-space="simulations"] { --tint: var(--sp-sims); --tint-soft: var(--sp-sims-tint); --wash: var(--sp-sims-wash); }
+[data-space="atelier"] { --tint: var(--sp-atelier); --tint-soft: var(--sp-atelier-tint); --wash: var(--sp-atelier-wash); }
+[data-space="missions"] { --tint: var(--sp-missions); --tint-soft: var(--sp-missions-tint); --wash: var(--sp-missions-wash); }
+[data-space="observer"] { --tint: var(--sp-observer); --tint-soft: var(--sp-observer-tint); --wash: var(--sp-observer-wash); }
+
+/* ---------------------------------------------------------- density: sizes follow the height too (pass S, DESIGN.md « Densité et tailles d'écran »)
+ * The values above are the 1440 × 900 reference. Titles and big vertical spaces shrink with the window height
+ * (a 1920 × 1080 screen at 150 % is a 1280 × 650 window), never below the phone values. */
+:root {
+  --t-hero: clamp(40px, min(4.4vw, 8vh), 64px);      --lh-hero: calc(var(--t-hero) + 4px);
+  --t-page: clamp(30px, min(3.1vw, 5.6vh), 44px);    --lh-page: calc(var(--t-page) + 6px);
+  --t-section: clamp(22px, min(2.1vw, 4vh), 30px);   --lh-section: calc(var(--t-section) + 6px);
+  --t-story: clamp(18px, 2.6vh, 21px);               --lh-story: calc(var(--t-story) * 1.5);
+  --t-lead: clamp(17px, 2.4vh, 20px);                --lh-lead: calc(var(--t-lead) * 1.5);
+  --s-8: clamp(40px, 8vh, 72px); --s-9: clamp(56px, 13vh, 120px);
+  --compact: 0;   /* 1 in compact mode, for scripts: getComputedStyle(document.documentElement).getPropertyValue('--compact') */
+}
+
+/* phone sizes (§2.5, values in parentheses) */
+@media (max-width: 767px) {
+  :root {
+    --t-hero: 44px; --lh-hero: 48px; --t-page: 32px; --lh-page: 38px; --t-section: 24px; --lh-section: 30px;
+    --t-story: 18px; --lh-story: 28px; --t-lead: 17px; --lh-lead: 26px;
+    --bar-h: 52px; --tabbar-h: 56px; --margin-page: 20px; --s-9: 72px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1279px) { :root { --margin-page: 48px; } }
+/* compact mode: windows 760 px high or less (1280 × 650, 1366 × 768 minus the browser bars, 1536 × 730…).
+ * Lower bars, tighter line heights, smaller vertical gaps. The software spaces keep fitting in the height. */
+@media (max-height: 760px) {
+  :root {
+    --bar-h: 48px; --toolbar-h: 38px; --status-h: 24px; --timeline-h: 120px;
+    --lh-body: 24px; --lh-lesson: 26px; --lh-dense: 19px; --lh-small: 17px; --lh-panel: 19px;
+    --s-7: 36px; --gutter: 20px; --compact: 1;
+  }
+}
+@media (max-height: 560px) { :root { --timeline-h: 96px; --s-6: 24px; } }
+
+/* reduced motion: system setting, unless the user chose "Mouvement : complet" in Moi (html[data-motion="full"]).
+ * We replace instead of cutting: moves become 120 ms fades (shell components read --move). */
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) { --move: 0; --dur-3: 120ms; --dur-4: 120ms; --dur-5: 120ms; --dur-enter: 120ms; --dur-scene: 120ms; } }
+html[data-motion="reduced"] { --move: 0; --dur-3: 120ms; --dur-4: 120ms; --dur-5: 120ms; --dur-enter: 120ms; --dur-scene: 120ms; }

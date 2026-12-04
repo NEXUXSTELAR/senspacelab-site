@@ -1,0 +1,93 @@
+/* GaindéLab v7 — idees.html : Tableau d'idées (lot F, agent F4). Tokens: docs/11_refonte_v7.md §2. */
+.gl-app.id-app { --insp: 0px; grid-template-areas: "toolbar toolbar toolbar" "rail canvas canvas" "rail timeline timeline" "status status status"; }
+.id-h1 { margin: 6px 8px 10px; }
+.id-field { display: grid; gap: 4px; padding: 0 8px 12px; font-size: var(--t-small); color: var(--ink-2); }
+.id-field .gl-input { width: 100%; }
+.id-notice { display: flex; gap: 8px; margin: 0 8px 4px; padding: 10px 12px; background: var(--surface-2); border-radius: var(--r); font-size: var(--t-small); line-height: var(--lh-small); color: var(--ink-2); }
+.id-notice svg { flex: none; margin-top: 1px; color: var(--ink-3); }
+.id-notice b { color: var(--ink); font-weight: 600; }
+.id-help { margin: 0 8px 8px; font-size: var(--t-small); line-height: var(--lh-small); color: var(--ink-3); }
+.id-rank { list-style: none; margin: 0 0 4px; padding: 0; }
+.id-rank-item { display: grid; grid-template-columns: 34px 1fr; gap: 6px; width: 100%; padding: 6px 8px; border: 0; border-radius: var(--r-sm); background: transparent; text-align: left; color: var(--ink); font-size: var(--t-small); line-height: var(--lh-small); cursor: pointer; }
+.id-rank-item:hover { background: var(--surface-2); }
+.id-rank-pts { font: 500 13px/18px var(--f-mono); font-variant-numeric: tabular-nums; color: var(--mine); text-align: right; }
+.id-rank-text { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.id-rank-none { padding: 4px 8px; font-size: var(--t-small); color: var(--ink-3); }
+.id-keys { list-style: none; margin: 0; padding: 0 8px 16px; display: grid; gap: 6px; font-size: var(--t-small); color: var(--ink-2); }
+.id-redo svg { transform: scaleX(-1); }
+.id-import { position: relative; cursor: pointer; }
+.id-import:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-undo]:disabled, [data-redo]:disabled { opacity: .4; }
+
+/* board: a dotted sheet of paper, cards absolutely placed (transform only) */
+.id-canvas { background: var(--bg); }
+.id-sizer { position: relative; width: 2400px; height: 1600px; }
+.id-board { position: absolute; left: 0; top: 0; width: 2400px; height: 1600px; transform: scale(var(--z, 1)); transform-origin: 0 0; }
+.id-empty { position: absolute; left: 32px; top: 32px; margin: 0; color: var(--ink-3); }
+
+.id-card { position: absolute; left: 0; top: 0; width: 232px; display: grid; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r); transition: box-shadow var(--dur-2) var(--ease-standard), border-color var(--dur-2) var(--ease-standard); touch-action: none; }
+.id-card:focus { outline: none; }
+.id-card:focus-visible, .id-card:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-tint); }
+.id-card.is-drag { box-shadow: var(--shadow-float); z-index: 5; cursor: grabbing; transition: none; }
+.id-card-head { display: flex; align-items: center; gap: 6px; padding: 6px 6px 4px 8px; cursor: grab; border-bottom: 1px solid var(--line); }
+.id-cat { appearance: none; -webkit-appearance: none; border: 0; background: transparent; font: 600 12px/16px var(--f-sans); color: var(--ink-2); padding: 3px 4px; border-radius: var(--r-sm); cursor: pointer; }
+.id-cat:hover { background: var(--surface-2); }
+.id-cat:focus-visible { outline: 2px solid var(--accent); }
+.id-card[data-cat="besoin"] .id-cat { color: var(--accent); }
+.id-card[data-cat="risque"] .id-cat { color: var(--ko); }
+.id-points { margin-left: auto; font: 400 12px/16px var(--f-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.id-points b { font-weight: 500; color: var(--ink); }
+.id-card.is-voted .id-points b { color: var(--mine); }
+.id-x { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-3); cursor: pointer; }
+.id-x:hover { background: var(--surface-2); color: var(--ink); }
+.id-text { display: block; width: 100%; min-height: 88px; padding: 8px 10px; border: 0; resize: vertical; background: transparent; font: 400 15px/21px var(--f-sans); color: var(--ink); }
+.id-text:focus-visible { outline: none; background: var(--surface); }
+.id-card-foot { display: flex; align-items: center; gap: 4px; padding: 4px 6px 6px 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3); }
+.id-card-foot > span { margin-right: auto; }
+.id-vote { min-width: 34px; height: 24px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); font: 500 12px/1 var(--f-mono); color: var(--ink); cursor: pointer; }
+.id-vote:hover { background: var(--surface-2); }
+.id-vote:active { transform: translateY(calc(1px * var(--move))); }
+
+/* meeting mode: big type, no rail, light background for a projector */
+.id-app[data-meeting="true"] { --rail: 0px; }
+.id-app[data-meeting="true"] > .gl-rail { display: none; }
+.id-app[data-meeting="true"] .id-text { font-size: 19px; line-height: 26px; }
+.id-app[data-meeting="true"] .id-canvas { background: var(--surface); }
+.id-app[data-meeting="true"] [data-meeting-btn] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.id-spot { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: rgb(243 242 238 / .96); padding: 32px; }
+.id-spot[hidden] { display: none; }
+.id-spot-card { width: min(960px, 100%); padding: 40px 48px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); box-shadow: var(--shadow-float); outline: none; }
+.id-spot-cat { margin: 0 0 12px; font: 600 18px/24px var(--f-sans); color: var(--ink-2); }
+.id-spot-text { margin: 0 0 24px; font: 400 44px/54px var(--f-serif); letter-spacing: -0.015em; color: var(--ink); }
+.id-spot-pts { margin: 0 0 24px; font: 400 20px/28px var(--f-mono); color: var(--ink-2); }
+.id-spot-pts b { color: var(--mine); font-weight: 500; }
+
+@media (max-width: 1023px) {
+  .gl-app.id-app { grid-template-areas: "toolbar" "canvas" "timeline" "status"; }
+  .id-spot-text { font-size: 30px; line-height: 38px; }
+  .id-spot-card { padding: 24px; }
+}
+@media (max-width: 600px) {
+  .id-app .gl-crumb, .id-app .gl-tool-sep { display: none; }
+  .id-app .gl-toolbar .btn span { display: none; }
+  .id-app .gl-toolbar .btn { padding: 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .id-card { transition: none; } }
+
+/* ---------------------------------------------------------------- simplification S (S5): short rail, folded help */
+.id-notice.gl-fold { display: block; margin: 0 8px 8px; padding: 0 10px; border: 0; }
+.id-notice > summary { font-weight: 400; color: var(--ink-2); }
+.id-notice > summary:hover { background: transparent; }
+.id-notice > summary svg { flex: none; color: var(--ink-3); }
+.id-notice .gl-fold-body { margin: 0 0 10px; }
+.id-keys-fold { margin: 8px 0 0; }
+.id-keys-fold > summary { padding: 4px 8px; font-size: var(--t-small); font-weight: 500; color: var(--ink-2); }
+.id-keys.gl-fold-body { padding-top: 4px; }
+@media (min-width: 1024px) and (max-height: 759px) {
+  .id-h1 { margin: 4px 8px 6px; }
+  .id-field { padding-bottom: 8px; }
+  .id-text { min-height: 72px; }
+}
+/* « Pas de temps réel » stays on one line; the hint is cut by an ellipsis when the rail is narrow */
+.id-notice > summary b { flex: none; white-space: nowrap; font-weight: 600; color: var(--ink); }
+.id-notice > summary .gl-fold-hint { flex: 1 1 0; }

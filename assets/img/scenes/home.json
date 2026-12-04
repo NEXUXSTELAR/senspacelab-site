@@ -1,0 +1,11 @@
+{
+  "name": "home",
+  "use": "accueil, cadre de scène du premier écran (§4.1), Terre remontée (shiftY -0,1), orbite imaginée FLEUVE",
+  "at": "2025-12-04T12:00:00.000Z",
+  "width": 680,
+  "height": 752,
+  "bytes": 46164,
+  "quality": 0.86,
+  "renderer": "GLScene (three.js)",
+  "tool": "tools/render-stills.js"
+}

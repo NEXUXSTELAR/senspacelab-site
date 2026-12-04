@@ -1,0 +1,380 @@
+/* GaindéLab v7 — the shell shared by every page (lot F, read-only for the other lots).
+ * Fixed bar (56 px) and phone bars · footer · software layout (toolbar 44, rail 240, canvas, inspector 320,
+ * timeline, status bar 28) · palette · menus and context menus · toasts · peek · tooltips · shortcut sheet ·
+ * status labels · S/C/H marks. Classes and data-* attributes are the contract: docs/v7/contrats.md.
+ * Only transform and opacity animate. One shadow (--shadow-float), only on what floats.
+ */
+
+/* ======================================================================= fixed bar */
+.gl-bar { position: sticky; top: 0; z-index: 100; height: var(--bar-h); background: var(--surface); border-bottom: 1px solid var(--line); color: var(--ink); }
+.gl-bar-in { height: 100%; display: flex; align-items: stretch; gap: 0; padding: 0 16px 0 20px; max-width: 1920px; margin-inline: auto; }
+.gl-bar-in > * { flex: none; }
+.gl-brand { display: inline-flex; align-items: center; gap: 8px; padding-right: 20px; margin-right: 4px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.gl-brand .brand-mark { width: 24px; height: 24px; flex: none; }
+.gl-tabs { display: flex; align-items: stretch; gap: 0; min-width: 0; }
+.gl-tab { display: inline-flex; align-items: center; padding: 0 11px; height: 100%; text-decoration: none; color: var(--ink-2); font-size: 14px; font-weight: 500; white-space: nowrap; transition: color var(--dur-2) var(--ease-standard), box-shadow var(--dur-2) var(--ease-standard); --trait: var(--ink); }
+.gl-tab:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--line); }
+.gl-tab.is-active { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--trait); }
+.gl-tab[data-tab="cours"] { --trait: var(--sp-cours); }
+.gl-tab[data-tab="simulations"] { --trait: var(--sp-sims); }
+.gl-tab[data-tab="atelier"] { --trait: var(--sp-atelier); }
+.gl-tab[data-tab="missions"] { --trait: var(--sp-missions); }
+.gl-tab:focus-visible { outline-offset: -4px; }
+.gl-bar-end { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.gl-bar-end > * { flex: none; }
+
+/* open mission pill (only when a mission exists on this device) */
+.gl-open-wrap { position: relative; display: flex; align-items: center; margin-right: 6px; }
+.gl-open { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 8px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); color: var(--ink); font-size: var(--t-small); font-weight: 500; max-width: 260px; transition: border-color var(--dur-2) var(--ease-standard), background-color var(--dur-2) var(--ease-standard); }
+.gl-open svg { width: 14px; height: 14px; color: var(--mine); flex: none; }
+.gl-open:hover, .gl-open[aria-expanded="true"] { background: var(--surface-2); }
+.gl-open-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.gl-open-var { color: var(--ink-3); white-space: nowrap; }
+.gl-open-var:empty { display: none; }
+.gl-verdict { font-family: var(--f-mono); font-size: 12px; font-weight: 500; }
+.gl-verdict[data-verdict="ok"] { color: var(--ok); }
+.gl-verdict[data-verdict="warn"] { color: var(--warn); }
+.gl-verdict[data-verdict="ko"] { color: var(--ko); }
+.gl-open.is-pulse { animation: gl-receive var(--dur-5) var(--ease-enter); }
+@keyframes gl-receive { 40% { transform: scale(calc(1 + .06 * var(--move))); border-color: var(--mine); } }
+
+.gl-search { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 6px 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--ink-3); font-size: var(--t-small); min-width: 0; transition: border-color var(--dur-2) var(--ease-standard), color var(--dur-2) var(--ease-standard); }
+.gl-search svg { width: 15px; height: 15px; flex: none; }
+.gl-search-label { min-width: 120px; text-align: left; }
+.gl-search kbd { border-bottom-width: 1px; }
+.gl-search:hover { border-color: var(--line-strong); color: var(--ink); }
+.gl-link { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: var(--r); text-decoration: none; color: var(--ink-2); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.gl-link:hover { color: var(--ink); background: var(--surface-2); }
+.gl-link.is-active { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
+.gl-me-wrap, .gl-plus-wrap { position: relative; display: flex; align-items: center; }
+.gl-me { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 8px; border: 0; border-radius: var(--r); background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 500; }
+.gl-me svg { width: 18px; height: 18px; flex: none; }
+.gl-me:hover, .gl-me[aria-expanded="true"] { background: var(--surface-2); color: var(--ink); }
+.gl-me.is-active { color: var(--ink); font-weight: 600; }
+
+/* fallback order, written and tested (§3.1): < 1280 search loses its label ; < 1152 open mission without name ; < 1024 Enseignants goes into Moi */
+.gl-only-narrow { display: none !important; }
+@media (max-width: 1279px) { .gl-search-label { display: none; } .gl-search { padding: 0 6px 0 8px; } }
+@media (max-width: 1151px) { .gl-open-name, .gl-open-var { display: none; } .gl-open { padding: 0 8px; } }
+@media (max-width: 1023px) {
+  .gl-teach { display: none; }
+  .gl-only-narrow { display: flex !important; }
+  .gl-search kbd { display: none; }
+  .gl-tab { padding: 0 8px; font-size: 13px; }
+  .gl-brand { padding-right: 12px; }
+  .gl-bar-in { padding: 0 10px 0 14px; }
+}
+/* phone: top bar 52 px (logo, loupe, Moi) + bottom bar 56 px, opaque (no blur) */
+.gl-tabbar { display: none; }
+@media (max-width: 767px) {
+  .gl-tabs, .gl-open-wrap, .gl-teach { display: none !important; }
+  .gl-search { width: 36px; height: 36px; justify-content: center; padding: 0; border-color: transparent; background: transparent; }
+  .gl-me span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .gl-me { width: 36px; height: 36px; justify-content: center; padding: 0; }
+  .gl-tabbar { position: fixed; z-index: 100; left: 0; right: 0; bottom: 0; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); }
+  .gl-tabbar-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: var(--tabbar-h); width: 100%; border: 0; background: transparent; padding: 0 2px; text-decoration: none; color: var(--ink-3); font-size: 11.5px; font-weight: 500; box-shadow: inset 0 2px 0 transparent; }
+  .gl-tabbar-item svg { width: 20px; height: 20px; }
+  .gl-tabbar-item.is-active { color: var(--ink); font-weight: 600; box-shadow: inset 0 2px 0 var(--trait, var(--ink)); }
+  .gl-tabbar-item[data-tab="cours"] { --trait: var(--sp-cours); }
+  .gl-tabbar-item[data-tab="simulations"] { --trait: var(--sp-sims); }
+  .gl-tabbar-item[data-tab="atelier"] { --trait: var(--sp-atelier); }
+  .gl-tabbar-item[data-tab="missions"] { --trait: var(--sp-missions); }
+  .gl-plus-wrap { display: block; }
+  .gl-menu-plus { bottom: calc(var(--tabbar-h) + 8px); top: auto !important; right: 8px; left: auto; }
+  body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+}
+/* bars hidden by full-screen modes of v6 pages (projector, Veillée, print of the teacher sheets) */
+html.projector .gl-tabbar, html.is-veillee .gl-tabbar, html.pf-print .gl-tabbar, .body-app:has([data-veillee]) .gl-tabbar { display: none !important; }
+/* graphite variant (owner A/B capture only): <html data-bar="graphite"> */
+html[data-bar="graphite"] .gl-bar { background: var(--chrome); border-bottom-color: #22262D; color: var(--chrome-text); }
+html[data-bar="graphite"] .gl-brand, html[data-bar="graphite"] .gl-tab.is-active, html[data-bar="graphite"] .gl-tab:hover { color: var(--chrome-text); }
+html[data-bar="graphite"] .gl-tab, html[data-bar="graphite"] .gl-link, html[data-bar="graphite"] .gl-me { color: var(--chrome-text-2); }
+html[data-bar="graphite"] .gl-tab.is-active { --trait: var(--chrome-text); }
+html[data-bar="graphite"] .gl-search { background: #1B1F26; border-color: #2E333B; color: var(--chrome-text-2); }
+
+/* ======================================================================= floating menus (bar menus, context menus) */
+.gl-menu { position: absolute; z-index: 200; top: calc(100% + 6px); right: 0; min-width: 240px; max-width: min(340px, calc(100vw - 16px)); padding: 4px; display: grid; gap: 1px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-float); color: var(--ink); font-size: var(--t-dense); line-height: var(--lh-dense); transform-origin: top right; animation: gl-menu-in var(--dur-3) var(--ease-enter); }
+.gl-menu.is-closing { animation: gl-menu-out var(--dur-2) var(--ease-exit) forwards; }
+@keyframes gl-menu-in { from { opacity: 0; transform: translateY(calc(-4px * var(--move))) scale(calc(1 - .02 * var(--move))); } }
+@keyframes gl-menu-out { to { opacity: 0; } }
+.gl-menu > a, .gl-menu > button, .gl-menu [role="menuitem"] { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 32px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink); text-decoration: none; text-align: left; font-size: var(--t-dense); font-weight: 400; cursor: pointer; }
+.gl-menu > a:hover, .gl-menu > button:hover, .gl-menu [role="menuitem"]:hover, .gl-menu [role="menuitem"]:focus-visible, .gl-menu [role="menuitem"].is-focus { background: var(--surface-2); outline: none; }
+.gl-menu [aria-disabled="true"] { color: var(--ink-3); pointer-events: none; }
+.gl-menu a.is-active { font-weight: 600; }
+.gl-menu kbd { margin-left: auto; }
+.gl-menu-sep { height: 1px; margin: 4px 6px; background: var(--line); }
+.gl-menu-label { padding: 8px 10px 2px; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.gl-menu-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin: 2px 6px 6px; padding: 2px; background: var(--surface-2); border-radius: var(--r); }
+.gl-menu-seg button { height: 28px; border: 0; border-radius: 6px; background: transparent; font-size: var(--t-small); color: var(--ink-2); padding: 0 6px; }
+.gl-menu-seg button:hover { color: var(--ink); }
+.gl-menu-seg button[aria-checked="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+.gl-ctx { position: fixed; top: 0; left: 0; right: auto; }
+
+/* tooltip: one line, shortcut shown on hover only */
+.gl-tip { position: fixed; z-index: 400; top: 0; left: 0; max-width: 320px; padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--shadow-float); color: var(--ink-2); font-size: 12.5px; line-height: 17px; pointer-events: none; opacity: 0; transition: opacity var(--dur-2) var(--ease-standard); }
+.gl-tip.is-on { opacity: 1; }
+.gl-tip kbd { margin-left: 6px; }
+
+/* "G…" indicator of a two-key sequence (bottom left) */
+.gl-gseq { position: fixed; z-index: 400; left: 16px; bottom: calc(16px + var(--tabbar-h)); padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow-float); font-family: var(--f-mono); font-size: 13px; color: var(--ink); opacity: 0; transition: opacity var(--dur-2) var(--ease-standard); pointer-events: none; }
+.gl-gseq.is-on { opacity: 1; }
+
+/* ======================================================================= dialogs: palette, shortcut sheet, peek */
+.gl-layer { position: fixed; inset: 0; z-index: 300; display: grid; justify-items: center; align-items: start; padding: 12vh 12px 12px; }
+.gl-layer[hidden] { display: none; }
+.gl-backdrop { position: absolute; inset: 0; background: rgb(17 20 24 / .28); animation: gl-fade var(--dur-3) var(--ease-standard); }
+@keyframes gl-fade { from { opacity: 0; } }
+.gl-dialog { position: relative; width: min(640px, 100%); max-height: 76vh; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-float); overflow: hidden; animation: gl-pop-in var(--dur-3) var(--ease-enter); }
+@keyframes gl-pop-in { from { opacity: 0; transform: translateY(calc(-6px * var(--move))) scale(calc(1 - .015 * var(--move))); } }
+.gl-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.gl-dialog-head h2 { font-family: var(--f-sans); font-size: var(--t-panel); line-height: var(--lh-panel); font-weight: 600; letter-spacing: 0; }
+.gl-dialog-body { padding: 12px 16px 16px; overflow-y: auto; }
+.gl-x { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-3); }
+.gl-x:hover { background: var(--surface-2); color: var(--ink); }
+.gl-x svg { width: 16px; height: 16px; }
+
+/* palette (Ctrl K) */
+.gl-palette .gl-dialog { width: min(680px, 100%); }
+.gl-dialog[tabindex="-1"]:focus { outline: none; }   /* programmatic focus target; focus moves on to the first control */
+.gl-pal-in { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.gl-pal-in svg { width: 18px; height: 18px; color: var(--ink-3); flex: none; }
+.gl-pal-in input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 16px; }
+.gl-pal-in input::placeholder { color: var(--ink-3); }
+.gl-pal-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; max-height: min(60vh, 520px); }
+.gl-pal-group { padding: 10px 10px 4px; font-size: 12px; line-height: 16px; color: var(--ink-3); font-weight: 500; }
+.gl-pal-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; min-height: 36px; padding: 6px 10px; border-radius: var(--r-sm); cursor: pointer; font-size: var(--t-dense); line-height: var(--lh-dense); }
+.gl-pal-item[aria-selected="true"] { background: var(--accent-tint); }
+.gl-pal-item .gl-pal-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.gl-pal-item .gl-pal-hint { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.gl-pal-calc { grid-template-columns: minmax(0, 1fr) auto auto; }
+.gl-pal-calc .gl-pal-value { font-family: var(--f-mono); font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+@media (max-width: 559px) { .gl-pal-calc { grid-template-columns: minmax(0, 1fr) auto; } .gl-pal-calc .gl-pal-title { grid-column: 1 / -1; white-space: normal; } }
+.gl-pal-calc .gl-pal-fn { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-3); }
+.gl-pal-note { padding: 6px 10px 8px; font-size: 12.5px; line-height: 18px; color: var(--ink-3); }
+.gl-pal-empty { padding: 16px 10px; color: var(--ink-2); font-size: var(--t-dense); }
+.gl-pal-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3); }
+
+/* shortcut sheet (?) */
+.gl-keys-table { width: 100%; border-collapse: collapse; font-size: var(--t-dense); }
+.gl-keys-table th { text-align: left; font-size: 12px; font-weight: 500; color: var(--ink-3); padding: 14px 0 6px; }
+.gl-keys-table td { padding: 6px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+.gl-keys-table td:last-child { text-align: right; white-space: nowrap; }
+.gl-keys-table kbd + kbd { margin-left: 4px; }
+
+/* peek (Space) */
+.gl-peek .gl-dialog { width: min(760px, 100%); }
+.gl-peek-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); }
+
+/* ======================================================================= toasts: info, progress, success, error, with Undo */
+.gl-toasts { position: fixed; z-index: 260; right: 16px; bottom: calc(16px + var(--tabbar-h)); display: grid; gap: 8px; justify-items: end; pointer-events: none; }
+.gl-toast { display: flex; align-items: center; gap: 10px; min-height: 44px; max-width: min(420px, calc(100vw - 32px)); padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow-float); color: var(--ink); font-size: var(--t-dense); line-height: var(--lh-dense); pointer-events: auto; animation: gl-toast-in var(--dur-4) var(--ease-enter) both; }
+.gl-toast.is-leaving { animation: gl-menu-out var(--dur-3) var(--ease-exit) forwards; }
+.gl-toast-ic { width: 16px; height: 16px; flex: none; color: var(--ink-3); }
+.gl-toast[data-state="success"] .gl-toast-ic { color: var(--ok); }
+.gl-toast[data-state="error"] .gl-toast-ic { color: var(--ko); }
+.gl-toast[data-state="progress"] .gl-toast-ic { border: 1.5px solid var(--line); border-top-color: var(--ink-2); border-radius: 50%; animation: gl-spin 900ms linear infinite; }
+html[data-motion="reduced"] .gl-toast[data-state="progress"] .gl-toast-ic { animation: none; border-top-color: var(--line); }
+@keyframes gl-spin { to { transform: rotate(360deg); } }
+.gl-toast-text { min-width: 0; }
+.gl-toast-text small { display: block; color: var(--ink-3); font-size: 12.5px; line-height: 17px; }
+.gl-toast-act { margin-left: 4px; height: 28px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--accent); font-weight: 600; font-size: var(--t-small); white-space: nowrap; }
+.gl-toast-act:hover { background: var(--accent-tint); }
+
+/* ======================================================================= status labels (§2.3): always written, pattern + colour */
+.status { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; border: 1px solid var(--ink); border-radius: var(--r-sm); background: transparent; color: var(--ink); font-family: var(--f-sans); font-size: 13px; line-height: 1; font-weight: 500; white-space: nowrap; vertical-align: middle; }
+.status time, .status .status-date { font-family: var(--f-mono); font-size: 12px; color: inherit; opacity: .85; }
+.status[data-status="real"], .status[data-status="ended"] { border-style: solid; }
+.status[data-status="recon"] { color: var(--ink-3); border-color: var(--ink-3); }
+.status[data-status="announced"] { border-style: dashed; }
+.status[data-status="imagined"] { color: var(--imagined); border-color: var(--imagined); border-style: dotted; border-width: 1.5px; }
+.status[data-status="mine"] { color: var(--mine); border: 3px double var(--mine); }
+.status[data-status="ai"] { color: var(--ink-3); border-color: var(--line-strong); border-style: dotted; }
+[data-surface="night"] .status { color: var(--n-text); border-color: var(--n-real); }
+[data-surface="night"] .status[data-status="ended"] { border-color: rgb(111 211 232 / .6); }
+[data-surface="night"] .status[data-status="recon"] { color: var(--n-text-2); border-color: var(--n-text-2); }
+[data-surface="night"] .status[data-status="announced"] { color: var(--n-announced); border-color: var(--n-announced); }
+[data-surface="night"] .status[data-status="imagined"] { color: var(--n-imagined); border-color: var(--n-imagined); }
+[data-surface="night"] .status[data-status="mine"] { color: var(--n-mine); border-color: var(--n-mine); }
+
+/* ======================================================================= S / C / H marks on values */
+.gl-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gl-mark { display: inline-block; margin-left: 2px; padding: 0 2px; border: 0; border-radius: 2px; background: transparent; font-family: var(--f-mono); font-size: 11px; line-height: 1; font-weight: 500; vertical-align: super; color: var(--ink-3); cursor: pointer; }
+.gl-mark:hover, .gl-mark[aria-expanded="true"] { color: var(--accent); background: var(--accent-tint); }
+.gl-mark[data-mark="H"] { color: var(--warn); }
+html[data-depth="decouverte"] .gl-val[data-mark] { text-decoration: underline dotted var(--ink-3); text-underline-offset: 3px; cursor: help; }
+html[data-depth="decouverte"] .gl-val .gl-mark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+[data-surface="night"] .gl-mark { color: var(--n-text-2); }
+.gl-pop { position: fixed; z-index: 220; top: 0; left: 0; width: min(340px, calc(100vw - 16px)); padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow-float); color: var(--ink); font-size: var(--t-small); line-height: var(--lh-small); animation: gl-pop-in var(--dur-3) var(--ease-enter); }
+.gl-pop h3 { font-size: var(--t-dense); line-height: var(--lh-dense); margin-bottom: 6px; }
+.gl-pop dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 0; }
+.gl-pop dt { color: var(--ink-3); }
+.gl-pop dd { margin: 0; overflow-wrap: anywhere; }
+.gl-pop code { font-family: var(--f-mono); font-size: 12px; }
+
+/* ======================================================================= software space layout (§2.6, §5) */
+.gl-app { --rail: var(--rail-w); --insp: var(--inspector-w); display: grid; height: calc(100vh - var(--bar-h)); height: calc(100dvh - var(--bar-h)); min-height: 560px; grid-template-columns: var(--rail) minmax(0, 1fr) var(--insp); grid-template-rows: var(--toolbar-h) minmax(0, 1fr) auto var(--status-h); grid-template-areas: "toolbar toolbar toolbar" "rail canvas inspector" "rail timeline inspector" "status status status"; background: var(--bg); }
+.gl-app[data-rail="folded"] { --rail: var(--rail-w-folded); }
+.gl-app[data-rail="hidden"] { --rail: 0px; }
+.gl-app[data-inspector="hidden"] { --insp: 0px; }
+.gl-app > * { min-width: 0; min-height: 0; }
+.gl-app[data-rail="hidden"] > .gl-rail, .gl-app[data-inspector="hidden"] > .gl-inspector { visibility: hidden; }
+.gl-toolbar { grid-area: toolbar; display: flex; align-items: center; gap: 8px; height: var(--toolbar-h); padding: 0 12px; background: var(--surface); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.gl-toolbar > * { flex: none; }
+.gl-toolbar .gl-spacer { flex: 1; }
+.gl-crumb { display: flex; align-items: center; gap: 6px; font-size: var(--t-dense); color: var(--ink-3); white-space: nowrap; }
+.gl-crumb a { color: var(--ink-3); text-decoration: none; }
+.gl-crumb a:hover { color: var(--ink); }
+.gl-crumb b { color: var(--ink); font-weight: 600; }
+.gl-tool-sep { width: 1px; height: 20px; background: var(--line); }
+.gl-rail { grid-area: rail; background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; padding: 8px; }
+.gl-rail-group { padding: 12px 8px 4px; font-size: 12px; line-height: 16px; color: var(--ink-3); font-weight: 500; }
+.gl-rail-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-2); text-decoration: none; text-align: left; font-size: var(--t-dense); }
+.gl-rail-item:hover { background: var(--surface-2); color: var(--ink); }
+.gl-rail-item.is-active, .gl-rail-item[aria-current="true"], .gl-rail-item[aria-selected="true"] { background: var(--tint-soft); color: var(--ink); font-weight: 500; }
+.gl-rail-item svg { width: 16px; height: 16px; flex: none; }
+.gl-canvas { grid-area: canvas; position: relative; overflow: auto; background: var(--bg); }
+.gl-canvas.is-scene { background: var(--night); color: var(--n-text); overflow: hidden; }
+.gl-inspector { grid-area: inspector; background: var(--surface); border-left: 1px solid var(--line); overflow-y: auto; }
+.gl-insp-section { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.gl-insp-section > h2, .gl-insp-section > h3, .gl-panel-title { font-family: var(--f-sans); font-size: var(--t-panel); line-height: var(--lh-panel); font-weight: 600; letter-spacing: 0; margin-bottom: 8px; }
+.gl-timeline { grid-area: timeline; height: var(--timeline-h); background: var(--surface); border-top: 1px solid var(--line); overflow: auto; }
+.gl-timeline[data-folded="true"] { height: 32px; overflow: hidden; }
+.gl-app > .gl-statusbar, .gl-app > [data-statusbar] { grid-area: status; }
+
+/* toolbar controls */
+.gl-icon-btn { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-2); }
+.gl-icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+.gl-icon-btn[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); }
+.gl-icon-btn svg { width: 18px; height: 18px; }
+.gl-seg { display: inline-flex; gap: 2px; padding: 2px; background: var(--surface-2); border-radius: var(--r); }
+.gl-seg > button, .gl-seg > a { height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); font-size: var(--t-small); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.gl-seg > button:hover, .gl-seg > a:hover { color: var(--ink); }
+.gl-seg > [aria-pressed="true"], .gl-seg > [aria-selected="true"], .gl-seg > [aria-current="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+.gl-field { display: grid; gap: 4px; font-size: var(--t-small); color: var(--ink-2); }
+.gl-input, .gl-select { height: 30px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font-size: var(--t-dense); }
+.gl-input:focus-visible, .gl-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.gl-empty { display: grid; justify-items: start; gap: 10px; max-width: 420px; padding: 32px; color: var(--ink-2); }
+.gl-empty h3 { color: var(--ink); }
+
+/* status bar 28 px ("horloge de mission" in Missions and the Atelier) */
+.gl-statusbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--status-h); padding: 0 8px 0 12px; background: var(--surface); border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 12px; line-height: 16px; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+.gl-sb-main { min-width: 0; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 14px; }
+.gl-sb-end { display: flex; align-items: center; gap: 10px; }
+.gl-sb-btn { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-3); font-family: var(--f-sans); font-size: 12px; }
+.gl-sb-btn:hover { background: var(--surface-2); color: var(--ink); }
+.gl-sb-btn kbd { border-bottom-width: 1px; line-height: 14px; }
+
+/* phone: one view at a time, rail as a drawer, inspector as a sheet with three detents */
+@media (max-width: 1023px) {
+  .gl-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--toolbar-h) minmax(0, 1fr) auto var(--status-h); grid-template-areas: "toolbar" "canvas" "timeline" "status"; height: calc(100dvh - var(--bar-h) - var(--tabbar-h)); min-height: 0; }
+  .gl-rail { position: fixed; z-index: 150; top: var(--bar-h); bottom: var(--tabbar-h); left: 0; width: min(300px, 86vw); box-shadow: var(--shadow-float); transform: translateX(-102%); transition: transform var(--dur-4) var(--ease-standard), opacity var(--dur-4); }
+  .gl-app[data-rail-open="true"] .gl-rail { transform: none; }
+  html[data-motion="reduced"] .gl-rail { transform: none; opacity: 0; pointer-events: none; }
+  html[data-motion="reduced"] .gl-app[data-rail-open="true"] .gl-rail { opacity: 1; pointer-events: auto; }
+  .gl-inspector { position: fixed; z-index: 140; left: 0; right: 0; bottom: var(--tabbar-h); height: 72vh; border-left: 0; border-top: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-float); transform: translateY(calc(100% - 64px)); transition: transform var(--dur-4) var(--ease-standard); }
+  .gl-app[data-sheet="half"] .gl-inspector { transform: translateY(45%); }
+  .gl-app[data-sheet="full"] .gl-inspector { transform: none; }
+  .gl-app[data-inspector="hidden"] .gl-inspector { transform: translateY(100%); }
+  .gl-sheet-grip { display: block; width: 36px; height: 4px; margin: 8px auto 4px; border-radius: 2px; background: var(--line-strong); }
+}
+@media (min-width: 1024px) { .gl-sheet-grip { display: none; } }
+
+/* ======================================================================= footer (light, one line of links) */
+.site-footer { background: var(--bg); color: var(--ink-2); border-top: 1px solid var(--line); padding: 24px var(--margin-page) 28px; font-size: var(--t-small); line-height: var(--lh-small); }
+.gl-footer-in { max-width: 1280px; margin-inline: auto; display: grid; gap: 8px; }
+.gl-footer-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.gl-footer-nav a { color: var(--ink-2); text-decoration: none; font-size: var(--t-dense); }
+.gl-footer-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.gl-footer-date { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
+.gl-footer-indep { color: var(--ink-3); }
+
+/* ======================================================================= folding section and "Données" drawer (pass S, docs/demandes/v7-S1.md)
+ * <details class="gl-fold" data-fold="page.key"><summary>Sources <span class="gl-fold-meta">3</span></summary><div class="gl-fold-body">…</div></details>
+ * Closed by default; the open/closed state is remembered per key (GLShell, gaindelab.folds.v1). Only the chevron turns. */
+.gl-fold { border-top: 1px solid var(--line); }
+.gl-fold + .gl-fold { border-top-color: var(--line); }
+.gl-fold:last-child, .gl-fold.is-last { border-bottom: 1px solid var(--line); }
+.gl-fold > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 2px; cursor: pointer; font-family: var(--f-sans); font-size: var(--t-dense); line-height: var(--lh-dense); font-weight: 600; color: var(--ink); border-radius: var(--r-sm); user-select: none; }
+.gl-fold > summary::-webkit-details-marker { display: none; }
+.gl-fold > summary::marker { content: ''; }
+.gl-fold > summary::after { content: ''; flex: none; width: 7px; height: 7px; margin: 0 4px 3px auto; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; color: var(--ink-3); transform: rotate(45deg); transition: transform var(--dur-3) var(--ease-standard); }
+.gl-fold[open] > summary::after { transform: translateY(3px) rotate(-135deg); }
+.gl-fold > summary:hover { color: var(--ink); background: var(--surface-2); }
+.gl-fold > summary:hover::after { color: var(--ink); }
+.gl-fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.gl-fold-meta { font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--ink-3); }
+.gl-fold-hint { font-weight: 400; color: var(--ink-3); font-size: var(--t-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.gl-fold-body { padding: 2px 2px 14px; font-size: var(--t-dense); line-height: var(--lh-dense); color: var(--ink-2); }
+.gl-fold[open] > .gl-fold-body { animation: gl-fade var(--dur-3) var(--ease-standard); }
+.gl-fold-body > * + * { margin-top: 8px; }
+/* variants: in a panel with its own padding (inspector, rail) the rows go edge to edge; a quieter variant for a single line */
+.gl-insp-section > .gl-fold, .gl-fold.is-flush { margin-inline: -16px; padding-inline: 16px; }
+.gl-fold.is-quiet > summary { font-weight: 500; color: var(--ink-2); min-height: 30px; }
+.gl-fold.is-boxed { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 0 12px; }
+.gl-fold.is-boxed + .gl-fold.is-boxed { margin-top: 8px; }
+[data-surface="night"] .gl-fold, .night .gl-fold { border-color: var(--night-line); }
+[data-surface="night"] .gl-fold > summary, .night .gl-fold > summary { color: var(--n-text); }
+[data-surface="night"] .gl-fold > summary:hover, .night .gl-fold > summary:hover { background: var(--night-2); }
+[data-surface="night"] .gl-fold > summary::after, [data-surface="night"] .gl-fold-meta, [data-surface="night"] .gl-fold-hint { color: var(--n-text-2); }
+[data-surface="night"] .gl-fold-body { color: var(--n-text-2); }
+@media print { .gl-fold > .gl-fold-body { display: block !important; } }
+
+/* "Données" / "i" drawer on a scene: a small button in a corner of the scene frame, the panel opens from that corner.
+ * Never on the planet: the panel is narrow, sits on the edge, scrolls inside itself, and starts closed under 760 px of height and on phones.
+ * <details class="gl-drawer" data-fold="missions.data" data-pos="br" data-default="open-tall"><summary>Données</summary><div class="gl-drawer-panel">…</div></details> */
+.gl-drawer { position: absolute; z-index: 5; left: 12px; right: 12px; bottom: 12px; pointer-events: none; color: var(--n-text); font-size: var(--t-small); line-height: var(--lh-small); }
+.gl-drawer[data-pos="tr"], .gl-drawer[data-pos="tl"] { bottom: auto; top: 12px; }
+.gl-drawer.is-static { position: relative; left: auto; right: auto; bottom: auto; top: auto; }
+.gl-drawer > summary { pointer-events: auto; list-style: none; display: flex; align-items: center; gap: 6px; width: max-content; max-width: 100%; height: 28px; margin-left: auto; padding: 0 10px 0 8px; border: 1px solid var(--night-line); border-radius: var(--r); background: var(--night-2); color: var(--n-text); font-family: var(--f-sans); font-size: var(--t-small); font-weight: 500; cursor: pointer; user-select: none; white-space: nowrap; }
+.gl-drawer[data-pos="bl"] > summary, .gl-drawer[data-pos="tl"] > summary { margin-left: 0; margin-right: auto; }
+.gl-drawer > summary::-webkit-details-marker { display: none; }
+.gl-drawer > summary::marker { content: ''; }
+.gl-drawer > summary::before { content: 'i'; display: inline-grid; place-items: center; width: 16px; height: 16px; border: 1.2px solid currentColor; border-radius: 50%; font-family: var(--f-serif); font-size: 12px; font-weight: 600; line-height: 1; color: var(--n-text-2); }
+.gl-drawer > summary:hover, .gl-drawer[open] > summary { border-color: var(--n-text-2); }
+.gl-drawer > summary:focus-visible { outline: 2px solid var(--n-accent); outline-offset: 2px; }
+.gl-drawer-panel { pointer-events: auto; position: absolute; right: 0; bottom: calc(100% + 6px); width: min(var(--drawer-w, 320px), 100%); max-height: min(var(--drawer-max, 360px), 46vh); max-height: min(var(--drawer-max, 360px), 46dvh); overflow-y: auto; padding: 10px 12px; border: 1px solid var(--night-line); border-radius: var(--r); background: var(--night-2); color: var(--n-text-2); overscroll-behavior: contain; animation: gl-fade var(--dur-3) var(--ease-standard); }
+.gl-drawer[data-pos="bl"] > .gl-drawer-panel, .gl-drawer[data-pos="tl"] > .gl-drawer-panel { right: auto; left: 0; }
+.gl-drawer[data-pos="tr"] > .gl-drawer-panel, .gl-drawer[data-pos="tl"] > .gl-drawer-panel { bottom: auto; top: calc(100% + 6px); }
+.gl-drawer[data-pos="bottom"] > .gl-drawer-panel { width: 100%; }
+.gl-drawer.is-static > .gl-drawer-panel { position: static; width: auto; margin-top: 6px; }
+.gl-drawer-panel > * + * { margin-top: 6px; }
+.gl-drawer-panel h3, .gl-drawer-panel h4 { font-family: var(--f-sans); font-size: var(--t-small); line-height: var(--lh-small); font-weight: 600; color: var(--n-text); }
+.gl-drawer-panel a { color: var(--n-accent); }
+.gl-drawer-panel dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 0; }
+.gl-drawer-panel dt { color: var(--n-text-2); }
+.gl-drawer-panel dd { margin: 0; color: var(--n-text); font-family: var(--f-mono); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+/* light variant (a drawer next to a light canvas or in a toolbar) */
+.gl-drawer.is-light { color: var(--ink); }
+.gl-drawer.is-light > summary { background: var(--surface); border-color: var(--line-strong); color: var(--ink-2); }
+.gl-drawer.is-light > summary::before { color: var(--ink-3); }
+.gl-drawer.is-light .gl-drawer-panel { background: var(--surface); border-color: var(--line); color: var(--ink-2); box-shadow: var(--shadow-float); }
+.gl-drawer.is-light .gl-drawer-panel h3, .gl-drawer.is-light .gl-drawer-panel h4, .gl-drawer.is-light .gl-drawer-panel dd { color: var(--ink); }
+.gl-drawer.is-light .gl-drawer-panel a { color: var(--accent); }
+@media (max-width: 767px) { .gl-drawer { left: 8px; right: 8px; bottom: 8px; } .gl-drawer[data-pos="tr"], .gl-drawer[data-pos="tl"] { top: 8px; } .gl-drawer-panel { max-height: 40dvh; } }
+
+/* ======================================================================= density (pass S): the bar adapts to the space it really has
+ * The end of the bar is a size container: it takes what the tabs leave and drops, in this order, the search label, the name of the
+ * open mission, the Ctrl K hint, then Enseignants (into Moi). Nothing is ever cut (tests/e2e/fit.spec.js, 1280 × 650 and 1536 × 730). */
+.gl-bar-in > .gl-bar-end { flex: 1 1 0; min-width: 0; justify-content: flex-end; container: glbar / inline-size; }
+.gl-bar-end > .gl-open-wrap { flex: 0 1 auto; min-width: 0; max-width: 260px; }
+.gl-open { min-width: 0; max-width: 100%; }
+@container glbar (max-width: 679px) { .gl-bar-end:has(> .gl-open-wrap:not([hidden])) .gl-search-label { display: none; } .gl-bar-end:has(> .gl-open-wrap:not([hidden])) .gl-search { padding: 0 6px 0 8px; } }
+@container glbar (max-width: 459px) { .gl-bar-end:has(> .gl-open-wrap:not([hidden])) :is(.gl-open-name, .gl-open-var) { display: none; } .gl-open { padding: 0 8px; } }
+@container glbar (max-width: 409px) { .gl-search-label { display: none; } .gl-search { padding: 0 6px 0 8px; } }
+@container glbar (max-width: 339px) { .gl-bar-end:has(> .gl-open-wrap:not([hidden])) .gl-search kbd { display: none; } }
+@container glbar (max-width: 289px) { .gl-search kbd { display: none; } }
+@container glbar (max-width: 259px) { .gl-teach { display: none; } .gl-only-narrow { display: flex !important; } }
+
+/* compact mode (≤ 760 px high): the software spaces always fit, whatever the height */
+@media (max-height: 760px) {
+  .gl-app { min-height: 0; }
+  .gl-toolbar { gap: 6px; padding: 0 10px; }
+  .gl-insp-section { padding: 10px 14px; }
+  .gl-insp-section > .gl-fold, .gl-fold.is-flush { margin-inline: -14px; padding-inline: 14px; }
+  .gl-rail-item { min-height: 30px; }
+  .gl-rail-group { padding-top: 8px; }
+  .gl-dialog { max-height: 84vh; max-height: 84dvh; }
+  .gl-layer { padding-top: 8vh; }
+  .gl-pal-list { max-height: min(56vh, 420px); }
+  .site-footer { padding-block: 16px 20px; }
+}

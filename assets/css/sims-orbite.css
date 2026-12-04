@@ -1,0 +1,36 @@
+/* GaindéLab v7 — orbit family (kepler, fusee, energie). Loaded after sim.css, which holds the shared .ins-* parts
+ * (clock, A/B table, stage list, chart). Only what is specific to these three instruments lives here. Tokens only. */
+
+/* third stage of the rocket: the "marginal" tone of the instrument palette */
+.ins-lg-3 { color: var(--ins-marginal); }
+
+/* real GaindéSat-1A battery measurements (energie): light panel in the inspector */
+.ins-real .gl-fold-body { display: grid; gap: 6px; }
+.ins-real .gl-fold-body > * + * { margin-top: 0; }
+.ins-real .ins-real-tag { justify-self: start; display: inline-flex; gap: 6px; align-items: center; padding: 2px 8px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--ink-2); font-size: 12px; line-height: 16px; }
+.ins-real p { font-size: var(--t-small); line-height: var(--lh-small); color: var(--ink-2); }
+.ins-real p strong { color: var(--ink); font-family: var(--f-mono); font-weight: 500; }
+.ins-real .src { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.ins-chart .mean { stroke: var(--ink); stroke-width: 2; }
+
+/* ===== fusée 3D (Z6): HUD of the 3D view (speed from the calculation, schematic altitude, active stage) */
+.ins-fz-hud { display: none; min-width: 168px; }
+.ins-app[data-view="3d"] .ins-fz-hud { display: grid; }
+.ins-fz-hud [data-fz-alt] { font-family: var(--f-mono); color: var(--n-text); }
+.ins-fz-bar { position: relative; display: flex; width: 168px; height: 6px; margin: 4px 0 6px; border-radius: 3px; background: var(--night-2); box-shadow: inset 0 0 0 1px var(--night-line); }
+.ins-fz-bar i { display: block; height: 100%; }
+.ins-fz-bar u { position: absolute; top: -4px; width: 2px; height: 14px; margin-left: -1px; background: var(--ins-clear); text-decoration: none; }
+.ins-fz-stage { display: inline-flex; align-items: center; gap: 6px; }
+.ins-fz-stage::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--fz-c, transparent); }
+.ins-label[data-tone="ok"] { border-color: var(--ins-clear); color: var(--ins-clear); }
+.ins-label[data-tone="ko"] { border-color: var(--ins-lost); color: var(--ins-lost); }
+/* over a daylight sky the text needs its own night ground */
+.ins-app[data-sim="fusee"][data-view="3d"] .ins-fz-hud,
+.ins-app[data-sim="fusee"][data-view="3d"] .ins-scene-note { padding: 6px 10px; border-radius: var(--r-sm); background: rgba(10, 13, 20, .72); color: var(--n-text-2); }
+.ins-app[data-sim="fusee"][data-view="3d"] .ins-scene-note { padding: 4px 8px; }
+@media (max-width: 599px) {
+  .ins-fz-hud { min-width: 0; } .ins-fz-bar { width: 120px; }
+  /* phone: the note leaves the top to the speed panel and sits above the legend */
+  .ins-app[data-sim="fusee"][data-view="3d"] .ins-scene-note { top: auto; bottom: 112px; right: 8px; max-width: none; }
+}
+/* ===== fin fusée 3D */

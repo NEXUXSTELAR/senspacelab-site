@@ -1,0 +1,120 @@
+/* GaindéLab v7 — couleurs du hub (pass C1, 4/12/2026). Loaded on every page, AFTER the page stylesheets.
+ * Rule (docs/DESIGN.md §2 « Couleur porteuse de sens ») : colour says only three things —
+ *   1. WHERE you are: the hue of the space (--tint, --tint-soft, --wash, set on body[data-space] in tokens.css);
+ *   2. WHAT KIND of content: a category dot (--cat-*: lesson strand, simulation theme, mission sector), always next to its label;
+ *   3. the STATUS (Réel, Annoncé, Projet imaginé, à toi, tient / limite / échec): untouched here, owned by .status and the pages.
+ * No gradient, no glow, no coloured left bar, no spaced capitals. Nothing is added inside night scenes ([data-surface="night"]).
+ * Selectors target the existing classes of the pages (read-only for this pass); a page that renames a class simply loses its colour.
+ */
+
+/* ------------------------------------------------------------ 0. shared shapes */
+/* the category dot: 8 px, square with soft corners (echoes the 2 px tab trait, not a bullet) */
+:root { --dot: 8px; }
+
+/* ------------------------------------------------------------ 1. the bar: Observer gets its trait, the phone bar its icon colour */
+.gl-tab[data-tab="observer"], .gl-tabbar-item[data-tab="observer"] { --trait: var(--sp-observer); }
+.gl-tabbar-item.is-active svg { color: var(--trait, var(--ink)); }
+
+/* ------------------------------------------------------------ 2. where you are: the toolbar band of the software spaces */
+body[data-space] .gl-app > .gl-toolbar { background: var(--wash); }
+/* the pressed segment and the current view take the space hue (text stays >= 4.5:1: --tint on white) */
+body[data-space]:not([data-space=""]) .gl-seg > :is([aria-pressed="true"], [aria-selected="true"], [aria-current="true"], [aria-current="page"]):not([data-surface="night"] *) { color: var(--tint); }
+/* secondary buttons: icon in the space hue, hover on the space tint */
+body[data-space]:not([data-space=""]) :is(.btn-line, .btn-ghost):not([data-surface="night"] *) svg { color: var(--tint); }
+body[data-space]:not([data-space=""]) :is(.btn-line, .btn-ghost):not([data-surface="night"] *):hover { background: var(--tint-soft); border-color: var(--tint); }
+/* the current rail row: its icon in the space hue */
+:is(.gl-rail-item.is-active, .gl-rail-item[aria-current="true"], .gl-rail-item[aria-selected="true"]) svg { color: var(--tint); }
+
+/* ------------------------------------------------------------ 3. the section mark: a small square of the space hue before a section title
+ * Neutral spaces (Enseignants, Actualités, Moi…) keep --tint = --ink: same mark, in ink. */
+:is(.hm-head > .ed-title, .cs-head h2, .st-gal-t, .en-h2)::before {
+  content: ""; display: inline-block; width: .3em; height: .3em; margin: 0 .42em 0 0; vertical-align: .2em;
+  border-radius: 2px; background: var(--mark, var(--tint));
+}
+/* home: each section takes the colour of the space it leads to */
+.hm-studio, .hm-cube { --mark: var(--sp-atelier); }
+.hm-impact, .hm-reg { --mark: var(--sp-missions); }
+.hm-climb { --mark: var(--sp-cours); }
+.hm-paths { --mark: var(--ink); }
+
+/* page kicker of the editorial pages that belong to a space (« Simulations » above « Le banc d'instruments ») */
+body[data-space]:not([data-space=""]) .lb-head > .ed-category { color: var(--tint); }
+
+/* page band of the editorial pages of a space: the header sits on the very light wash of the space, full width.
+ * A spread shadow clipped to the page width paints the band without creating any horizontal overflow. */
+body[data-space]:not([data-space=""]) .lb-head {
+  background: var(--wash); box-shadow: 0 0 0 100vmax var(--wash);
+  clip-path: inset(calc(-1 * var(--s-8, 40px) - 1px) -100vmax -8px -100vmax);
+}
+
+/* ------------------------------------------------------------ 4. home: the three doors carry the colour of their space */
+.hm-door[data-door="comprendre"] { --door: var(--sp-cours); --door-wash: var(--sp-cours-wash); }
+.hm-door[data-door="concevoir"] { --door: var(--sp-atelier); --door-wash: var(--sp-atelier-wash); }
+.hm-door[data-door="suivre"] { --door: var(--sp-missions); --door-wash: var(--sp-missions-wash); }
+.hm-door b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; vertical-align: 1px; border-radius: 2px; background: var(--door, var(--ink)); }
+.hm-door:hover, .hm-door:focus-visible { background: var(--door-wash, var(--surface-2)); }
+.hm-door:hover svg, .hm-door:focus-visible svg { color: var(--door, var(--ink)); }
+
+/* ------------------------------------------------------------ 5. what kind of content: category dots
+ * one dot = one category, always beside its written name; the same hue means the same theme in Cours and Simulations. */
+.gl-cat-dot, .cs-colhead::before, .cs-cell-label::before, .cs-facets[data-facet="filiere"] .cs-chip::before,
+.lb-meta > span:last-child::before, .lb-seg[data-filter="theme"] > [data-value]:not([data-value="all"])::before,
+.mx-sectors > [data-sector]:not([data-sector=""])::before {
+  content: ""; display: inline-block; flex: none; width: var(--dot); height: var(--dot); margin-right: 6px; border-radius: 2px; background: var(--cat, var(--line-strong)); vertical-align: 0;
+}
+
+/* 5a. Cours: the eight strands (columns of the map, filters of the rail) */
+.cs-facets[data-facet="filiere"] .cs-chip::before { margin: 0 -1px 0 4px; }
+.cs-chip[data-value="CIE"], .cs-row > :nth-child(2) { --cat: var(--cat-ciel); }
+.cs-chip[data-value="ORB"], .cs-row > :nth-child(3) { --cat: var(--cat-fleuve); }
+.cs-chip[data-value="LAN"], .cs-row > :nth-child(4) { --cat: var(--cat-terre); }
+.cs-chip[data-value="NRJ"], .cs-row > :nth-child(5) { --cat: var(--cat-ocre); }
+.cs-chip[data-value="COM"], .cs-row > :nth-child(6) { --cat: var(--cat-ocean); }
+.cs-chip[data-value="BRD"], .cs-row > :nth-child(7) { --cat: var(--cat-ardoise); }
+.cs-chip[data-value="OBS"], .cs-row > :nth-child(8) { --cat: var(--cat-sahel); }
+.cs-chip[data-value="SYS"], .cs-row > :nth-child(9) { --cat: var(--cat-banco); }
+/* a lesson card carries a 2 px top rule of its strand (light map only, never in the night sky view) */
+.cs-map .cs-card:not([data-state="soon"]) { box-shadow: inset 0 2px 0 var(--cat, transparent); }
+.cs-map .cs-card[data-state="soon"] { box-shadow: none; }
+
+/* 5b. Simulations: the four themes of the bench (filter and card) */
+.lb-card[data-theme="ciel"], .lb-seg > [data-value="ciel"] { --cat: var(--cat-ciel); }
+.lb-card[data-theme="orbites"], .lb-seg > [data-value="orbites"] { --cat: var(--cat-fleuve); }
+.lb-card[data-theme="energie"], .lb-seg > [data-value="energie"] { --cat: var(--cat-terre); }
+.lb-card[data-theme="signaux"], .lb-seg > [data-value="signaux"] { --cat: var(--cat-ocean); }
+.lb-meta > span:last-child::before { margin-right: 6px; }
+.lb-link:hover .lb-title { text-decoration-color: var(--cat, currentColor); text-decoration-thickness: 2px; }
+.lb-body { border-top: 2px solid var(--cat, transparent); padding-top: 10px; }
+
+/* 5c. Missions: the nine sectors (rail filter, rail rows, sheet title, Atelier gallery) */
+[data-sector="eau"] { --cat: var(--cat-fleuve); }
+[data-sector="cote"] { --cat: var(--cat-ocean); }
+[data-sector="peche"] { --cat: var(--cat-mangrove); }
+[data-sector="agriculture"] { --cat: var(--cat-sahel); }
+[data-sector="climat"] { --cat: var(--cat-ocre); }
+[data-sector="sante"] { --cat: var(--cat-bissap); }
+[data-sector="formation"] { --cat: var(--cat-ciel); }
+[data-sector="ville"] { --cat: var(--cat-banco); }
+[data-sector="securite"] { --cat: var(--cat-ardoise); }
+.mx-sectors > [data-sector]::before { width: 7px; height: 7px; margin-right: 5px; }
+/* rows and sheets carry the mission id only: sector of each id as in src/assets/data/missions*.js (need.sector / sector).
+ * docs/demandes/v7-C1.md asks the Missions owner for a data-sector attribute, which would make this list unnecessary. */
+:is(.mx-ri, .ms-sheet)[data-mission="gaindesat-1a"], :is(.mx-ri, .ms-sheet)[data-mission="gaindesat-1b"], :is(.mx-ri, .ms-sheet)[data-mission="fleuve"], :is(.mx-ri, .ms-sheet)[data-mission="ndox-net"],
+.st-gal-card[data-template="gaindesat-1a"], .st-gal-card[data-template="gaindesat-1b"], .st-gal-card[data-template="fleuve"] { --cat: var(--cat-fleuve); }
+:is(.mx-ri, .ms-sheet)[data-mission="gaindesat-1c-1d"], :is(.mx-ri, .ms-sheet)[data-mission="khombole"], :is(.mx-ri, .ms-sheet)[data-mission="diamniadio"], :is(.mx-ri, .ms-sheet)[data-mission="centre-donnees"], :is(.mx-ri, .ms-sheet)[data-mission="lycees"],
+.st-gal-card[data-template="lycees"] { --cat: var(--cat-ciel); }
+:is(.mx-ri, .ms-sheet)[data-mission="constellation-securite"], .st-gal-card[data-template="constellation-securite"] { --cat: var(--cat-ardoise); }
+:is(.mx-ri, .ms-sheet)[data-mission="ninki-nanka"], :is(.mx-ri, .ms-sheet)[data-mission="tool"], .st-gal-card[data-template="tool"] { --cat: var(--cat-sahel); }
+:is(.mx-ri, .ms-sheet)[data-mission="gaal"], .st-gal-card[data-template="gaal"] { --cat: var(--cat-mangrove); }
+:is(.mx-ri, .ms-sheet)[data-mission="pikine"], .st-gal-card[data-template="pikine"] { --cat: var(--cat-banco); }
+:is(.mx-ri, .ms-sheet)[data-mission="feux"], .st-gal-card[data-template="feux"] { --cat: var(--cat-ocre); }
+:is(.mx-ri, .ms-sheet)[data-mission="air"], .st-gal-card[data-template="air"] { --cat: var(--cat-bissap); }
+:is(.mx-ri, .ms-sheet)[data-mission="langue"], :is(.mx-ri, .ms-sheet)[data-mission="mangroves"], .st-gal-card[data-template="langue"], .st-gal-card[data-template="mangroves"] { --cat: var(--cat-ocean); }
+/* the dot sits after the mission name (the status glyph keeps the first place) */
+.mx-ri .mx-ri-t::after, .ms-sheet .ms-name::after, .st-gal-card .st-gal-title::after {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; vertical-align: .12em; border-radius: 2px; background: var(--cat, transparent);
+}
+.gl-app[data-rail="folded"] .mx-ri .mx-ri-t::after { display: none; }
+
+/* ------------------------------------------------------------ 6. nothing inside the night scenes: the sky view of Cours keeps its own cards */
+.cs-sky .cs-card { box-shadow: none; }

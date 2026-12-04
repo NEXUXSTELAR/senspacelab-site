@@ -1,0 +1,98 @@
+/* GaindéLab v7 — « Suis GaindéSat-1A » (agent G2): night map (d3, equirectangular) in the canvas, time line below,
+ * city, passes, sky plot and altitude chart in the inspector. Common instrument parts: sims-signal.css (.ins-*). */
+
+/* ---- scene: the map keeps the aspect ratio of its view, centred in the canvas */
+.gs-scene { display: grid; }
+.gs-map-wrap { position: absolute; inset: 40px 16px 48px; display: grid; place-items: center; }
+.gs-map { position: relative; width: 100%; aspect-ratio: var(--ar, 2 / 1); }
+.gs-map > canvas, .gs-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.gs-replay { position: absolute; z-index: 2; left: 16px; top: 12px; font-size: 12px; line-height: 16px; color: var(--n-text-2); }
+
+/* map layers: night tokens; every layer has its own line pattern */
+.gs-night path { fill: rgb(3 5 10 / .5); }
+.gs-term path { fill: none; stroke: var(--sun); stroke-width: 1.2; stroke-dasharray: 5 4; opacity: .7; }
+.gs-foot path { fill: rgb(111 211 232 / .10); }
+.gs-footLine path { fill: none; stroke: var(--n-real); stroke-width: 1.2; stroke-dasharray: 1 3; stroke-linecap: round; }
+.gs-past path { fill: none; stroke: var(--n-real); stroke-width: 2; }
+.gs-future path { fill: none; stroke: var(--n-text-2); stroke-width: 1.4; stroke-dasharray: 4 5; opacity: .8; }
+.gs-cities circle { fill: var(--n-text); stroke: var(--night); stroke-width: 2; }
+.gs-cities .is-on circle { fill: var(--n-mine); stroke: var(--night); stroke-width: 2.5; }
+.gs-cities text { fill: var(--n-text); font: 600 13px var(--f-sans); paint-order: stroke; stroke: var(--night); stroke-width: 3.5px; stroke-linejoin: round; }
+.gs-cities text.big { font-size: 22px; stroke-width: 5px; }
+.gs-sat .ring { fill: none; stroke: var(--n-text); stroke-width: 1.5; }
+.gs-sat .dot { fill: var(--n-text); }
+.gs-map[data-view="west"] .gs-past path { stroke-width: 2.6; }
+.gs-tag { position: absolute; z-index: 2; transform: translate(14px, -50%); padding: 2px 8px; border-radius: var(--r-sm); background: var(--night-2); border: 1px solid var(--night-line); color: var(--n-text); font: 500 12px/18px var(--f-mono); white-space: nowrap; pointer-events: none; }
+.gs-tag.left { transform: translate(calc(-100% - 14px), -50%); }
+.gs-lg-track { color: var(--n-real); } .gs-lg-track i { border-top-style: solid; }
+.gs-lg-next { color: var(--n-text-2); } .gs-lg-next i { border-top-style: dashed; }
+.gs-lg-foot { color: var(--n-real); } .gs-lg-foot i { border-top-style: dotted; border-top-width: 3px; }
+.gs-lg-term { color: var(--sun); } .gs-lg-term i { border-top-style: dashed; }
+
+/* ---- time line (grid area "timeline" of the shell) */
+.gs-timeline { grid-area: timeline; display: grid; grid-template-columns: 236px minmax(0, 1fr); align-items: center; gap: 20px; padding: 10px 20px 8px; background: var(--surface); border-top: 1px solid var(--line); }
+.gs-clock { display: grid; gap: 2px; }
+.gs-date { font: 500 15px/20px var(--f-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.gs-date-note { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.gs-range { --c: var(--mine); }
+.gs-speed > button { font-family: var(--f-mono); font-size: 12px; }
+
+/* ---- inspector */
+div.gs-cities { /* the inspector list; the SVG layer of the map shares the class name */  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 2px; border-radius: var(--r); background: var(--surface-2); }
+.gs-cities button { min-height: 40px; border: 0; border-radius: 6px; background: transparent; font-weight: 500; font-size: var(--t-small); color: var(--ink-2); padding: 3px 4px; line-height: 16px; }
+.gs-cities button small { display: block; font-weight: 400; font-size: 11px; color: var(--ink-3); }
+.gs-cities button:hover { color: var(--ink); }
+.gs-cities button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+.gs-light[data-light="sun"] { color: var(--warn); }
+.gs-under { font-family: var(--f-sans); color: var(--ink-3); }
+.gs-live { margin-top: 10px; }
+.gs-live p { color: var(--ink); }
+.gs-pass-city { font-weight: 500; color: var(--ink-3); margin-left: 4px; }
+.gs-passes { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.gs-pass { width: 100%; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px 10px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: var(--t-small); line-height: var(--lh-small); transition: border-color var(--dur-2) var(--ease-standard); }
+.gs-pass:hover { border-color: var(--line-strong); }
+.gs-pass.sel { border-color: var(--ink); }
+.gs-pass.live { background: var(--mine-tint); border-color: var(--mine); }
+.gs-pass .when b { font-weight: 600; }
+.gs-pass .when em { font-style: normal; font-weight: 600; color: var(--mine); margin-left: 4px; }
+.gs-pass .el { grid-row: span 2; text-align: right; display: grid; align-content: start; }
+.gs-pass .el b { font: 500 18px/22px var(--f-mono); font-variant-numeric: tabular-nums; }
+.gs-pass .el small { font-size: 11px; color: var(--ink-3); }
+.gs-pass .meta { font-size: 12px; color: var(--ink-3); }
+.gs-pass .sig { grid-column: 1 / -1; font-size: 12px; font-weight: 500; }
+.gs-pass .sig::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: currentColor; }
+.sig.ok { color: var(--ok); } .sig.mid { color: var(--warn); } .sig.no { color: var(--ko); }
+.gs-empty { font-size: var(--t-small); color: var(--ink-2); padding: 8px 0; }
+.gs-sky { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 12px; }
+.gs-sky svg { width: 132px; height: 132px; background: var(--night); border-radius: 50%; }
+.sky-grid circle { fill: none; stroke: var(--night-line); stroke-width: 1; }
+.sky-grid circle:first-child { stroke: var(--n-text-2); stroke-width: 1.2; }
+.sky-grid text { fill: var(--n-text-2); font: 500 12px var(--f-sans); text-anchor: middle; }
+.sky-track { fill: none; stroke: var(--n-text-2); stroke-width: 2; stroke-dasharray: 3 4; stroke-linecap: round; }
+.sky-sig { fill: none; stroke: var(--n-real); stroke-width: 4; stroke-linecap: round; }
+.sky-dot { fill: var(--n-mine); stroke: var(--night); stroke-width: 2; }
+.gs-chart { width: 100%; height: auto; display: block; margin-top: 2px; }
+.gs-chart .c-axes line { stroke: var(--line); stroke-width: 1; }
+.gs-chart .c-axes text, .gs-chart .c-wait { fill: var(--ink-3); font: 400 11px var(--f-mono); }
+.gs-chart .c-line { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.gs-chart .c-cursor { stroke: var(--mine); stroke-width: 1.5; }
+.gs-chart .c-dot { fill: var(--mine); stroke: var(--surface); stroke-width: 2; }
+.gs-chart .c-marks circle { fill: var(--surface); stroke: var(--ok); stroke-width: 2; }
+.gs-chart .c-hit { fill: transparent; cursor: crosshair; }
+[data-drop] { margin-top: 8px; }
+.gs-expert { margin-top: 10px; }
+.gs-expert .tle-head { color: var(--ink-3); margin-bottom: 4px; }
+.gs-expert .tle { margin: 0 0 8px; padding: 6px 8px; border-radius: var(--r-sm); background: var(--surface-2); font: 11px/1.6 var(--f-mono); white-space: pre; overflow-x: auto; color: var(--ink); }
+.gs-expert .h1 { color: var(--accent); font-weight: 500; } .gs-expert .h2 { color: var(--ok); font-weight: 500; } .gs-expert .h3 { color: var(--mine); font-weight: 500; }
+html.expert .gs-expert.expert-only { display: block; }
+
+/* ---- phone */
+@media (max-width: 1023px) {
+  .gs-map-wrap { inset: 34px 8px 56px; }
+  .gs-timeline { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 8px 12px 6px; }
+  .gs-legend { display: none; }
+  .gs-tag { font-size: 11px; padding: 1px 6px; transform: translate(9px, -50%); }
+  .gs-app .gs-speed { display: none; }
+}
+@media (max-width: 1023px) { .gs-app .gs-timeline { margin-bottom: 64px; } }
+@media (max-width: 1023px) { .gs-app .gl-crumb, .gs-app [data-sim-prev], .gs-app [data-sim-next], .gs-app .gl-toolbar .gl-tool-sep { display: none; } }

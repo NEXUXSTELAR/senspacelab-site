@@ -1,0 +1,90 @@
+/* GaindéLab v7 — instruments of agent G2 (signal, décodeur, GaindéSat, gnomon, vie de 1A) and the "signal" family.
+ * 1. What the five G2 pages add to the common instrument shell of sim.css (the shared .ins-* components live in sim.css
+ *    since the integration, Z6: the copies that were here are removed). Built on the shell of shell.css.
+ * 2. signal.html, decodeur.html. The GPS styles (.gp-*) live in sim.css (gps.html does not load this file).
+ * Colours: tokens.css only. Inside a night scene, verdicts are doubled by a line pattern (solid, dashed, dotted). */
+
+/* ===================================================================== 1. instrument shell */
+.gl-toolbar a.gl-icon-btn { color: var(--ink-2); }
+.gl-toolbar .btn-sm { height: 30px; min-height: 30px; }
+
+/* current challenge mirrored at the top of the inspector (simkit: [data-ch-now]); instruments list of the rail */
+.ins-ch-now { display: none; }
+@media (max-width: 1023px) { .ins-ch-now { display: grid; gap: 2px; padding: 6px 16px 10px; border-bottom: 1px solid var(--line); font-size: var(--t-small); line-height: var(--lh-small); } .ins-ch-now span { color: var(--ink-3); } .ins-ch-now b { font-weight: 600; } }
+.ins-sims .ins-sim { justify-content: space-between; font-size: var(--t-small); min-height: 28px; }
+
+/* ===================================================================== 2a. signal */
+.sg-rx { position: absolute; z-index: 3; right: 16px; top: 12px; width: min(380px, 42%); padding: 10px 12px; border-radius: var(--r-sm); background: var(--night-2); border: 1px solid var(--night-line); }
+.sg-rx-head { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--n-text); margin-bottom: 6px; }
+.sg-rx-head span + span { font-weight: 500; }
+.sg-rx-clear { color: var(--ins-clear); } .sg-rx-marginal { color: var(--ins-marginal); } .sg-rx-lost { color: var(--ins-lost); }
+.sg-rx-hex, .sg-rx-txt { font-family: var(--f-mono); font-size: 12px; line-height: 18px; color: var(--n-text-2); word-spacing: -1px; }
+.sg-rx-txt { margin-top: 4px; color: var(--n-text); letter-spacing: 0.02em; }
+.sg-rx i { font-style: normal; color: #4A5468; }
+@media (max-width: 767px) { .sg-rx { left: 12px; right: 12px; top: auto; bottom: 52px; width: auto; } .sg-rx-hex { display: none; } }
+
+/* ===================================================================== 2b. décodeur (light instrument: a hex editor) */
+.dc-scene { background: var(--bg); overflow: auto; }
+.dc-inst { display: grid; gap: 14px; padding: 16px 20px 20px; max-width: 980px; }
+.dc-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; font-size: var(--t-small); line-height: var(--lh-small); color: var(--ink-3); }
+.dc-head b { color: var(--ink); font-weight: 600; }
+.dc-grid { display: grid; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-family: var(--f-mono); }
+.dc-row { display: grid; grid-template-columns: 34px repeat(16, minmax(0, 1fr)); gap: 2px; align-items: stretch; }
+.dc-row:nth-child(4n+1) .dc-off { color: var(--ink-2); }
+.dc-off { font-size: 11px; color: var(--ink-3); align-self: center; font-variant-numeric: tabular-nums; }
+.dc-cell { position: relative; min-width: 0; height: 28px; border: 0; border-radius: 3px; padding: 0; font: 500 13px var(--f-mono); color: var(--ink); background: transparent; box-shadow: inset 0 -2px 0 var(--reg, transparent); cursor: pointer; transition: background-color var(--dur-1) var(--ease-standard); }
+.dc-cell:nth-child(9) { margin-right: 6px; }
+.dc-cell i { font-style: normal; color: var(--ink-3); }
+.dc-cell:hover { background: var(--surface-2); }
+.dc-cell.is-field { background: var(--accent-tint); }
+.dc-cell.sel { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.dc-cell.sel i { color: var(--on-accent); }
+.dc-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 1; }
+.dc-empty { background: transparent; box-shadow: none; cursor: default; }
+.dc-dest { --reg: #2D5A9D; } .dc-src { --reg: #6A3FB5; } .dc-ctrl { --reg: #8F8B80; } .dc-info { --reg: #2F6B3A; } .dc-block { --reg: #DAD7CF; } .dc-text { --reg: #8F410E; }
+.dc-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.dc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dc-legend i { width: 16px; height: 3px; border-radius: 1px; }
+.dc-k-dest i { background: #2D5A9D; } .dc-k-src i { background: #6A3FB5; } .dc-k-ctrl i { background: #8F8B80; } .dc-k-info i { background: #2F6B3A; } .dc-k-block i { background: #DAD7CF; box-shadow: inset 0 0 0 1px #8F8B80; } .dc-k-text i { background: #8F410E; }
+.dc-chain { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.dc-step { display: grid; align-content: start; gap: 6px; padding: 12px 14px; border-right: 1px solid var(--line); }
+.dc-step:last-child { border-right: 0; }
+.dc-arrow { display: none; }
+.dc-sl { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.dc-sv { font: 500 28px/32px var(--f-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.dc-sn { font-size: 12px; color: var(--ink-3); font-family: var(--f-mono); }
+.dc-bitrow { display: flex; gap: 2px; }
+.dc-bit { display: grid; justify-items: center; width: 26px; padding: 3px 0 2px; border-radius: 3px; background: var(--surface-2); }
+.dc-bit b { font: 500 17px/22px var(--f-mono); color: var(--ink-3); }
+.dc-bit small { font-size: 10px; line-height: 12px; color: var(--ink-3); font-family: var(--f-mono); }
+.dc-bit.on { background: var(--ink); } .dc-bit.on b { color: #fff; } .dc-bit.on small { color: #C9CCD2; }
+.dc-sm { font-size: var(--t-dense); line-height: var(--lh-dense); color: var(--ink); font-weight: 500; }
+html.expert .dc-form.expert-only { display: grid; }
+.dc-form + .dc-form { margin-top: 14px; }
+@media (max-width: 1279px) { .dc-chain { grid-template-columns: auto minmax(0, 1fr); } .dc-step:nth-child(2) { border-right: 0; } .dc-step:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+@media (max-width: 767px) {
+  .dc-inst { padding: 10px 8px 90px; gap: 10px; }
+  .dc-grid { padding: 6px 4px; }
+  .dc-row { grid-template-columns: 20px repeat(16, minmax(0, 1fr)); gap: 1px; }
+  .dc-off { font-size: 8.5px; }
+  .dc-cell { height: 22px; font-size: 10px; border-radius: 2px; }
+  .dc-cell:nth-child(9) { margin-right: 2px; }
+  .dc-chain { grid-template-columns: minmax(0, 1fr); }
+  .dc-step { border-right: 0; border-bottom: 1px solid var(--line); }
+  .dc-bit { width: 24px; }
+}
+
+/* phone: keep the scene clear of the inspector sheet (64 px visible) and shorten the toolbar */
+@media (max-width: 767px) {
+  .ins-app .gl-crumb > a, .ins-app .gl-crumb > span { display: none; }
+  .ins-app .gl-crumb { font-size: 0; } .ins-app .gl-crumb b { font-size: var(--t-dense); }
+  .ins-app .ins-legend { display: none; }
+  .ins-app .sg-rx { bottom: 76px; }
+  .ins-app .gl-toolbar { gap: 4px; padding: 0 6px; }
+  .ins-play { min-width: 0; }
+}
+
+/* phone toolbar: previous / next live in the rail list, the projector in the palette (P) */
+@media (max-width: 1023px) {
+  .ins-app [data-sim-prev], .ins-app [data-sim-next], .ins-app .gl-toolbar .gl-tool-sep, .ins-app .gl-toolbar [data-projector] { display: none; }
+}

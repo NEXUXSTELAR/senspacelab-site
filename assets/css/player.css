@@ -1,0 +1,197 @@
+/* GaindéLab v7 — the mission Player (GLPlayer), its telemetry panel (GLTelemetry) and tracks (GLTracks).
+ * Lot A (A3). Night surface only inside the frame; numbers in Plex Mono with tabular figures; no shadow, no glow,
+ * no gradient in the interface (the only gradients are the physical rendering of the scene). Radius 0 for the scene.
+ * S4 (4/12/2026): the scene breathes — pill and « Données » button on the scene, the panel next to it or under it. */
+
+.gl-player {
+  --pl-pad: 16px; --pl-aside: 300px;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(200px, 1fr) minmax(0, auto) auto;
+  min-height: 320px; height: 100%;
+  background: var(--night); color: var(--n-text); border-radius: 0; overflow: hidden; isolation: isolate;
+  font-family: var(--f-sans); container-type: inline-size; container-name: player;
+}
+.gl-player:focus-visible { outline: 2px solid var(--n-accent); outline-offset: -2px; }
+.gl-player[data-density="mini"] { grid-template-rows: minmax(0, 1fr) auto; min-height: 240px; }
+
+/* ---------------------------------------------------------- main: the scene, and the "Données" panel next to it or under it
+   (S4, rule 3 « la 3D respire » : nothing but a short pill and one button is laid on the scene) */
+.gl-player-main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-height: 0; }
+.gl-player[data-layout="side"].is-data .gl-player-main { grid-template-columns: minmax(0, 1fr) var(--pl-aside); }
+.gl-player[data-layout="under"].is-data .gl-player-main { grid-template-rows: minmax(160px, 1fr) minmax(0, max-content); }
+.gl-player-stage { position: relative; min-height: 0; min-width: 0; overflow: hidden; }
+.gl-player .gl-player-scene { position: absolute; inset: 0; }
+.gl-player-scene > canvas, .gl-player-flat { display: block; width: 100%; height: 100%; }
+
+/* the pill: status + short name, top left */
+.gl-player-id {
+  position: absolute; top: 12px; left: 12px; z-index: 4; margin: 0; max-width: calc(100% - 140px);
+  display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px 3px 4px; pointer-events: none;
+  font-size: 13px; line-height: 18px; background: rgb(10 13 20 / .62); border: 1px solid rgb(255 255 255 / .08); border-radius: 999px;
+}
+.gl-player-id .status { flex: none; }
+.gl-player-id b { font-weight: 600; color: var(--n-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* the "Données" button, top right */
+.gl-player-data-btn {
+  position: absolute; top: 12px; right: 12px; z-index: 4;
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 8px;
+  appearance: none; border: 1px solid var(--night-line); border-radius: var(--r, 8px); background: rgb(10 13 20 / .62);
+  color: var(--n-text); font: 500 13px/1 var(--f-sans); cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-standard), border-color var(--dur-2) var(--ease-standard);
+}
+.gl-player-data-btn:hover { background: var(--night-2); border-color: var(--n-text-2); }
+.gl-player-data-btn[aria-expanded="true"] { background: var(--night-2); border-color: var(--n-text-2); }
+
+/* the "Données" panel: an aside of the scene, never on it */
+.gl-player-hud {
+  position: relative; z-index: 3; min-height: 0; min-width: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  background: var(--night); display: flex; flex-direction: column;
+}
+.gl-player[data-layout="side"] .gl-player-hud { border-left: 1px solid var(--night-line); }
+.gl-player[data-layout="under"] .gl-player-hud { border-top: 1px solid var(--night-line); }
+.gl-player-info { padding: 10px 14px 12px; border-top: 1px solid var(--night-line); display: grid; gap: 4px; }
+.gl-player-info p { margin: 0; font: 400 12px/17px var(--f-mono); color: var(--n-text-2); font-variant-numeric: tabular-nums; }
+.gl-player-span > span { font-family: var(--f-sans); margin-right: 4px; }
+.gl-player-hud > .gl-telem:only-child + .gl-player-info, .gl-player-hud > .gl-player-info:first-child { border-top: 0; }
+
+/* ---------------------------------------------------------- telemetry panel */
+.gl-telem {
+  background: transparent; border: 0; border-radius: 0;
+  padding: 12px 14px 10px; color: var(--n-text);
+  font-family: var(--f-mono); font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums;
+}
+.gl-telem p { margin: 0; }
+.gl-telem-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.gl-telem-tag {
+  font: 500 12px/18px var(--f-mono); color: var(--n-real);
+  border: 1px solid var(--n-real); border-radius: var(--r-sm, 4px); padding: 0 6px;
+}
+.gl-telem-tag.is-announced { color: var(--n-announced); border: 1px dashed var(--n-announced); }
+.gl-telem-head b { font: 600 13px/20px var(--f-sans); }
+.gl-telem-date { color: var(--n-text); font-weight: 500; }
+/* the date is in the play bar right under the scene: not twice */
+.gl-player.has-bar .gl-telem-date { display: none; }
+.gl-telem-shift { color: var(--n-announced); font-size: 12px; border-bottom: 1px dotted currentColor; cursor: help; }
+.gl-telem-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px 14px; margin: 10px 0 10px;
+}
+.gl-player[data-layout="side"] .gl-telem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gl-telem-grid > div { min-width: 0; }
+.gl-telem-grid[hidden] { display: none; }
+.gl-telem-grid dt { font: 400 12px/16px var(--f-sans); color: var(--n-text-2); }
+.gl-telem-grid dd { margin: 2px 0 0; font: 500 14px/20px var(--f-mono); white-space: nowrap; }
+.gl-telem-light dd { display: flex; align-items: center; gap: 7px; }
+.gl-telem-sun { width: 9px; height: 9px; border-radius: 50%; background: var(--sun); flex: none; }
+.gl-telem-light .is-shadow .gl-telem-sun { background: transparent; border: 1.5px solid var(--n-text-2); }
+.gl-telem-contact.is-on dd { color: var(--n-real); }
+.gl-telem-empty { margin: 10px 0 8px !important; font: 400 14px/20px var(--f-sans); color: var(--n-text); }
+.gl-telem-meta { color: var(--n-text-2); font-size: 12px; line-height: 17px; padding-top: 8px; border-top: 1px solid var(--night-line); }
+.gl-telem-other { display: flex; align-items: center; gap: 8px; margin-top: 6px !important; color: var(--n-text-2); font-size: 12px; line-height: 17px; }
+.gl-telem-dash { width: 16px; height: 0; border-top: 1.5px dashed var(--n-announced); flex: none; }
+.gl-telem-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 0; flex-wrap: wrap; }
+.gl-telem-foot:empty { display: none; }
+.gl-telem-link { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--n-accent); font: 500 13px/20px var(--f-sans); text-decoration: none; }
+.gl-telem-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gl-telem-none .gl-telem-meta { border-top: 0; padding-top: 0; }
+.gl-player-hypo { font-family: var(--f-sans); }
+.gl-telem.is-compact .gl-telem-grid dd { font-size: 14px; }
+
+/* narrow frames (phone) */
+@container player (max-width: 520px) {
+  .gl-player > * { --pl-pad: 10px; }
+  .gl-player-id { top: 8px; left: 8px; max-width: calc(100% - 128px); }
+  .gl-player-data-btn { top: 8px; right: 8px; }
+  .gl-telem { padding: 8px 12px; }
+  .gl-telem-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 10px; margin: 6px 0 6px; }
+  .gl-telem-grid dd { font-size: 13px; line-height: 18px; }
+  .gl-player-info { padding: 8px 12px 10px; }
+}
+
+/* ---------------------------------------------------------- buttons on the night surface */
+.gl-player-btn, .gl-player-chip, .gl-player-rate, .gl-player-seg button {
+  appearance: none; border: 1px solid var(--night-line); background: transparent; color: var(--n-text);
+  border-radius: var(--r, 8px); height: 32px; font: 500 13px/1 var(--f-sans); cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-standard), border-color var(--dur-2) var(--ease-standard);
+}
+.gl-player-btn { width: 32px; display: inline-grid; place-items: center; padding: 0; flex: none; }
+.gl-player-btn[data-act="toggle"] { border-color: var(--n-text-2); }
+.gl-player-chip { padding: 0 10px; white-space: nowrap; }
+.gl-player-rate { padding: 0 8px; min-width: 64px; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.gl-player-btn:hover, .gl-player-chip:hover, .gl-player-rate:hover, .gl-player-seg button:hover { background: var(--night-2); border-color: var(--n-text-2); }
+.gl-player-btn:active, .gl-player-chip:active { transform: translateY(calc(1px * var(--move, 1))); }
+.gl-player :focus-visible { outline: 2px solid var(--n-accent); outline-offset: 1px; }
+.gl-player-seg { display: inline-flex; }
+.gl-player-seg button { padding: 0 10px; border-radius: 0; }
+.gl-player-seg button:first-child { border-radius: var(--r, 8px) 0 0 var(--r, 8px); }
+.gl-player-seg button:last-child { border-radius: 0 var(--r, 8px) var(--r, 8px) 0; margin-left: -1px; }
+.gl-player-seg button[aria-pressed="true"] { background: var(--night-2); border-color: var(--n-text-2); }
+
+/* ---------------------------------------------------------- play bar */
+.gl-player-fill { flex: 1 1 0; min-width: 0; }
+.gl-player-link { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--n-accent); font: 500 13px/20px var(--f-sans); text-decoration: none; }
+.gl-player-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gl-player-bar {
+  display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 8px var(--pl-pad);
+  border-top: 1px solid var(--night-line); background: var(--night);
+}
+.gl-player-sep { width: 1px; height: 20px; background: var(--night-line); margin: 0 4px; flex: none; }
+.gl-player-time { font: 500 13px/20px var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 208px; color: var(--n-text); }
+.gl-player-scrub {
+  --p: 0%; flex: 1 1 120px; min-width: 80px; height: 24px; margin: 0 6px; background: transparent; cursor: pointer; appearance: none;
+}
+.gl-player-scrub::-webkit-slider-runnable-track { height: 2px; background: var(--night-line); }
+.gl-player-scrub::-webkit-slider-thumb { appearance: none; width: 3px; height: 16px; margin-top: -7px; background: var(--n-mine); border-radius: 1px; }
+.gl-player-scrub::-moz-range-track { height: 2px; background: var(--night-line); }
+.gl-player-scrub::-moz-range-thumb { width: 3px; height: 16px; border: 0; background: var(--n-mine); border-radius: 1px; }
+.gl-player[data-density="mini"] .gl-player-bar { min-height: 40px; padding: 4px var(--pl-pad); }
+.gl-player[data-density="mini"] .gl-player-time { min-width: 0; font-size: 12px; color: var(--n-text-2); }
+
+/* ---------------------------------------------------------- deck: tracks + log */
+.gl-player-deck { display: grid; grid-template-columns: minmax(0, 1fr) 300px; border-top: 1px solid var(--night-line); min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.gl-tracks { padding: 10px var(--pl-pad); display: grid; gap: 6px; }
+.gl-track { display: grid; grid-template-columns: 150px minmax(0, 1fr) 132px; align-items: center; gap: 12px; height: 26px; }
+.gl-track[hidden] { display: none; }
+.gl-track-label { font: 500 13px/16px var(--f-sans); color: var(--n-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gl-track-label small { margin-left: 6px; font: 400 12px/16px var(--f-mono); color: var(--n-text-2); }
+.gl-track-plot { position: relative; height: 22px; cursor: pointer; }
+.gl-track-plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gl-track-value { font: 400 12px/16px var(--f-mono); color: var(--n-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.gl-track-marks { position: absolute; inset: 0; }
+.gl-track-mark {
+  position: absolute; top: 4px; width: 12px; height: 14px; margin-left: -6px; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.gl-track-mark::before { content: ""; position: absolute; left: 5px; top: 0; width: 2px; height: 14px; background: var(--n-text-2); }
+.gl-track-mark:hover::before, .gl-track-mark:focus-visible::before { background: var(--n-text); }
+.gl-player-log { border-left: 1px solid var(--night-line); padding: 10px var(--pl-pad); min-height: 0; display: flex; flex-direction: column; }
+.gl-player-log-title { margin: 0 0 6px; font: 600 13px/18px var(--f-sans); color: var(--n-text); }
+.gl-player-log-list { list-style: none; margin: 0; padding: 0; overflow: auto; max-height: 112px; font: 400 12px/18px var(--f-mono); }
+.gl-player-log-item { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 8px; color: var(--n-text); }
+.gl-player-log-item time { color: var(--n-text-2); font-variant-numeric: tabular-nums; }
+.gl-player-log-item[data-kind^="aos"] span { color: var(--n-real); }
+.gl-player-log-list:empty::before { content: "Les ombres, les contacts et les changements de TLE s’écrivent ici pendant la lecture."; color: var(--n-text-2); font-family: var(--f-sans); }
+
+@container player (max-width: 860px) {
+  .gl-player-deck { grid-template-columns: minmax(0, 1fr); }
+  .gl-player-log { border-left: 0; border-top: 1px solid var(--night-line); }
+  .gl-player-time { min-width: 0; }
+}
+/* mid-size frames (mission sheet column, about 680 px): the value of each track keeps its words, on two lines if needed */
+@container player (max-width: 900px) {
+  .gl-track { grid-template-columns: 104px minmax(0, 1fr) minmax(0, 170px); gap: 10px; height: auto; min-height: 26px; }
+  .gl-track-label small { display: none; }
+  .gl-track-value { white-space: normal; overflow: visible; text-overflow: clip; font-size: 11px; line-height: 14px; }
+  .gl-player-bar { flex-wrap: wrap; row-gap: 6px; }
+  .gl-player[data-density="full"] .gl-player-scrub, .gl-player[data-density="sim"] .gl-player-scrub { order: 10; flex-basis: 100%; margin: 2px 0 0; }
+}
+@container player (max-width: 640px) {
+  .gl-player-bar { flex-wrap: wrap; }
+  .gl-player-scrub { order: 10; flex-basis: 100%; margin: 4px 0 0; }
+  .gl-track { grid-template-columns: 96px minmax(0, 1fr); }
+  .gl-track-value { display: none; }
+  .gl-track-label small { display: none; }
+  .gl-player-chip { padding: 0 8px; }
+}
+
+/* reduced motion: the scene is frozen at the clock's instant; panels update in place */
+html[data-motion="reduced"] .gl-player-btn:active, html[data-motion="reduced"] .gl-player-chip:active { transform: none; }
+.gl-player-chip[aria-expanded="true"] { background: var(--night-2); border-color: var(--n-text-2); }

@@ -1,0 +1,52 @@
+/* GaindéLab v7 — scene.css : frames of the shared 3D scene (GLScene, js/ui/scene3d/). Lot A, agent A1.
+   A scene frame is a document: radius 0, night background, no shadow. Labels are DOM text (Plex Mono 12),
+   status shown by the line sample in front of the name (solid, dashes, dots), never by colour alone. */
+
+.gl-scene { position: relative; overflow: hidden; background: var(--night); color: var(--n-text); border-radius: 0; isolation: isolate; contain: layout paint; }
+.gl-scene-stage { position: absolute; inset: 0; z-index: 1; cursor: grab; outline: none; -webkit-tap-highlight-color: transparent; user-select: none; }
+.gl-scene-stage:focus-visible { box-shadow: inset 0 0 0 2px var(--n-accent); }
+.gl-scene-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.gl-scene-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; pointer-events: none; transition: opacity var(--dur-enter, 600ms) var(--ease-enter, ease); }
+.gl-scene.is-live .gl-scene-still { opacity: 0; }
+html[data-motion="reduced"] .gl-scene-still { transition-duration: var(--dur-2, 120ms); }
+
+.gl-scene-labels { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.gl-scene-label {
+  position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font: 500 11px/14px var(--f-mono); font-variant-numeric: tabular-nums; color: rgb(236 234 228 / .9);
+  padding: 1px 5px; border: 1px solid transparent; border-radius: 3px; background: rgb(10 13 20 / .55);
+  pointer-events: none; will-change: transform; transition: border-color var(--dur-2, 120ms) var(--ease-standard, ease), color var(--dur-2, 120ms);
+}
+.gl-scene-label[hidden] { display: none; }
+button.gl-scene-label { pointer-events: auto; cursor: pointer; appearance: none; margin: 0; }
+.gl-scene-label:hover, .gl-scene-label.is-hover, .gl-scene-label:focus-visible { border-color: var(--n-text-2); color: #fff; }
+.gl-scene-label:focus-visible { outline: 2px solid var(--n-accent); outline-offset: 2px; }
+.gl-scene-label > i { display: block; width: 10px; height: 0; border-top: 2px solid var(--n-text-2); }
+.gl-scene-label[data-status="real"] > i { border-top-color: var(--n-real); }
+.gl-scene-label[data-status="ended"] > i { border-top-color: rgb(111 211 232 / .6); }
+.gl-scene-label[data-status="announced"] > i { border-top: 2px dashed var(--n-announced); }
+.gl-scene-label[data-status="imagined"] > i { border-top: 2px dotted var(--n-imagined); }
+.gl-scene-label[data-status="mine"] > i { border-top: 2px solid var(--n-mine); }
+.gl-scene-label.is-station > i { width: 6px; height: 6px; border: 1.5px solid var(--n-text); border-radius: 0; transform: rotate(45deg); }
+/* S4 (4/12/2026, « la 3D respire ») : smaller, quieter labels ; only the main object's is always shown (labels.js) */
+.gl-scene-label { gap: 5px; }
+/* place names (Dakar): dark plate and full contrast on the bright Sahel ; never caught half-faded (no cross-fade) */
+.gl-scene-label.is-place { padding: 1px 5px; border-color: rgb(255 255 255 / .1); background: rgb(6 9 15 / .82); color: #F3F5F8; font-weight: 500; text-shadow: 0 1px 1px rgb(0 0 0 / .6); transition: none; }
+.gl-scene-label.is-place > i { display: none; }
+/* behind the Earth: still a solid plate (a half-transparent label over the globe reads as a smudge), quieter text */
+.gl-scene-label.is-behind { opacity: 1; border-style: dashed; border-color: var(--night-line); color: var(--n-text-2); background: rgb(6 9 15 / .7); }
+.gl-scene-label.is-behind .gl-scene-label-text::after { content: " (derrière la Terre)"; color: var(--n-text-2); font-weight: 400; }
+/* quiet labels (labelMode 'hover'): out of sight until hovered, focused or selected ; still in the tab order */
+.gl-scene-label { opacity: 1; transition: opacity var(--dur-2, 120ms) var(--ease-standard, ease), border-color var(--dur-2, 120ms) var(--ease-standard, ease), color var(--dur-2, 120ms); }
+.gl-scene-label.is-quiet:not(:focus-visible), .gl-scene-label.is-crowded:not(.is-hover):not(:focus-visible) { opacity: 0; pointer-events: none; }
+.gl-scene-label.is-selected { border-color: var(--n-text-2); color: #fff; }
+.gl-scene-label.is-away { transition: none; }   /* behind the Earth: shown or quiet at once, never half-faded on the limb */
+html[data-motion="reduced"] .gl-scene-label { transition: none; }
+
+/* 2D fallback and failures */
+.gl-scene.is-2d .gl-scene-stage { cursor: grab; }
+.gl-scene.is-failed::after { content: 'Scène indisponible sur cet appareil.'; position: absolute; left: 16px; bottom: 16px; font: 13px/18px var(--f-sans); color: var(--n-text-2); }
+
+/* reading aids laid on a scene by its page */
+.gl-scene-caption { position: absolute; z-index: 4; left: 16px; bottom: 16px; max-width: 42ch; font: 400 14px/20px var(--f-sans); color: var(--n-text); background: var(--night-2); border: 1px solid var(--night-line); border-radius: 4px; padding: 8px 10px; }
+.gl-scene-caption:empty { display: none; }

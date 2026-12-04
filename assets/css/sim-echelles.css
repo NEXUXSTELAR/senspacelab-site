@@ -1,0 +1,34 @@
+/* GaindéLab v7 — "Les échelles": a light survey drawing (sheet, grid, dimension lines) instead of the night frame.
+ * The scene keeps the instrument frame of sim.css (.ins-scene) but on the light surface. Tokens only. */
+.ins-scene.ech-stage { background: var(--surface); color: var(--ink); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.ech-stage .ins-scene-note { color: var(--ink-3); }
+.ech-canvas { touch-action: none; cursor: ns-resize; }
+.ech-handle { position: absolute; z-index: 2; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; pointer-events: none; }
+.ech-handle:focus { outline: none; }
+.ech-handle:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; }
+.ech-handle[hidden] { display: none; }
+
+/* zoom bar, bottom right of the drawing */
+.ech-zoom { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.ech-zoom .gl-icon-btn { font-family: var(--f-mono); font-size: 16px; }
+.ech-zrange { width: 130px; }
+
+/* inspector */
+.ech-how { margin-top: 10px; }
+.ech-out { font-family: var(--f-mono); color: var(--mine); font-variant-numeric: tabular-nums; }
+.ech-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ech-result { margin-top: 10px; }
+.ech-next { margin-top: 8px; }
+.ech-next[hidden], .ech-actions [hidden], .ech-result[hidden] { display: none; }
+.ech-table th, .ech-table td { text-align: left; vertical-align: top; }
+.ech-table td { font-size: 12px; white-space: nowrap; }
+.ech-table td small { display: block; font-family: var(--f-sans); font-size: 11px; color: var(--ink-3); white-space: normal; }
+.ech-table tr.cur th { color: var(--accent); }
+.ech-table .is-ok { color: var(--ok); }
+.ech-table .is-ko { color: var(--mine); }
+.ech-src { margin-top: 10px; }
+
+@media (max-width: 767px) {
+  .ech-zrange { width: 84px; }
+  .ech-zoom { right: 8px; bottom: 64px; }
+}

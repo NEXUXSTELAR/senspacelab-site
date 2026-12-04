@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un défi · GaindéLab</title>
+  <meta name="description" content="Un défi de GaindéLab : tu paries, tu essaies dans une vraie simulation, tu compares, tu comprends pourquoi, puis tu vois ce que ça change pour le Sénégal.">
+  <meta name="theme-color" content="#F3F2EE">
+  <meta name="gl-build-date" content="2026-12-04">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/shell.css">
+  <link rel="stylesheet" href="./assets/css/defi.css">
+  <link rel="stylesheet" href="./assets/css/couleurs.css">
+  <script>(function (d) { var h = d.documentElement, p = {}; h.classList.replace('no-js', 'js'); try { p = JSON.parse(localStorage.getItem('gaindelab.profile.v1') || '{}') || {}; } catch (e) { /* private mode */ }
+    var sys = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    h.dataset.motion = p.motion === 'reduced' || p.motion === 'full' ? p.motion : (sys ? 'reduced' : 'full');
+    h.dataset.depth = p.depth || 'lycee';
+    if (/[?&]static=1/.test(location.search)) h.classList.add('static');
+    if (/[?&]embed=1/.test(location.search) && window.parent !== window) h.classList.add('embed'); })(document);</script>
+</head>
+<body class="body-defi" data-space="cours" data-nav="colonne">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.4 5.6"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 2.2 4.5 5.4 4.5 9.2V16h-9v-4.3c0-3.8 1.5-7 4.5-9.2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7.5 13l-3 3v3l3-1.5M16.5 13l3 3v3l-3-1.5M10 19.5c.5 1.2 1.2 2 2 2s1.5-.8 2-2"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)"/><circle cx="20.2" cy="7.6" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-sat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1.2"/><path d="M9 12H6M18 12h-3"/><rect x="1.5" y="9.5" width="4.5" height="5" rx=".8"/><rect x="18" y="9.5" width="4.5" height="5" rx=".8"/><path d="M12 9V6.5M10.5 5.5a2.2 2.2 0 0 1 3 0"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="14" r="2"/><path d="M8.5 10.5a5 5 0 0 1 7 0M5.6 7.6a9 9 0 0 1 12.8 0M12 16v5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="17" height="10" rx="2.4"/><path d="M21.5 10.5v3"/><path d="M11.5 9l-2 3.2h3l-2 2.8" /></symbol>
+    <symbol id="i-earth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M4 8.5c2.5.3 3.5 1.8 3.2 3.6-.3 1.6 1.2 2.4 2.3 3.2.9.7.6 2.6.2 4.6M14 2.8c-.6 1.6.1 3 1.7 3.2 1.4.2 2 1.4 1.5 2.6-.5 1.3.4 2.4 1.8 2.5 1.2.1 2 .5 2.5 1.2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.2 7-11.5a7 7 0 1 0-14 0c0 5.3 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.2 4.5 3.5 4.8v13.4c3.7-.3 6.5.2 8.5 1.8 2-1.6 4.8-2.1 8.5-1.8V4.8C16.8 4.5 14 5 12 6.5zM12 6.5V20"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5 20.5V10l7-5 7 5v10.5M10 20.5v-5h4v5"/><circle cx="12" cy="10.5" r="1.6"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5L12 5l10 4.5-10 4.5L2 9.5z"/><path d="M6 11.4V16c1.6 1.6 3.6 2.4 6 2.4s4.4-.8 6-2.4v-4.6M22 9.5v5"/></symbol>
+    <symbol id="i-teacher" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="12.5" height="9" rx="1.6"/><circle cx="6" cy="9" r="2.6"/><path d="M1.8 20.5c.4-3.4 2-5.4 4.2-5.4 1.5 0 2.7.9 3.5 2.3l3.5-2.9"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.2 8-6.2s7.2 2.2 8 6.2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.75 5.84 6.4.78-4.72 4.4 1.2 6.33L12 17.03l-5.63 3.12 1.2-6.33-4.72-4.4 6.4-.78z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2c.5 3-1.3 4.6-3 6.3C7.8 10 6 12 6 15a6 6 0 0 0 12 0c0-2.2-1-4.2-2.4-5.6-.2 1.6-1 2.6-2 3 .6-3.6-.2-7.5-1.1-10.4z"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5l2.5 6M16 2.5l-2.5 6"/><circle cx="12" cy="15" r="6"/><path d="M12 12.2l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.6.5.8 1.2.8 2V17h6v-.7c0-.8.3-1.5.9-2A6.5 6.5 0 0 0 12 2.5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7 10l5 5 5-5M4 20.5h16"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 8.5a14 14 0 0 1 19 0M5.8 12a9 9 0 0 1 12.4 0M9.2 15.4a4 4 0 0 1 5.6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M3 3l18 18"/></symbol>
+    <symbol id="i-projector" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="9" rx="2.4"/><circle cx="16" cy="12.5" r="2.6"/><path d="M6 12.5h3.5M5 17v2.5M19 17v2.5M12 8l3-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5v17h17"/><path d="M7.5 15l3.5-4.5 3 2.5 5-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c3-4.2 7-6 11-5.2 3 .6 5.2 2.6 6.5 5.2-1.3 2.6-3.5 4.6-6.5 5.2-4 .8-8-1-11-5.2z"/><path d="M20 12l2-3.5v7z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-plant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V11M12 11c0-4 2.6-6.6 7.5-7 .1 4.6-2.6 7-7.5 7zM12 14c0-3-2-5-6-5.5-.2 3.6 2 5.6 6 5.5z"/><path d="M6 21.5h12"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.5 9.5 4.5 4.5 0 0 0 7 18.5z"/><path d="M9 21.5l1-1.6M13 21.5l1-1.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3M2 19.5c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M5 9.5c1-3.5 3.5-5.5 7-5.5s6 2 7 5.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5h6M10 2.5v6.2L4.3 18.4A2 2 0 0 0 6 21.5h12a2 2 0 0 0 1.7-3.1L14 8.7V2.5"/><path d="M7 14.5h10"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="14" height="13" rx="2.4"/><path d="M16.5 10l5-3v10l-5-3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9V3.5h11V9M6.5 17.5h-2a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2h-2"/><rect x="6.5" y="14" width="11" height="7" rx="1"/></symbol>
+    <symbol id="i-colonne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M12 21V3M8 17h8M9 12.5h6M10 8h4"/><circle cx="12" cy="3" r="1"/></symbol>
+    <symbol id="i-etabli" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v10M19 10v10M5 15h14"/><path d="M8 10V6.5h3V10M14 10V4h2.5v6"/></symbol>
+    <symbol id="i-carnet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4M11 8h5M11 12h5"/></symbol>
+
+    <!-- v7 (lot F): 20 px grid, 1.5 px stroke, no fill, currentColor -->
+    <symbol id="i-missions" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="10" rx="8" ry="3.6" transform="rotate(-24 10 10)"/><circle cx="10" cy="10" r="2.4"/><path d="M15.6 4.2v3.2M15.6 4.2h2.6l-.8 1.1.8 1.1h-2.6"/></symbol>
+    <symbol id="i-atelier" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V3l4 4"/><path d="M3 17h14l-4-4"/><path d="m10.5 6.5 3-1.5 3 1.5v3.4l-3 1.6-3-1.6z"/><path d="m10.5 6.5 3 1.6 3-1.6M13.5 8.1v3.4"/></symbol>
+    <symbol id="i-news" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="1.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/><circle cx="13" cy="13" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-data" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="14" height="13" rx="1.5"/><path d="M3 8h14M3 12.3h14M8 3.5v13"/></symbol>
+    <symbol id="i-idea" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="11" height="11" rx="1.5"/><path d="M6 7h5M6 10h3"/><path d="M7 17h10V7"/></symbol>
+    <symbol id="i-real" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-announced" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="4 3"/></symbol>
+    <symbol id="i-imagined" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="0.1 3"/></symbol>
+    <symbol id="i-depth-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h14"/><path d="M4 12h3"/></symbol>
+    <symbol id="i-depth-2" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h14"/><path d="M4 12h3M4 9h6"/></symbol>
+    <symbol id="i-depth-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h14"/><path d="M4 12h3M4 9h6M4 6h10"/></symbol>
+    <symbol id="i-open-mission" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 7 7-7 7-7-7z"/></symbol>
+    <symbol id="i-play-scene" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="0"/><path d="m8.5 7.5 4 2.5-4 2.5z"/></symbol>
+    <symbol id="i-cours" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5C8.3 4.2 6 3.8 3 4v11c3-.2 5.3.2 7 1.5 1.7-1.3 4-1.7 7-1.5V4c-3-.2-5.3.2-7 1.5z"/><path d="M10 5.5v11"/></symbol>
+    <symbol id="i-sims" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h14"/><path d="M4 14c2.5-7 9.5-9 12-9"/><circle cx="16" cy="5" r="1.3"/><path d="M4 14l2-1"/></symbol>
+    <symbol id="i-observer" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2 3 4.3 3 7s-1 5-3 7c-2-2-3-4.3-3-7s1-5 3-7z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="10" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="15.5" cy="10" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-me" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.8-3 3.2-4.6 6.2-4.6s5.4 1.6 6.2 4.6"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="10" rx="1.5"/><path d="M5 8h.01M8 8h.01M11 8h.01M14 8h.01M6 12h8"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 3.5 8.5 7 12"/><path d="M3.5 8.5H12a4.5 4.5 0 0 1 0 9H8"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="12" height="15" rx="1.5"/><path d="M7 6h6M7 10h.01M10 10h.01M13 10h.01M7 13.5h.01M10 13.5h.01M13 13.5h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7"/></symbol>
+    <symbol id="i-send" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"/><path d="M17.5 4v12"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c2.5 0 3.5-6 7-6s4.5 6 7 6"/><path d="M3 16h14"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="appbar gl-bar " data-header>
+  <div class="gl-bar-in">
+    <a class="gl-brand" href="./index.html" aria-label="GaindéLab, accueil" data-tip="Accueil" data-keys="g h"><svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#111418"/><circle cx="11" cy="13" r="5" fill="none" stroke="#ECEAE4" stroke-width="1.5"/><path d="M2.6 16.6C7 19.2 17.4 13.6 21.4 7.4" fill="none" stroke="#FFC629" stroke-width="1.5" stroke-linecap="round"/><circle cx="20.6" cy="8" r="1.9" fill="#111418" stroke="#FFC629" stroke-width="1.5"/></svg>
+<span>GaindéLab</span></a>
+    <nav class="gl-tabs" aria-label="Espaces">
+      <a class="gl-tab is-active" aria-current="page" href="./cours.html" data-tab="cours" data-tip="Comprendre : leçons à manipuler, parcours, annales, expériences, métiers" data-keys="g c">Cours</a>
+      <a class="gl-tab " href="./labo.html" data-tab="simulations" data-tip="Expérimenter : orbites, fusée, énergie, liaison, GPS…" data-keys="g s">Simulations</a>
+      <a class="gl-tab " href="./atelier.html" data-tab="atelier" data-tip="Concevoir et faire voler une mission ; outils de calcul" data-keys="g a">Atelier</a>
+      <a class="gl-tab " href="./missions.html" data-tab="missions" data-tip="Les missions du pays et les projets imaginés, du besoin à l’impact" data-keys="g m">Missions</a>
+      <a class="gl-tab " href="./observer.html" data-tab="observer" data-tip="Le Sénégal vu d’en haut : images réelles, mesures, usages" data-keys="g o">Observer</a>
+      <a class="gl-tab " href="./actualites.html" data-tab="actualites" data-tip="Annoncé / Réel, calendrier, journal du site, données ouvertes" data-keys="g n">Actualités</a>
+    </nav>
+    <div class="gl-bar-end">
+      <div class="gl-open-wrap" data-open-wrap hidden>
+        <button class="gl-open" type="button" data-open-mission aria-haspopup="menu" aria-expanded="false" data-tip="Mission ouverte" data-keys="g f">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-open-mission"/></svg><span class="gl-open-name" data-open-name></span><span class="gl-open-var" data-open-variant></span><span class="gl-verdict" data-open-verdict></span>
+        </button>
+        <div class="gl-menu" role="menu" aria-label="Mission ouverte" data-open-menu hidden></div>
+      </div>
+      <button class="gl-search" type="button" data-cmdk aria-label="Chercher (Ctrl K)" data-tip="Chercher, aller, calculer" data-keys="mod+k">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg><span class="gl-search-label">Chercher</span><kbd>Ctrl K</kbd>
+      </button>
+      <a class="gl-link gl-teach " href="./enseignants.html" data-tab="enseignants" data-tip="Séances, mode classe, paquet hors ligne" data-keys="g e">Enseignants</a>
+      <div class="gl-me-wrap">
+        <button class="gl-me " type="button" data-me aria-label="Moi" aria-haspopup="menu" aria-expanded="false" data-tip="Carnet, missions, profondeur, mouvement" data-keys="g u">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-me"/></svg><span>Moi</span>
+        </button>
+        <div class="gl-menu gl-menu-me" role="menu" aria-label="Moi" data-me-menu hidden>
+          <a role="menuitem" href="./carnet.html">Mon carnet</a>
+          <a role="menuitem" href="./atelier.html">Mes missions</a>
+          <a role="menuitem" class="gl-only-narrow" href="./enseignants.html">Enseignants</a>
+          <div class="gl-menu-sep" role="separator"></div>
+          <div class="gl-menu-label" id="gl-depth-l">Profondeur</div>
+          <div class="gl-menu-seg" role="group" aria-labelledby="gl-depth-l">
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-depth="decouverte">Découverte</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-depth="lycee">Lycée</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-depth="ingenieur">Ingénieur</button>
+          </div>
+          <div class="gl-menu-label" id="gl-motion-l">Mouvement</div>
+          <div class="gl-menu-seg" role="group" aria-labelledby="gl-motion-l">
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="system">Système</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="reduced">Réduit</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="full">Complet</button>
+          </div>
+          <div class="gl-menu-sep" role="separator"></div>
+          <button type="button" role="menuitem" data-shortcuts>Raccourcis clavier <kbd>?</kbd></button>
+          <a role="menuitem" href="./a-propos.html">À propos et méthode</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="gl-tabbar" aria-label="Espaces, barre du bas">
+  <a class="gl-tabbar-item is-active" aria-current="page" href="./cours.html" data-tab="cours"><svg width="20" height="20" aria-hidden="true"><use href="#i-cours"/></svg><span>Cours</span></a>
+  <a class="gl-tabbar-item " href="./labo.html" data-tab="simulations"><svg width="20" height="20" aria-hidden="true"><use href="#i-sims"/></svg><span>Simulations</span></a>
+  <a class="gl-tabbar-item " href="./atelier.html" data-tab="atelier"><svg width="20" height="20" aria-hidden="true"><use href="#i-atelier"/></svg><span>Atelier</span></a>
+  <a class="gl-tabbar-item " href="./missions.html" data-tab="missions"><svg width="20" height="20" aria-hidden="true"><use href="#i-missions"/></svg><span>Missions</span></a>
+  <div class="gl-plus-wrap">
+    <button class="gl-tabbar-item gl-plus" type="button" data-plus aria-haspopup="menu" aria-expanded="false"><svg width="20" height="20" aria-hidden="true"><use href="#i-more"/></svg><span>Plus</span></button>
+    <div class="gl-menu gl-menu-plus" role="menu" aria-label="Plus" data-plus-menu hidden>
+      <a role="menuitem" class="" href="./observer.html">Observer</a>
+      <a role="menuitem" class="" href="./actualites.html">Actualités</a>
+      <a role="menuitem" class="" href="./enseignants.html">Enseignants</a>
+      <a role="menuitem" href="./atelier.html" data-plus-open hidden>Mission ouverte</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<div data-defi data-h="h1" data-root="./"></div>
+<noscript><p class="wrap" style="padding:24px 0">Les défis ont besoin de JavaScript. Les simulations sont aussi accessibles dans <a href="outils.html">les outils</a>.</p></noscript>
+
+</main>
+<footer class="site-footer">
+  <div class="gl-footer-in">
+    <nav class="gl-footer-nav" aria-label="Pied de page">
+      <a href="./a-propos.html">À propos</a>
+      <a href="./methode.html">Méthode</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./donnees.html">Données ouvertes</a>
+      <a href="./a-propos.html#contact">Indépendance</a>
+      <a href="./a-propos.html#hors-ligne">Télécharger le site</a>
+    </nav>
+    <p class="gl-footer-date">Contenu à jour au <time datetime="2026-12-04">04/12/2026</time></p>
+    <p class="gl-footer-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p>
+  </div>
+</footer>
+
+<div class="toast-zone" aria-live="polite"></div>
+<script src="./assets/js/ui/migrate.js"></script>
+<script src="./assets/js/ui/progress.js"></script>
+<script src="./assets/js/core/spring.js"></script>
+<script src="./assets/js/core/statechart.js"></script>
+<script src="./assets/js/ui/shell/profile.js"></script>
+<script src="./assets/js/ui/shell/motion.js"></script>
+<script src="./assets/js/ui/shell/keys.js"></script>
+<script src="./assets/js/ui/shell/commands.js"></script>
+<script src="./assets/js/ui/shell/toast.js"></script>
+<script src="./assets/js/ui/shell/undo.js"></script>
+<script src="./assets/js/ui/shell/flip.js"></script>
+<script src="./assets/js/ui/shell/peek.js"></script>
+<script src="./assets/js/ui/shell/contextmenu.js"></script>
+<script src="./assets/js/ui/shell/inspector.js"></script>
+<script src="./assets/js/ui/shell/marks.js"></script>
+<script src="./assets/js/ui/shell/openmission.js"></script>
+<script src="./assets/js/ui/shell/shell.js"></script>
+<script src="./assets/js/ui/site.js"></script>
+<script src="./assets/js/ui/palette.js"></script>
+<script src="./assets/js/core/physics.js"></script>
+<script src="./assets/data/defis.js"></script>
+<script src="./assets/js/ui/carnet.js"></script>
+<script src="./assets/js/ui/defi.js"></script>
+</body>
+</html>

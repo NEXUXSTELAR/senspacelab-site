@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enseignants · GaindéLab</title>
+  <meta name="description" content="GaindéLab en classe : séances prêtes de 55 minutes, mode classe pour un seul écran projeté, fiches A4 par simulation, correspondance avec le programme et paquet hors ligne.">
+  <meta name="theme-color" content="#F3F2EE">
+  <meta name="gl-build-date" content="2026-12-04">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/shell.css">
+  <link rel="stylesheet" href="./assets/css/enseignants.css">
+  <link rel="stylesheet" href="./assets/css/couleurs.css">
+  <script>(function (d) { var h = d.documentElement, p = {}; h.classList.replace('no-js', 'js'); try { p = JSON.parse(localStorage.getItem('gaindelab.profile.v1') || '{}') || {}; } catch (e) { /* private mode */ }
+    var sys = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    h.dataset.motion = p.motion === 'reduced' || p.motion === 'full' ? p.motion : (sys ? 'reduced' : 'full');
+    h.dataset.depth = p.depth || 'lycee';
+    if (/[?&]static=1/.test(location.search)) h.classList.add('static');
+    if (/[?&]embed=1/.test(location.search) && window.parent !== window) h.classList.add('embed'); })(document);</script>
+</head>
+<body class="body-page" data-space="enseignants" data-nav="enseignants">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.4 5.6"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 2.2 4.5 5.4 4.5 9.2V16h-9v-4.3c0-3.8 1.5-7 4.5-9.2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7.5 13l-3 3v3l3-1.5M16.5 13l3 3v3l-3-1.5M10 19.5c.5 1.2 1.2 2 2 2s1.5-.8 2-2"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)"/><circle cx="20.2" cy="7.6" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-sat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1.2"/><path d="M9 12H6M18 12h-3"/><rect x="1.5" y="9.5" width="4.5" height="5" rx=".8"/><rect x="18" y="9.5" width="4.5" height="5" rx=".8"/><path d="M12 9V6.5M10.5 5.5a2.2 2.2 0 0 1 3 0"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="14" r="2"/><path d="M8.5 10.5a5 5 0 0 1 7 0M5.6 7.6a9 9 0 0 1 12.8 0M12 16v5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="17" height="10" rx="2.4"/><path d="M21.5 10.5v3"/><path d="M11.5 9l-2 3.2h3l-2 2.8" /></symbol>
+    <symbol id="i-earth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M4 8.5c2.5.3 3.5 1.8 3.2 3.6-.3 1.6 1.2 2.4 2.3 3.2.9.7.6 2.6.2 4.6M14 2.8c-.6 1.6.1 3 1.7 3.2 1.4.2 2 1.4 1.5 2.6-.5 1.3.4 2.4 1.8 2.5 1.2.1 2 .5 2.5 1.2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.2 7-11.5a7 7 0 1 0-14 0c0 5.3 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.2 4.5 3.5 4.8v13.4c3.7-.3 6.5.2 8.5 1.8 2-1.6 4.8-2.1 8.5-1.8V4.8C16.8 4.5 14 5 12 6.5zM12 6.5V20"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5 20.5V10l7-5 7 5v10.5M10 20.5v-5h4v5"/><circle cx="12" cy="10.5" r="1.6"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5L12 5l10 4.5-10 4.5L2 9.5z"/><path d="M6 11.4V16c1.6 1.6 3.6 2.4 6 2.4s4.4-.8 6-2.4v-4.6M22 9.5v5"/></symbol>
+    <symbol id="i-teacher" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="12.5" height="9" rx="1.6"/><circle cx="6" cy="9" r="2.6"/><path d="M1.8 20.5c.4-3.4 2-5.4 4.2-5.4 1.5 0 2.7.9 3.5 2.3l3.5-2.9"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.2 8-6.2s7.2 2.2 8 6.2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.75 5.84 6.4.78-4.72 4.4 1.2 6.33L12 17.03l-5.63 3.12 1.2-6.33-4.72-4.4 6.4-.78z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2c.5 3-1.3 4.6-3 6.3C7.8 10 6 12 6 15a6 6 0 0 0 12 0c0-2.2-1-4.2-2.4-5.6-.2 1.6-1 2.6-2 3 .6-3.6-.2-7.5-1.1-10.4z"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5l2.5 6M16 2.5l-2.5 6"/><circle cx="12" cy="15" r="6"/><path d="M12 12.2l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.6.5.8 1.2.8 2V17h6v-.7c0-.8.3-1.5.9-2A6.5 6.5 0 0 0 12 2.5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7 10l5 5 5-5M4 20.5h16"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 8.5a14 14 0 0 1 19 0M5.8 12a9 9 0 0 1 12.4 0M9.2 15.4a4 4 0 0 1 5.6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M3 3l18 18"/></symbol>
+    <symbol id="i-projector" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="9" rx="2.4"/><circle cx="16" cy="12.5" r="2.6"/><path d="M6 12.5h3.5M5 17v2.5M19 17v2.5M12 8l3-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5v17h17"/><path d="M7.5 15l3.5-4.5 3 2.5 5-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c3-4.2 7-6 11-5.2 3 .6 5.2 2.6 6.5 5.2-1.3 2.6-3.5 4.6-6.5 5.2-4 .8-8-1-11-5.2z"/><path d="M20 12l2-3.5v7z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-plant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V11M12 11c0-4 2.6-6.6 7.5-7 .1 4.6-2.6 7-7.5 7zM12 14c0-3-2-5-6-5.5-.2 3.6 2 5.6 6 5.5z"/><path d="M6 21.5h12"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.5 9.5 4.5 4.5 0 0 0 7 18.5z"/><path d="M9 21.5l1-1.6M13 21.5l1-1.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3M2 19.5c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M5 9.5c1-3.5 3.5-5.5 7-5.5s6 2 7 5.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5h6M10 2.5v6.2L4.3 18.4A2 2 0 0 0 6 21.5h12a2 2 0 0 0 1.7-3.1L14 8.7V2.5"/><path d="M7 14.5h10"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="14" height="13" rx="2.4"/><path d="M16.5 10l5-3v10l-5-3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9V3.5h11V9M6.5 17.5h-2a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2h-2"/><rect x="6.5" y="14" width="11" height="7" rx="1"/></symbol>
+    <symbol id="i-colonne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M12 21V3M8 17h8M9 12.5h6M10 8h4"/><circle cx="12" cy="3" r="1"/></symbol>
+    <symbol id="i-etabli" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v10M19 10v10M5 15h14"/><path d="M8 10V6.5h3V10M14 10V4h2.5v6"/></symbol>
+    <symbol id="i-carnet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4M11 8h5M11 12h5"/></symbol>
+
+    <!-- v7 (lot F): 20 px grid, 1.5 px stroke, no fill, currentColor -->
+    <symbol id="i-missions" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="10" rx="8" ry="3.6" transform="rotate(-24 10 10)"/><circle cx="10" cy="10" r="2.4"/><path d="M15.6 4.2v3.2M15.6 4.2h2.6l-.8 1.1.8 1.1h-2.6"/></symbol>
+    <symbol id="i-atelier" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V3l4 4"/><path d="M3 17h14l-4-4"/><path d="m10.5 6.5 3-1.5 3 1.5v3.4l-3 1.6-3-1.6z"/><path d="m10.5 6.5 3 1.6 3-1.6M13.5 8.1v3.4"/></symbol>
+    <symbol id="i-news" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="1.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/><circle cx="13" cy="13" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-data" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="14" height="13" rx="1.5"/><path d="M3 8h14M3 12.3h14M8 3.5v13"/></symbol>
+    <symbol id="i-idea" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="11" height="11" rx="1.5"/><path d="M6 7h5M6 10h3"/><path d="M7 17h10V7"/></symbol>
+    <symbol id="i-real" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-announced" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="4 3"/></symbol>
+    <symbol id="i-imagined" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="0.1 3"/></symbol>
+    <symbol id="i-depth-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h14"/><path d="M4 12h3"/></symbol>
+    <symbol id="i-depth-2" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h14"/><path d="M4 12h3M4 9h6"/></symbol>
+    <symbol id="i-depth-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h14"/><path d="M4 12h3M4 9h6M4 6h10"/></symbol>
+    <symbol id="i-open-mission" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 7 7-7 7-7-7z"/></symbol>
+    <symbol id="i-play-scene" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="0"/><path d="m8.5 7.5 4 2.5-4 2.5z"/></symbol>
+    <symbol id="i-cours" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5C8.3 4.2 6 3.8 3 4v11c3-.2 5.3.2 7 1.5 1.7-1.3 4-1.7 7-1.5V4c-3-.2-5.3.2-7 1.5z"/><path d="M10 5.5v11"/></symbol>
+    <symbol id="i-sims" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h14"/><path d="M4 14c2.5-7 9.5-9 12-9"/><circle cx="16" cy="5" r="1.3"/><path d="M4 14l2-1"/></symbol>
+    <symbol id="i-observer" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2 3 4.3 3 7s-1 5-3 7c-2-2-3-4.3-3-7s1-5 3-7z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="10" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="15.5" cy="10" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-me" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.8-3 3.2-4.6 6.2-4.6s5.4 1.6 6.2 4.6"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="10" rx="1.5"/><path d="M5 8h.01M8 8h.01M11 8h.01M14 8h.01M6 12h8"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 3.5 8.5 7 12"/><path d="M3.5 8.5H12a4.5 4.5 0 0 1 0 9H8"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="12" height="15" rx="1.5"/><path d="M7 6h6M7 10h.01M10 10h.01M13 10h.01M7 13.5h.01M10 13.5h.01M13 13.5h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7"/></symbol>
+    <symbol id="i-send" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"/><path d="M17.5 4v12"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c2.5 0 3.5-6 7-6s4.5 6 7 6"/><path d="M3 16h14"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="appbar gl-bar " data-header>
+  <div class="gl-bar-in">
+    <a class="gl-brand" href="./index.html" aria-label="GaindéLab, accueil" data-tip="Accueil" data-keys="g h"><svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#111418"/><circle cx="11" cy="13" r="5" fill="none" stroke="#ECEAE4" stroke-width="1.5"/><path d="M2.6 16.6C7 19.2 17.4 13.6 21.4 7.4" fill="none" stroke="#FFC629" stroke-width="1.5" stroke-linecap="round"/><circle cx="20.6" cy="8" r="1.9" fill="#111418" stroke="#FFC629" stroke-width="1.5"/></svg>
+<span>GaindéLab</span></a>
+    <nav class="gl-tabs" aria-label="Espaces">
+      <a class="gl-tab " href="./cours.html" data-tab="cours" data-tip="Comprendre : leçons à manipuler, parcours, annales, expériences, métiers" data-keys="g c">Cours</a>
+      <a class="gl-tab " href="./labo.html" data-tab="simulations" data-tip="Expérimenter : orbites, fusée, énergie, liaison, GPS…" data-keys="g s">Simulations</a>
+      <a class="gl-tab " href="./atelier.html" data-tab="atelier" data-tip="Concevoir et faire voler une mission ; outils de calcul" data-keys="g a">Atelier</a>
+      <a class="gl-tab " href="./missions.html" data-tab="missions" data-tip="Les missions du pays et les projets imaginés, du besoin à l’impact" data-keys="g m">Missions</a>
+      <a class="gl-tab " href="./observer.html" data-tab="observer" data-tip="Le Sénégal vu d’en haut : images réelles, mesures, usages" data-keys="g o">Observer</a>
+      <a class="gl-tab " href="./actualites.html" data-tab="actualites" data-tip="Annoncé / Réel, calendrier, journal du site, données ouvertes" data-keys="g n">Actualités</a>
+    </nav>
+    <div class="gl-bar-end">
+      <div class="gl-open-wrap" data-open-wrap hidden>
+        <button class="gl-open" type="button" data-open-mission aria-haspopup="menu" aria-expanded="false" data-tip="Mission ouverte" data-keys="g f">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-open-mission"/></svg><span class="gl-open-name" data-open-name></span><span class="gl-open-var" data-open-variant></span><span class="gl-verdict" data-open-verdict></span>
+        </button>
+        <div class="gl-menu" role="menu" aria-label="Mission ouverte" data-open-menu hidden></div>
+      </div>
+      <button class="gl-search" type="button" data-cmdk aria-label="Chercher (Ctrl K)" data-tip="Chercher, aller, calculer" data-keys="mod+k">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg><span class="gl-search-label">Chercher</span><kbd>Ctrl K</kbd>
+      </button>
+      <a class="gl-link gl-teach is-active" aria-current="page" href="./enseignants.html" data-tab="enseignants" data-tip="Séances, mode classe, paquet hors ligne" data-keys="g e">Enseignants</a>
+      <div class="gl-me-wrap">
+        <button class="gl-me " type="button" data-me aria-label="Moi" aria-haspopup="menu" aria-expanded="false" data-tip="Carnet, missions, profondeur, mouvement" data-keys="g u">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-me"/></svg><span>Moi</span>
+        </button>
+        <div class="gl-menu gl-menu-me" role="menu" aria-label="Moi" data-me-menu hidden>
+          <a role="menuitem" href="./carnet.html">Mon carnet</a>
+          <a role="menuitem" href="./atelier.html">Mes missions</a>
+          <a role="menuitem" class="gl-only-narrow" href="./enseignants.html">Enseignants</a>
+          <div class="gl-menu-sep" role="separator"></div>
+          <div class="gl-menu-label" id="gl-depth-l">Profondeur</div>
+          <div class="gl-menu-seg" role="group" aria-labelledby="gl-depth-l">
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-depth="decouverte">Découverte</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-depth="lycee">Lycée</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-depth="ingenieur">Ingénieur</button>
+          </div>
+          <div class="gl-menu-label" id="gl-motion-l">Mouvement</div>
+          <div class="gl-menu-seg" role="group" aria-labelledby="gl-motion-l">
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="system">Système</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="reduced">Réduit</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="full">Complet</button>
+          </div>
+          <div class="gl-menu-sep" role="separator"></div>
+          <button type="button" role="menuitem" data-shortcuts>Raccourcis clavier <kbd>?</kbd></button>
+          <a role="menuitem" href="./a-propos.html">À propos et méthode</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="gl-tabbar" aria-label="Espaces, barre du bas">
+  <a class="gl-tabbar-item " href="./cours.html" data-tab="cours"><svg width="20" height="20" aria-hidden="true"><use href="#i-cours"/></svg><span>Cours</span></a>
+  <a class="gl-tabbar-item " href="./labo.html" data-tab="simulations"><svg width="20" height="20" aria-hidden="true"><use href="#i-sims"/></svg><span>Simulations</span></a>
+  <a class="gl-tabbar-item " href="./atelier.html" data-tab="atelier"><svg width="20" height="20" aria-hidden="true"><use href="#i-atelier"/></svg><span>Atelier</span></a>
+  <a class="gl-tabbar-item " href="./missions.html" data-tab="missions"><svg width="20" height="20" aria-hidden="true"><use href="#i-missions"/></svg><span>Missions</span></a>
+  <div class="gl-plus-wrap">
+    <button class="gl-tabbar-item gl-plus" type="button" data-plus aria-haspopup="menu" aria-expanded="false"><svg width="20" height="20" aria-hidden="true"><use href="#i-more"/></svg><span>Plus</span></button>
+    <div class="gl-menu gl-menu-plus" role="menu" aria-label="Plus" data-plus-menu hidden>
+      <a role="menuitem" class="" href="./observer.html">Observer</a>
+      <a role="menuitem" class="" href="./actualites.html">Actualités</a>
+      <a role="menuitem" class="is-active" aria-current="page" href="./enseignants.html">Enseignants</a>
+      <a role="menuitem" href="./atelier.html" data-plus-open hidden>Mission ouverte</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<div class="en">
+  <header class="en-hero en-wrap">
+    <h1 class="en-title">En classe avec GaindéLab</h1>
+    <p class="en-lead">Un ordinateur et un vidéoprojecteur suffisent. Les élèves n'ont besoin d'aucun appareil, d'aucun compte ni d'internet. Vous trouverez ici des séances prêtes, un mode classe pour faire voter toute la salle, et une fiche A4 par simulation.</p>
+    <nav class="en-toc" aria-label="Sur cette page">
+      <a href="#besoin">Ce dont vous avez besoin</a>
+      <a href="#mode-classe">Le mode classe</a>
+      <a href="#en-classe">Trois façons de l'utiliser</a>
+      <a href="#hors-ligne">Sans internet</a>
+      <a href="#programme">Le programme</a>
+      <a href="#fiches">Les onze fiches A4</a>
+    </nav>
+  </header>
+
+  <section class="en-sec en-wrap" id="besoin" aria-labelledby="h-outils">
+    <h2 class="en-h2" id="h-outils">Ce dont vous avez besoin</h2>
+    <div class="en-table-wrap">
+      <table class="en-table en-tools">
+        <thead><tr><th scope="col">Pour</th><th scope="col">Ce que c'est</th><th scope="col">Durée</th><th scope="col"><span class="sr-only">Ouvrir</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="./prof.html">Préparer une séance</a></th><td>Douze séances prêtes, une par défi&nbsp;: accroche, pari, essai au projecteur, débat, trace écrite et plan B à la craie. Vous réordonnez les étapes, puis vous imprimez.</td><td class="en-dur">55&nbsp;min</td><td><a class="btn btn-sm" href="./prof.html">Bureau du prof<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
+          <tr><th scope="row"><a href="./veillee.html">Faire voter la classe</a></th><td>Le mode classe projette un défi en très grand. Vote à main levée, deux minutes de débat en binômes, second vote, puis la simulation tranche. Les deux votes s'affichent côte à côte.</td><td class="en-dur">—</td><td><a class="btn btn-sm btn-line" href="./veillee.html">Mode classe<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
+          <tr><th scope="row"><a href="#fiches">Mener une simulation</a></th><td>Une fiche d'une page par simulation&nbsp;: objectif, déroulé en trois temps, questions et réponses attendues, erreurs fréquentes.</td><td class="en-dur">25 à 40&nbsp;min</td><td><a class="btn btn-sm btn-line" href="#fiches">Les onze fiches<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
+          <tr><th scope="row"><a href="./prof.html#annales">Préparer le Bac</a></th><td>Les deux exercices «&nbsp;satellite&nbsp;» du Bac 2026 (S2 et STIDD), question par question, avec un corrigé GaindéLab et la simulation qui fait voir chaque question.</td><td class="en-dur">—</td><td><a class="btn btn-sm btn-line" href="./prof.html#annales">Annales<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
+          <tr><th scope="row"><a href="#hors-ligne">Travailler sans internet</a></th><td>Le site entier tient dans un dossier à copier sur une clé USB. Il s'ouvre dans le navigateur, sans installation.</td><td class="en-dur">—</td><td><a class="btn btn-sm btn-line" href="#hors-ligne">Paquet hors ligne<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="gl-fold en-fold en-wrap" id="mode-classe" data-fold="enseignants.mode-classe">
+    <summary><h2 class="en-h2" id="h-classe-flow">Une séance en mode classe</h2><span class="gl-fold-hint">sept étapes, au clavier ou à la souris</span></summary>
+    <div class="gl-fold-body">
+    <ol class="en-flow">
+      <li><b>1</b><span>Le pari</span><small>La question s'affiche en grand. Chacun choisit en silence.</small></li>
+      <li><b>2</b><span>1er vote</span><small>Mains levées. Touches <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, puis le nombre de mains.</small></li>
+      <li><b>3</b><span>Débat</span><small>Deux minutes en binômes. <kbd>T</kbd> lance le minuteur, <kbd>P</kbd> le met en pause.</small></li>
+      <li><b>4</b><span>2e vote</span><small>Les élèves peuvent changer d'avis.</small></li>
+      <li><b>5</b><span>La simulation</span><small><kbd>R</kbd> révèle la réponse et ouvre la simulation.</small></li>
+      <li><b>6</b><span>Les votes</span><small>Les deux votes côte à côte, réponse par réponse.</small></li>
+      <li><b>7</b><span>Pourquoi</span><small>L'explication, à discuter, puis un compte rendu à imprimer.</small></li>
+    </ol>
+    <p class="en-note">Les touches marchent sur un clavier AZERTY sans Maj (la touche <kbd>&amp;</kbd> vote 1). <kbd>F</kbd> passe en plein écran. Chaque touche a aussi son bouton, affiché en bas de l'écran projeté.</p>
+    </div>
+  </details>
+
+  <details class="gl-fold en-fold en-wrap" id="en-classe" data-fold="enseignants.en-classe">
+    <summary><h2 class="en-h2" id="h-classe">Trois façons de l'utiliser</h2><span class="gl-fold-hint">vidéoprojecteur, clé USB, salle informatique</span></summary>
+    <div class="gl-fold-body">
+    <dl class="en-ways">
+      <div><dt><svg width="18" height="18" aria-hidden="true"><use href="#i-projector"/></svg>Au vidéoprojecteur</dt><dd>Le bouton projecteur de chaque simulation agrandit les textes et les commandes pour le fond de la classe. Vous pouvez aussi ajouter <code>?projector=1</code> à l'adresse, par exemple <code>sims/canon-newton.html?projector=1</code>. Faites voter la classe avant chaque essai&nbsp;: la simulation tranche ensuite devant tout le monde.</dd></div>
+      <div><dt><svg width="18" height="18" aria-hidden="true"><use href="#i-offline"/></svg>Sans internet, sur clé USB</dt><dd>Copiez le dossier du site sur une clé USB, puis ouvrez <code>index.html</code> dans un navigateur récent (Chrome, Firefox, Edge). Polices, données de GaindéSat-1A et calculs sont dans le dossier. <a href="#hors-ligne">Le paquet hors ligne</a>.</dd></div>
+      <div><dt><svg width="18" height="18" aria-hidden="true"><use href="#i-user"/></svg>En salle informatique ou sur téléphone</dt><dd>Aucun compte n'est demandé et aucune donnée n'est collectée. Les défis réussis restent dans le navigateur de chaque élève&nbsp;; il peut exporter son carnet (espace <a href="./carnet.html">Moi</a>) pour vous le remettre. Le mode expert (<code>?expert=1</code>) affiche les calculs pour la Terminale et l'université.</dd></div>
+    </dl>
+    </div>
+  </details>
+
+  <details class="gl-fold en-fold en-wrap" id="hors-ligne" data-fold="enseignants.hors-ligne">
+    <summary><h2 class="en-h2" id="h-offline">Le paquet hors ligne</h2><span class="gl-fold-hint">le site entier sur une clé USB</span></summary>
+    <div class="gl-fold-body">
+    <div class="en-split">
+      <ol class="en-steps">
+        <li><b>Récupérez le dossier du site.</b> C'est la version construite de GaindéLab, avec ses pages et son sous-dossier <code>assets</code>. Demandez-le à la personne qui vous l'a transmis, ou copiez-le depuis un ordinateur qui l'a déjà.</li>
+        <li><b>Copiez tout le dossier sur la clé.</b> Le dossier entier, pas une page seule&nbsp;: chaque page a besoin de <code>assets</code>.</li>
+        <li><b>Ouvrez <code>index.html</code>.</b> Sur l'ordinateur de la classe, double-cliquez sur le fichier. Tous les liens marchent sans internet.</li>
+        <li><b>Projetez.</b> Ouvrez le mode classe, ou une simulation avec son bouton projecteur.</li>
+      </ol>
+      <dl class="en-facts">
+        <div><dt>Version de ce paquet</dt><dd>Contenu à jour au <time datetime="2026-12-04">04/12/2026</time></dd></div>
+        <div><dt>Ce qu'il contient</dt><dd>Toutes les pages, les simulations, les polices et les données. Rien n'est chargé depuis internet.</dd></div>
+        <div><dt>Ce qui a changé</dt><dd><a href="./actualites.html#journal">Journal du site</a></dd></div>
+        <div><dt>Navigateurs</dt><dd>Chrome, Firefox ou Edge récents.</dd></div>
+      </dl>
+    </div>
+    </div>
+  </details>
+
+  <details class="gl-fold en-fold en-wrap" id="programme" data-fold="enseignants.programme">
+    <summary><h2 class="en-h2" id="h-programme">Correspondance avec le programme de Terminale S</h2><span class="gl-fold-hint">Terminale S, chapitres P1 à P13</span></summary>
+    <div class="gl-fold-body">
+    <p class="en-p">Les chapitres et objectifs ci-dessous sont repris du programme de sciences physiques des classes de Terminale S1 et S2 (Commission nationale de sciences physiques, août 2008), publié par l'Office du Bac.</p>
+    <div class="en-table-wrap">
+      <table class="en-table">
+        <thead><tr><th scope="col">Chapitre</th><th scope="col">Objectif du programme</th><th scope="col">Simulation</th><th scope="col">Cours</th></tr></thead>
+        <tbody>
+          <tr><td class="en-code">P1</td><td>Loi de composition des vitesses, appliquée à la vitesse d'éjection des gaz d'une fusée</td><td><a href="sims/fusee.html">Construis ta fusée</a></td><td><a href="cours.html#fusee">La fusée</a></td></tr>
+          <tr><td class="en-code">P3</td><td>Mouvement d'un projectile dans le champ de pesanteur, chute parabolique</td><td><a href="sims/canon-newton.html">Canon de Newton</a></td><td><a href="cours.html#gravitation">La gravitation</a></td></tr>
+          <tr><td class="en-code">P4</td><td>Calculer la vitesse et la période d'un satellite dans le référentiel géocentrique</td><td><a href="sims/canon-newton.html">Canon de Newton</a>, <a href="sims/gaindesat.html">GaindéSat-1A</a></td><td><a href="cours.html#gravitation">La gravitation</a>, <a href="cours.html#orbites-reelles">Orbites réelles</a></td></tr>
+          <tr><td class="en-code">P4</td><td>Caractéristiques de l'orbite géostationnaire&nbsp;; troisième loi de Kepler, courbe T² = f(r³)</td><td><a href="sims/kepler.html">Plus haut, plus lent</a></td><td><a href="cours.html#kepler">Kepler</a></td></tr>
+          <tr><td class="en-code">P4</td><td>Calculer la masse d'une planète avec la troisième loi de Kepler</td><td><a href="sims/gaindesat.html">GaindéSat-1A</a></td><td><a href="cours.html#kepler">Kepler, exercice 2</a></td></tr>
+          <tr><td class="en-code">P4</td><td>Énergie mécanique d'un satellite&nbsp;; vitesse minimale de libération</td><td><a href="sims/canon-newton.html">Canon de Newton</a>, <a href="sims/fusee.html">fusée</a></td><td><a href="cours.html#gravitation">La gravitation</a></td></tr>
+          <tr><td class="en-code">P12</td><td>Nature ondulatoire de la lumière, échelle des longueurs d'onde, ondes électromagnétiques</td><td><a href="sims/signal.html">Le signal arrive-t-il&nbsp;?</a>, <a href="sims/gps.html">GPS</a></td><td><a href="cours.html#ondes">Les ondes</a>, <a href="cours.html#teledetection">Télédétection</a></td></tr>
+          <tr><td class="en-code">P13</td><td>Effet photoélectrique (prolongement&nbsp;: cellules solaires)</td><td><a href="sims/energie.html">Soleil et batterie</a></td><td><a href="cours.html#energie">L'énergie à bord</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="en-src"><a href="sources.html#s-programme">Programme de sciences physiques, Terminales S1 et S2, Office du Bac</a>. Pour le collège et les classes de 2nde et 1re, GaindéLab propose des notions (vitesse, énergie, numération, ondes) sans numéro de chapitre&nbsp;: le <a href="parcours.html">parcours par niveau</a> indique l'ordre conseillé.</p>
+    </div>
+  </details>
+
+  <section class="en-sec en-wrap fiches" id="fiches" aria-labelledby="h-fiches">
+    <div class="no-print">
+      <h2 class="en-h2" id="h-fiches">Une fiche par simulation</h2>
+      <p class="en-p">Choisissez une fiche pour l'ouvrir. Chaque fiche tient sur une page A4 en noir et blanc. «&nbsp;Imprimer cette fiche&nbsp;» n'imprime qu'elle&nbsp;; «&nbsp;Imprimer les onze fiches&nbsp;» les donne une par feuille.</p>
+      <div class="en-fiche-bar">
+        <button class="btn btn-sm btn-line" type="button" data-print-all><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer les onze fiches</button>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------ CANON -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.canon">
+      <summary><span class="en-ff-t">Canon de Newton</span><span class="gl-fold-hint">4e → Tle · 30 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-canon" aria-labelledby="f-canon">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-canon">Le canon de Newton</h3>
+          <p class="sub">Pourquoi un satellite ne tombe-t-il pas&nbsp;? · <a href="sims/canon-newton.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/canon-newton.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> 4e → Tle S</span><span><b>Durée</b> 30 min</span><span><b>Programme</b> Tle S : P3, P4</span><span><b>Cours</b> <a href="cours.html#gravitation">gravitation</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>Les élèves établissent qu'un satellite est en chute permanente et trouvent eux-mêmes la vitesse de satellisation (7,7 km/s depuis la montagne de 300 km de la simulation) et la vitesse de libération (10,9 km/s).</p></div>
+        <div><h4>Prérequis</h4><ul><li>Notion de vitesse en km/s.</li><li>En Tle S : deuxième loi de Newton, accélération normale.</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Posez : « Si on tire un boulet de plus en plus vite, que se passe-t-il ? » Faites voter : il retombe plus loin, il fait le tour, il part.</li>
+            <li><span class="dur">15 min</span><b>Exploration</b>Au projecteur, laissez la classe proposer des vitesses. Réussissez ensemble les trois défis : Bamako, le tour complet, l'évasion.</li>
+            <li><span class="dur">10 min</span><b>Synthèse</b>Faites écrire G·M·m/r² = m·v²/r, puis v = √(G·M/r). En Tle, ajoutez v<sub>lib</sub> = √2 × v.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Pourquoi le boulet finit-il par faire le tour de la Terre&nbsp;?</td><td>Il tombe toujours, mais la surface courbe de la Terre s'éloigne sous lui aussi vite qu'il tombe.</td></tr>
+            <tr><td>Un boulet deux fois plus lourd doit-il aller plus vite&nbsp;?</td><td>Non : la masse m se simplifie, la vitesse ne dépend que de G·M et de r.</td></tr>
+            <tr><td>Que se passe-t-il au-delà de 10,9 km/s&nbsp;?</td><td>L'énergie mécanique devient positive : le boulet s'éloigne sans jamais revenir.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>« Dans l'espace, il n'y a pas de gravité. » À 500 km, la pesanteur vaut encore 86 % de sa valeur au sol.</li><li>« Il faut un moteur allumé pour rester en orbite. » Sans air, rien ne freine le satellite : aucun moteur n'est nécessaire.</li><li>« Les astronautes flottent parce qu'ils n'ont plus de poids. » Ils tombent avec leur cabine, à la même accélération.</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · canon de Newton</span><span>Calculs : moteur physics.js, testé</span></p>
+    </article>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ KEPLER -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.kepler">
+      <summary><span class="en-ff-t">Plus haut, plus lent</span><span class="gl-fold-hint">Tle S · 40 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-kepler" aria-labelledby="f-kepler">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-kepler">Plus haut, plus lent</h3>
+          <p class="sub">La troisième loi de Kepler et l'orbite géostationnaire · <a href="sims/kepler.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/kepler.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> Tle S, licence</span><span><b>Durée</b> 40 min</span><span><b>Programme</b> Tle S : P4</span><span><b>Cours</b> <a href="cours.html#kepler">Kepler</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>Les élèves vérifient que T²/r³ est le même pour toutes les orbites, tracent T² = f(r³) et trouvent l'altitude géostationnaire : 35 786 km.</p></div>
+        <div><h4>Prérequis</h4><ul><li>v = √(G·M/r) et T = 2πr/v (cours de gravitation).</li><li>Puissances de dix, calculatrice.</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Posez : « Un satellite deux fois plus haut met-il deux fois plus de temps pour faire le tour ? » Notez les réponses au tableau.</li>
+            <li><span class="dur">20 min</span><b>Exploration</b>Faites réussir les défis : 15 tours par jour comme GaindéSat-1A, puis l'orbite géostationnaire, puis B sur un rayon 4 fois plus grand (période multipliée par 8). Relevez r et T à chaque fois.</li>
+            <li><span class="dur">15 min</span><b>Synthèse</b>Concluez que la droite passe par l'origine. Calculez l'altitude pour T = 86 164 s, puis la masse de la Terre.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Quelle est la période d'un satellite à 500 km&nbsp;?</td><td>94,6 minutes, soit 15,2 tours par jour.</td></tr>
+            <tr><td>Que vaut T²/r³ pour un satellite de la Terre&nbsp;?</td><td>4π²/(G·M) = 9,90 × 10<sup>−5</sup> s²/km³, quelle que soit l'altitude.</td></tr>
+            <tr><td>Pourquoi un satellite géostationnaire est-il au-dessus de l'équateur&nbsp;?</td><td>Pour rester fixe au-dessus d'un point, il doit tourner autour du même axe que la Terre, dans le même sens et avec la même période.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>Utiliser l'altitude h au lieu du rayon r = R + h, avec R = 6 378 km.</li><li>Prendre 24 h pour la période géostationnaire au lieu du jour sidéral de 23 h 56 min 4 s.</li><li>Penser que T est proportionnel à r : la période d'une orbite deux fois plus grande est multipliée par 2,8.</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · Kepler</span><span>Calculs : moteur physics.js, testé</span></p>
+    </article>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ GAINDESAT -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.gaindesat">
+      <summary><span class="en-ff-t">GaindéSat-1A</span><span class="gl-fold-hint">2nde → master · 40 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-gaindesat" aria-labelledby="f-gaindesat">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-gaindesat">Suis GaindéSat-1A</h3>
+          <p class="sub">Le vrai vol du premier satellite sénégalais · <a href="sims/gaindesat.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/gaindesat.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> 2nde → master</span><span><b>Durée</b> 40 min</span><span><b>Programme</b> Tle S : P4</span><span><b>Cours</b> <a href="cours.html#orbites-reelles">orbites réelles</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>Les élèves exploitent des données réelles : période tirée du TLE (94,8 min), décalage des passages d'un tour à l'autre, descente du satellite de 504 km à 161 km avant sa rentrée du 21 janvier 2026.</p></div>
+        <div><h4>Prérequis</h4><ul><li>Notion de période et de vitesse.</li><li>En Tle S : troisième loi de Kepler.</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Posez : « Le satellite repasse-t-il au-dessus de Dakar à chaque tour ? » Faites justifier les réponses.</li>
+            <li><span class="dur">25 min</span><b>Exploration</b>Faites réussir les trois défis : un passage à plus de 10° au-dessus de la ville du lycée, le signal capté en ville, puis l'altitude d'août 2024 comparée à celle de janvier 2026.</li>
+            <li><span class="dur">10 min</span><b>Synthèse</b>Reliez le décalage à la rotation de la Terre, puis montrez la courbe d'altitude du <a href="cours.html#orbites-reelles">cours 8</a>.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Le TLE indique 15,195 tours par jour. Quelle est la période&nbsp;?</td><td>1 440 / 15,195 ≈ 94,8 minutes.</td></tr>
+            <tr><td>Pourquoi le passage suivant n'est-il pas au-dessus du même lieu&nbsp;?</td><td>Pendant un tour, la Terre tourne de 23,8° vers l'est : la trace au sol se décale vers l'ouest.</td></tr>
+            <tr><td>Pourquoi l'altitude baisse-t-elle de plus en plus vite&nbsp;?</td><td>Le reste d'atmosphère freine le satellite ; plus il descend, plus l'air est dense et plus le freinage est fort.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>Croire que le satellite reste au-dessus du Sénégal, comme un satellite géostationnaire.</li><li>Confondre la trace au sol, qui se décale, et l'orbite, dont le plan change très peu.</li><li>Attribuer la fin de mission à une panne : la rentrée vient du freinage atmosphérique, accéléré par l'activité solaire.</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · GaindéSat-1A</span><span>Données : 280 TLE CelesTrak, étude SunuGround ; fin de mission : Le Soleil, 2026</span></p>
+    </article>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ ENERGIE -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.energie">
+      <summary><span class="en-ff-t">Soleil et batterie</span><span class="gl-fold-hint">3e → Tle · 30 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-energie" aria-labelledby="f-energie">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-energie">Soleil et batterie</h3>
+          <p class="sub">Trente-six minutes d'ombre à chaque tour · <a href="sims/energie.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/energie.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> 3e → Tle S</span><span><b>Durée</b> 30 min</span><span><b>Programme</b> énergie, puissance ; lien P13</span><span><b>Cours</b> <a href="cours.html#energie">énergie</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>Les élèves calculent une énergie avec E = P × t et équilibrent production et consommation sur un tour de 94,6 min, dont 36 min dans l'ombre de la Terre.</p></div>
+        <div><h4>Prérequis</h4><ul><li>Puissance en watts, énergie en wattheures.</li><li>Conversion de minutes en heures.</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Posez : « Un satellite a des panneaux solaires ; pourquoi a-t-il aussi une batterie ? »</li>
+            <li><span class="dur">15 min</span><b>Exploration</b>Faites réussir les trois défis : survivre aux éclipses radio éteinte, émettre en continu, puis émettre en continu avec 7 W de panneaux au plus.</li>
+            <li><span class="dur">10 min</span><b>Synthèse</b>Faites l'exercice corrigé du cours : 2 W crête et 0,8 W de consommation donnent un bilan presque nul.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Pourquoi le satellite a-t-il une batterie&nbsp;?</td><td>À 500 km, il passe jusqu'à 36 minutes par tour dans l'ombre de la Terre, sans lumière solaire.</td></tr>
+            <tr><td>Quelle puissance reçoit une face de 10 cm × 10 cm&nbsp;?</td><td>1 361 W/m² × 0,01 m² = 13,6 W, avant conversion par les cellules.</td></tr>
+            <tr><td>La tension de 4,02 V lue le 23 août 2025 est-elle bonne&nbsp;?</td><td>Oui : elle indique une batterie pleine.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>Confondre puissance (W) et énergie (Wh).</li><li>Croire que les panneaux fournissent leur puissance crête en permanence, même mal orientés.</li><li>Penser qu'un satellite est toujours au Soleil puisqu'il est « au-dessus des nuages ».</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · énergie</span><span>Éclairement solaire : Kopp et Lean, 2011 ; calculs : physics.js, testé</span></p>
+    </article>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ FUSEE -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.fusee">
+      <summary><span class="en-ff-t">Construis ta fusée</span><span class="gl-fold-hint">2nde → licence · 30 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-fusee" aria-labelledby="f-fusee">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-fusee">Construis ta fusée</h3>
+          <p class="sub">L'équation de Tsiolkovski et les étages · <a href="sims/fusee.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/fusee.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> 2nde → licence</span><span><b>Durée</b> 30 min</span><span><b>Programme</b> Tle S : P1, P4</span><span><b>Cours</b> <a href="cours.html#fusee">fusée</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>Les élèves découvrent qu'il faut environ 9,3 km/s pour une orbite à 500 km, que le carburant fait alors 96 % de la masse d'un seul étage, et que deux étages font mieux avec le même carburant.</p></div>
+        <div><h4>Prérequis</h4><ul><li>Principe des actions réciproques.</li><li>En Tle S : logarithme népérien, composition des vitesses (P1).</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Posez : « Si je double le carburant, ma fusée va-t-elle deux fois plus vite ? »</li>
+            <li><span class="dur">15 min</span><b>Exploration</b>Faites atteindre l'orbite d'abord avec un étage, puis avec deux, en notant à chaque fois la masse au décollage.</li>
+            <li><span class="dur">10 min</span><b>Synthèse</b>Écrivez Δv = v<sub>e</sub> · ln(m<sub>0</sub>/m<sub>f</sub>) et comparez 6,5 km/s (un étage) et 8,4 km/s (deux étages) pour 90 t de carburant.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Doubler le carburant double-t-il la vitesse&nbsp;?</td><td>Non : le gain de vitesse dépend du logarithme du rapport des masses.</td></tr>
+            <tr><td>Pourquoi larguer un étage vide&nbsp;?</td><td>Pour ne plus accélérer une masse inutile : le moteur suivant pousse une fusée plus légère.</td></tr>
+            <tr><td>Quelle vitesse faut-il pour une orbite à 500 km&nbsp;?</td><td>7,6 km/s d'orbite plus environ 1,7 km/s de pertes, soit 9,3 km/s.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>« La fusée pousse sur l'air. » Elle avance en éjectant ses gaz et marche aussi dans le vide.</li><li>Penser qu'il suffit de monter à 500 km : l'essentiel est la vitesse horizontale de 7,6 km/s.</li><li>Confondre la masse de carburant et le gain de vitesse, qui ne sont pas proportionnels.</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · fusée</span><span>Calculs : physics.js (Tsiolkovski, étages), testé</span></p>
+    </article>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ SIGNAL -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.signal">
+      <summary><span class="en-ff-t">Le signal arrive-t-il&nbsp;?</span><span class="gl-fold-hint">1re → master · 30 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-signal" aria-labelledby="f-signal">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-signal">Le signal arrive-t-il&nbsp;?</h3>
+          <p class="sub">Ondes radio et bilan de liaison de GaindéSat-1A · <a href="sims/signal.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/signal.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> 1re → master</span><span><b>Durée</b> 30 min</span><span><b>Programme</b> Tle S : P12</span><span><b>Cours</b> <a href="cours.html#ondes">ondes</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>Les élèves calculent la longueur d'onde à 401,8 MHz (74,6 cm), relient distance et affaiblissement, et retrouvent qu'une antenne fixe entend GaindéSat-1A au-dessus de 11,8° au calme et de 19,1° en ville.</p></div>
+        <div><h4>Prérequis</h4><ul><li>Relation λ = c / f, puissances de dix.</li><li>À l'université : décibels, rapport E<sub>b</sub>/N<sub>0</sub>.</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Posez : « Entend-on mieux le satellite juste au-dessus de nous ou près de l'horizon ? Pourquoi ? »</li>
+            <li><span class="dur">15 min</span><b>Exploration</b>Faites chercher la hauteur minimale où le message passe, au calme puis en ville ; en mode expert, suivez l'effet Doppler pendant un passage.</li>
+            <li><span class="dur">10 min</span><b>Synthèse</b>Calculez λ et la distance à l'horizon (2 575 km contre 500 km au zénith), puis la perte de 6 dB par doublement de distance.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Quelle est la longueur d'onde du signal&nbsp;?</td><td>λ = 299 792 458 / 401,8 × 10<sup>6</sup> ≈ 74,6 cm.</td></tr>
+            <tr><td>Que devient la puissance reçue si la distance double&nbsp;?</td><td>Elle est divisée par 4, soit −6 dB.</td></tr>
+            <tr><td>Pourquoi le seuil est-il plus haut en ville&nbsp;?</td><td>Le bruit radio des appareils électriques y est plus fort : il faut un satellite plus proche, donc plus haut dans le ciel.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>Confondre ondes radio et son : le son ne traverse pas le vide.</li><li>Croire que le signal arrive instantanément : il met 1,67 ms depuis 500 km.</li><li>Ajouter des puissances en watts au lieu d'ajouter des décibels.</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · signal</span><span>Hypothèses du bilan : étude SunuGround § 19 ; calculs : physics.js, testé</span></p>
+    </article>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ GPS -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.gps">
+      <summary><span class="en-ff-t">Comment marche le GPS</span><span class="gl-fold-hint">3e → Tle · 25 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-gps" aria-labelledby="f-gps">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-gps">Comment marche le GPS</h3>
+          <p class="sub">Trilatération et horloges · <a href="sims/gps.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/gps.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> 3e → Tle S</span><span><b>Durée</b> 25 min</span><span><b>Programme</b> célérité de la lumière, P12</span><span><b>Cours</b> <a href="cours.html#gps">GPS</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>Les élèves localisent un point à partir de trois distances et calculent l'erreur due à une horloge décalée : 300 m par microseconde.</p></div>
+        <div><h4>Prérequis</h4><ul><li>Cercle : ensemble des points à une distance donnée.</li><li>d = v × t.</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Posez : « Je suis à 160 km de Dakar. Où suis-je ? » puis ajoutez 213 km de Saint-Louis et 263 km de Tambacounda.</li>
+            <li><span class="dur">12 min</span><b>Exploration</b>Faites réussir les trois défis : trouver le téléphone avec 3 cercles, montrer que 2 satellites ne suffisent pas, mesurer l'effet d'une horloge décalée de 1 µs.</li>
+            <li><span class="dur">8 min</span><b>Synthèse</b>Calculez d = c × Δt pour 1 µs et 10 µs ; expliquez le rôle du quatrième satellite.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Combien de distances faut-il pour un point unique sur une carte&nbsp;?</td><td>Trois : deux cercles se coupent en deux points, le troisième choisit.</td></tr>
+            <tr><td>Le téléphone envoie-t-il un signal au satellite&nbsp;?</td><td>Non : il écoute seulement les signaux horodatés des satellites.</td></tr>
+            <tr><td>Quelle erreur pour une horloge décalée de 1 µs&nbsp;?</td><td>300 m, la distance parcourue par la lumière en une microseconde.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>Penser que le téléphone communique avec le satellite dans les deux sens.</li><li>Croire qu'un seul satellite suffit pour se situer.</li><li>Confondre les satellites GPS, à 20 200 km, avec des satellites géostationnaires.</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · GPS</span><span>Altitude du GPS : GPS.gov ; distances : physics.js, testé</span></p>
+    </article>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ DECODEUR -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.decodeur">
+      <summary><span class="en-ff-t">Décode un vrai message</span><span class="gl-fold-hint">4e → master · 30 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-decodeur" aria-labelledby="f-decodeur">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-decodeur">Décode un vrai message</h3>
+          <p class="sub">La trame de 158 octets du 23 août 2025 · <a href="sims/decodeur.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/decodeur.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> 4e → master</span><span><b>Durée</b> 30 min</span><span><b>Programme</b> numération (mathématiques, technologie)</span><span><b>Cours</b> <a href="cours.html#numerique">numérique</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>Les élèves convertissent l'octet <code>c9</code> en binaire (1100 1001) et en décimal (201), en déduisent la tension de 4,02 V, puis lisent « GAINDESAT » en ASCII.</p></div>
+        <div><h4>Prérequis</h4><ul><li>Numération en base 10, puissances de 2 jusqu'à 128.</li><li>À l'université : protocole AX.25.</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Projetez la trame et posez : « Ce message contient la tension de la batterie et le nom du satellite. Où ? »</li>
+            <li><span class="dur">15 min</span><b>Exploration</b>Faites convertir <code>c9</code> à la main, puis vérifier avec la simulation ; cherchez ensuite le nom caché (octets 47, 41, 49…). En mode expert, décodez l'indicatif du destinataire.</li>
+            <li><span class="dur">10 min</span><b>Synthèse</b>Résumez : bit, octet, hexadécimal, codage ASCII, coefficient de 20 mV.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Combien de valeurs un octet peut-il prendre&nbsp;?</td><td>2<sup>8</sup> = 256, de 0 à 255.</td></tr>
+            <tr><td>Quelle tension indique l'octet <code>c9</code>&nbsp;?</td><td>c9 = 201 ; 201 × 20 mV = 4,02 V.</td></tr>
+            <tr><td>Que signifient les octets <code>47 41 49 4e 44 45 53 41 54</code>&nbsp;?</td><td>En ASCII : G A I N D E S A T.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>Lire <code>c9</code> comme un nombre décimal ou ignorer la lettre c (qui vaut 12).</li><li>Inverser l'ordre des bits : le bit de gauche vaut 128.</li><li>Oublier le coefficient de 20 mV et annoncer « 201 volts ».</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · décodeur</span><span>Trame SatNOGS n° 12246473, étude SunuGround</span></p>
+    </article>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ ECHELLES -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.echelles">
+      <summary><span class="en-ff-t">Les échelles</span><span class="gl-fold-hint">6e → Tle · 25 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-echelles" aria-labelledby="f-echelles">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-echelles">Les échelles</h3>
+          <p class="sub">La Terre devient un ballon de foot de 22&nbsp;cm · <a href="sims/echelles.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/echelles.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> 6e → Tle</span><span><b>Durée</b> 25 min</span><span><b>Programme</b> 6e géographie : échelle, leçon 1</span><span><b>Leçon</b> <a href="lecon.html?l=espace-tout-pres">l'espace tout près</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>Les élèves utilisent une échelle (1&nbsp;cm sur le ballon pour 579&nbsp;km) et découvrent que l'ISS vole à 6,9&nbsp;mm du ballon, le satellite de la télé à 61,8&nbsp;cm et la Lune à 6,64&nbsp;m.</p></div>
+        <div><h4>Prérequis</h4><ul><li>Proportionnalité, conversion des km en cm et en mm.</li><li>Matériel&nbsp;: un ballon de foot, une ficelle de 8&nbsp;m.</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Montrez le ballon : « Voici la Terre. Où mettez-vous l'ISS ? » Faites placer un élève à la distance devinée.</li>
+            <li><span class="dur">15 min</span><b>Exploration</b>Au projecteur, faites réussir les trois défis, à 30&nbsp;% près : l'ISS, le satellite géostationnaire, la Lune. Faites dire la distance avant chaque clic.</li>
+            <li><span class="dur">5 min</span><b>Synthèse</b>Déroulez la ficelle sur 6,64&nbsp;m depuis le centre du ballon : la Lune est là. Concluez que l'orbite basse est collée à la Terre.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Combien de kilomètres représente 1&nbsp;cm sur le ballon&nbsp;?</td><td>Rayon de la Terre 6 371&nbsp;km pour 11&nbsp;cm de rayon : 1&nbsp;cm ≈ 579&nbsp;km.</td></tr>
+            <tr><td>Où placer l'ISS, à 400&nbsp;km d'altitude&nbsp;?</td><td>À 6,9&nbsp;mm de la surface du ballon, l'épaisseur d'un crayon.</td></tr>
+            <tr><td>Combien de fois plus haut que l'ISS vole le satellite de la télé&nbsp;?</td><td>35 786&nbsp;km contre 400&nbsp;km : environ 89 fois plus haut, à 61,8&nbsp;cm du ballon.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>Placer l'ISS à plusieurs mètres du ballon, « parce que l'espace est loin ».</li><li>Mesurer la distance de la Lune depuis la surface : 384 400&nbsp;km se comptent de centre à centre.</li><li>Oublier de convertir : 400&nbsp;km ne font pas 400&nbsp;mm à cette échelle.</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · échelles</span><span>ISS et Lune : NASA ; calculs : echelles.js et physics.js, testés</span></p>
+    </article>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ GNOMON -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.gnomon">
+      <summary><span class="en-ff-t">L'ombre de midi</span><span class="gl-fold-hint">5e → 1re · 35 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-gnomon" aria-labelledby="f-gnomon">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-gnomon">Le gnomon&nbsp;: l'ombre de midi</h3>
+          <p class="sub">Les deux jours sans ombre de Dakar · <a href="sims/gnomon.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/gnomon.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> 5e → 1re</span><span><b>Durée</b> 35 min</span><span><b>Programme</b> 2nde géographie : les mouvements de la Terre</span><span><b>Défi</b> <a href="defi.html?id=ombre">le jour sans ombre</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>Les élèves trouvent les deux jours où le Soleil de midi passe à la verticale de Dakar (29 avril et 13 août en 2026), les relient à l'inclinaison de 23,44&nbsp;° de l'axe de la Terre, puis retrouvent une latitude comme Ératosthène.</p></div>
+        <div><h4>Prérequis</h4><ul><li>Latitude, tropiques, équateur.</li><li>En 2nde et 1re : tangente d'un angle.</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Posez : « À Dakar, l'ombre d'un bâton disparaît-elle un jour à midi ? » Faites voter : jamais, un jour, deux jours, souvent.</li>
+            <li><span class="dur">20 min</span><b>Exploration</b>Faites réussir les trois défis : un jour sans ombre, une ombre de midi tournée vers le sud, puis la latitude d'une ville retrouvée avec son ombre.</li>
+            <li><span class="dur">10 min</span><b>Synthèse</b>Comparez Dakar, Saint-Louis (4 mai, 8 août) et Ziguinchor (23 avril, 19 août), puis Paris, où l'ombre ne disparaît jamais.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Que mesure l'ombre d'un bâton de 1&nbsp;m à Dakar, à midi, le 21 juin&nbsp;?</td><td>15,4&nbsp;cm, tournée vers le sud : le Soleil est au nord de la verticale, à 81,3&nbsp;° de hauteur.</td></tr>
+            <tr><td>Et le 21 décembre&nbsp;?</td><td>78,5&nbsp;cm, tournée vers le nord : le Soleil n'est plus qu'à 51,9&nbsp;°.</td></tr>
+            <tr><td>Le 21 décembre, l'ombre mesure 78,5&nbsp;cm vers le nord et la déclinaison vaut −23,44&nbsp;°. Quelle est la latitude&nbsp;?</td><td>tan z = 0,785 donne z = 38,13&nbsp;° ; latitude = −23,44 + 38,13 = 14,69&nbsp;° nord : Dakar.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>Croire que le Soleil est à la verticale chaque jour à midi, partout en Afrique.</li><li>Lire l'heure de la montre : le midi du Soleil n'est pas 12 h 00 au Sénégal.</li><li>Expliquer les saisons par la distance au Soleil plutôt que par l'inclinaison de l'axe.</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · gnomon</span><span>Position du Soleil : NOAA Solar Calculator (Meeus, 1998), dates pour 2026 ; calculs : sky.js, testé</span></p>
+    </article>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------------------------ VIE 1A -->
+    <details class="gl-fold en-fiche-fold" data-fold="enseignants.fiche.vie-1a">
+      <summary><span class="en-ff-t">La vie de GaindéSat-1A</span><span class="gl-fold-hint">3e → Tle · 35 min</span></summary>
+      <div class="gl-fold-body">
+    <article class="fiche" id="fiche-vie-1a" aria-labelledby="f-vie-1a">
+      <div class="fiche-head">
+        <div>
+          <h3 id="f-vie-1a">La vie de GaindéSat-1A</h3>
+          <p class="sub">Dix-sept mois avant la rentrée · <a href="sims/vie-1a.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/vie-1a.html</span></p>
+          <div class="fiche-meta"><span><b>Niveau</b> 3e → Tle S</span><span><b>Durée</b> 35 min</span><span><b>Programme</b> Tle S : P3 (chute dans un fluide)</span><span><b>Cours</b> <a href="cours.html#orbites-reelles">orbites réelles</a></span></div>
+        </div>
+        <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
+      </div>
+      <div class="fiche-body">
+        <div><h4>Objectif</h4><p>À partir de 280 TLE publiés, les élèves suivent la descente de GaindéSat-1A de 507&nbsp;km à 164&nbsp;km d'altitude moyenne et expliquent pourquoi la chute s'accélère jusqu'à la rentrée du 21 janvier 2026.</p></div>
+        <div><h4>Prérequis</h4><ul><li>Lire une courbe, calculer une vitesse moyenne (km par jour).</li><li>En Tle S : frottement dans un fluide, troisième loi de Kepler.</li></ul></div>
+        <div class="full"><h4>Déroulé en trois temps</h4>
+          <ol class="timeline-3">
+            <li><span class="dur">5 min</span><b>Question</b>Lâchez une feuille à plat et une feuille en boule. Puis faites parier chaque élève sur la date de rentrée du satellite, lancé le 16 août 2024.</li>
+            <li><span class="dur">20 min</span><b>Exploration</b>Révélez la vraie courbe et faites réussir les trois défis : le moment où la chute s'emballe, la dernière position connue, le nombre de tours.</li>
+            <li><span class="dur">10 min</span><b>Synthèse</b>Comparez la descente du 1<sup>er</sup> janvier 2025 (0,29&nbsp;km par jour) à celle du 1<sup>er</sup> décembre 2025 (1,07&nbsp;km par jour) : l'air est plus dense plus bas.</li>
+          </ol>
+        </div>
+        <div class="full"><h4>Questions à poser et réponses attendues</h4>
+          <table class="qa"><thead><tr><th scope="col">Question</th><th scope="col">Réponse attendue</th></tr></thead><tbody>
+            <tr><td>Quand le satellite perd-il plus de 1&nbsp;km par jour pour la première fois&nbsp;?</td><td>Vers le 12 novembre 2025, autour de 375&nbsp;km d'altitude (pente moyenne sur 7 jours).</td></tr>
+            <tr><td>Pourquoi fait-il plus de tours par jour en descendant&nbsp;?</td><td>Plus bas, l'orbite est plus courte et plus rapide : de 15,20 à 16,41 tours par jour.</td></tr>
+            <tr><td>Combien de tours de la Terre a-t-il faits&nbsp;?</td><td>Environ 8 062 d'après le calcul ; le compteur de son dernier TLE indique 8 057.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="full"><h4>Erreurs fréquentes des élèves</h4>
+          <ul class="errors"><li>Croire qu'il n'y a plus du tout d'air à 500&nbsp;km : il en reste assez pour freiner un satellite.</li><li>Penser que le freinage ralentit le satellite : en descendant, il va au contraire plus vite.</li><li>Prolonger la courbe en ligne droite : la descente n'est pas régulière, elle s'emballe à la fin.</li></ul>
+        </div>
+      </div>
+      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · vie de 1A</span><span>Données : 280 TLE (Space-Track, CelesTrak, SatNOGS) ; lancement : UN-SPIDER ; calculs : decay.js, testé</span></p>
+    </article>
+      </div>
+    </details>
+  </section>
+
+  <p class="en-indep en-wrap">Projet éducatif indépendant, sans lien officiel avec l'ASES ni le programme SENSAT.</p>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="gl-footer-in">
+    <nav class="gl-footer-nav" aria-label="Pied de page">
+      <a href="./a-propos.html">À propos</a>
+      <a href="./methode.html">Méthode</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./donnees.html">Données ouvertes</a>
+      <a href="./a-propos.html#contact">Indépendance</a>
+      <a href="./a-propos.html#hors-ligne">Télécharger le site</a>
+    </nav>
+    <p class="gl-footer-date">Contenu à jour au <time datetime="2026-12-04">04/12/2026</time></p>
+    <p class="gl-footer-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p>
+  </div>
+</footer>
+
+<div class="toast-zone" aria-live="polite"></div>
+<script src="./assets/js/ui/migrate.js"></script>
+<script src="./assets/js/ui/progress.js"></script>
+<script src="./assets/js/core/spring.js"></script>
+<script src="./assets/js/core/statechart.js"></script>
+<script src="./assets/js/ui/shell/profile.js"></script>
+<script src="./assets/js/ui/shell/motion.js"></script>
+<script src="./assets/js/ui/shell/keys.js"></script>
+<script src="./assets/js/ui/shell/commands.js"></script>
+<script src="./assets/js/ui/shell/toast.js"></script>
+<script src="./assets/js/ui/shell/undo.js"></script>
+<script src="./assets/js/ui/shell/flip.js"></script>
+<script src="./assets/js/ui/shell/peek.js"></script>
+<script src="./assets/js/ui/shell/contextmenu.js"></script>
+<script src="./assets/js/ui/shell/inspector.js"></script>
+<script src="./assets/js/ui/shell/marks.js"></script>
+<script src="./assets/js/ui/shell/openmission.js"></script>
+<script src="./assets/js/ui/shell/shell.js"></script>
+<script src="./assets/js/ui/site.js"></script>
+<script src="./assets/js/ui/palette.js"></script>
+<script src="./assets/js/pages/enseignants.js"></script>
+</body>
+</html>

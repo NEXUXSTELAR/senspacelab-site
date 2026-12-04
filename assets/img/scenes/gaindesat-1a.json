@@ -1,0 +1,11 @@
+{
+  "name": "gaindesat-1a",
+  "use": "page « GaindéSat-1A, 523 jours » et Lecteur mini de 1A",
+  "at": "2025-12-04T12:00:00.000Z",
+  "width": 1200,
+  "height": 640,
+  "bytes": 39888,
+  "quality": 0.86,
+  "renderer": "GLScene (three.js)",
+  "tool": "tools/render-stills.js"
+}

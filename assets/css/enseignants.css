@@ -1,0 +1,162 @@
+/* GaindéLab v7 — Enseignants (enseignants.html): editorial page, sober and practical, vouvoiement.
+ * Neutral space (trait --ink). Tables instead of cards; one dimension-line sequence for the class mode;
+ * the eleven A4 sheets (#fiche-…) print one per page in black and white. Tokens only.
+ */
+.en { padding-bottom: var(--s-8); }
+.en-wrap { width: min(1120px, calc(100% - 2 * var(--margin-page))); margin-inline: auto; }
+.en-hero { padding: clamp(28px, min(5vw, 7vh), 72px) 0 clamp(20px, 3vh, 32px); display: grid; gap: 14px; }
+.en-title { font-family: var(--f-serif); font-weight: 400; font-size: var(--t-page); line-height: var(--lh-page); letter-spacing: -0.015em; max-width: 24ch; }
+.en-lead { font-family: var(--f-serif); font-size: var(--t-story); line-height: var(--lh-story); color: var(--ink-2); max-width: 40em; }
+.en-sec { padding-top: clamp(40px, 5vw, 72px); }
+.en-hero + .en-sec { padding-top: 8px; }
+.en-h2 { font-family: var(--f-serif); font-weight: 500; font-size: var(--t-section); line-height: var(--lh-section); letter-spacing: -0.01em; margin-bottom: 16px; }
+.en-p { max-width: 70ch; color: var(--ink-2); margin-bottom: 16px; }
+.en-note, .en-src { margin-top: 14px; font-size: var(--t-small); line-height: var(--lh-small); color: var(--ink-3); max-width: 80ch; }
+.en-src a, .en-note a { color: inherit; }
+.en .nb { white-space: nowrap; }
+.en a:not(.btn) { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.en code { font-family: var(--f-mono); font-size: .86em; background: var(--surface-2); padding: 1px 4px; border-radius: 3px; }
+
+/* sommaire: one line of anchor links under the lead (pass S) */
+.en-toc { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 2px; font-size: var(--t-dense); line-height: var(--lh-dense); }
+.en-toc a { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink) !important; text-decoration: none !important; font-weight: 500; white-space: nowrap; }
+.en-toc a:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.en-toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* folding sections (pass S): the h2 sits in the summary, the chevron is drawn by shell.css */
+.en-fold { scroll-margin-top: calc(var(--bar-h) + 16px); }
+.en-sec + .en-fold { margin-top: clamp(28px, 5vh, 48px); }
+.en-fold > summary { min-height: 52px; padding: 10px 4px; gap: 6px 16px; flex-wrap: wrap; }
+.en-fold > summary .en-h2 { margin: 0; font-size: calc(var(--t-section) * .8); line-height: 1.25; flex: 0 1 auto; min-width: 0; }
+.en-fold > summary .gl-fold-hint { flex: 1 1 160px; }
+.en-fold > .gl-fold-body { padding: 8px 0 32px; font-size: var(--t-body, 16px); line-height: var(--lh-body); }
+.en-fold > .gl-fold-body > * + * { margin-top: 0; }
+.en-fold:last-of-type { border-bottom: 1px solid var(--line); }
+
+/* tables */
+.en-table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.en-table { width: 100%; border-collapse: collapse; font-size: var(--t-dense); line-height: var(--lh-dense); }
+.en-table th, .en-table td { text-align: left; vertical-align: top; padding: 12px 16px; border-top: 1px solid var(--line); }
+.en-table thead th { border-top: 0; padding-block: 10px; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+.en-table tbody th { font-weight: 600; white-space: nowrap; }
+.en-table tbody th a { color: var(--ink) !important; text-decoration: none; }
+.en-table tbody th a:hover { text-decoration: underline; }
+.en-tools td:nth-child(2) { color: var(--ink-2); max-width: 60ch; }
+.en-tools td:last-child { text-align: right; white-space: nowrap; }
+.en-tools tbody tr:hover { background: var(--bg); }
+.en-dur, .en-code { font-family: var(--f-mono); font-size: 13px; white-space: nowrap; color: var(--ink-2); }
+.en-tools .btn svg { width: 14px; height: 14px; }
+@media (max-width: 767px) {
+  .en-tools thead { display: none; }
+  .en-tools tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .en-tools tr:first-child { border-top: 0; }
+  .en-tools th, .en-tools td { padding: 0; border: 0; white-space: normal; }
+  .en-tools td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .en-tools td:nth-child(3) { grid-row: 1; grid-column: 2; }
+  .en-tools td:last-child { grid-column: 1 / -1; text-align: left; }
+}
+
+/* class-mode sequence: a dimension line with seven ticks */
+.en-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); }
+.en-flow li { position: relative; padding: 10px 14px 0 10px; border-left: 1.5px solid var(--ink); display: grid; gap: 2px; align-content: start; }
+.en-flow li:last-child { border-right: 1.5px solid var(--ink); }
+.en-flow b { font-family: var(--f-mono); font-weight: 500; font-size: 12.5px; color: var(--ink-3); }
+.en-flow span { font-weight: 600; font-size: var(--t-dense); }
+.en-flow small { font-size: var(--t-small); line-height: var(--lh-small); color: var(--ink-2); }
+@media (max-width: 1023px) { .en-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 16px; } }
+@media (max-width: 767px) { .en-flow { grid-template-columns: 1fr; border-top: 0; } .en-flow li { border-left: 1.5px solid var(--ink); padding: 4px 0 4px 12px; } .en-flow li:last-child { border-right: 0; } }
+
+/* ways, steps, facts */
+.en-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.en-ways > div { padding: 16px 24px 0 0; }
+.en-ways > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.en-ways dt { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 6px; }
+.en-ways dt svg { flex: none; color: var(--ink-2); }
+.en-ways dd { margin: 0; color: var(--ink-2); font-size: var(--t-dense); line-height: 22px; }
+@media (max-width: 1023px) { .en-ways { grid-template-columns: 1fr; } .en-ways > div, .en-ways > div + div { padding: 14px 0; border-left: 0; border-top: 1px solid var(--line); } }
+.en-split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+@media (max-width: 1023px) { .en-split { grid-template-columns: 1fr; } }
+.en-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
+.en-steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); color: var(--ink-2); font-size: var(--t-dense); line-height: 22px; }
+.en-steps li::before { content: counter(s); font-family: var(--f-mono); font-size: 13px; color: var(--ink); }
+.en-steps li b { color: var(--ink); }
+.en-facts { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.en-facts > div { padding: 10px 16px; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.en-facts > div:first-child { border-top: 0; }
+.en-facts dt { font-size: 12.5px; color: var(--ink-3); }
+.en-facts dd { margin: 0; font-size: var(--t-dense); }
+.en-facts time { font-family: var(--f-mono); }
+
+/* the eleven sheets: one folding row each (title, level, duration), the A4 sheet inside */
+.en-sec.fiches { padding-top: clamp(32px, 6vh, 56px); }
+.en-fiche-bar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: 16px; margin-bottom: 16px; }
+.en-fiche-fold > summary { min-height: 44px; gap: 6px 16px; }
+.en-ff-t { flex: 0 1 auto; min-width: 0; font-size: var(--t-body, 16px); }
+.en-fiche-fold > summary .gl-fold-hint { flex: 1 1 auto; font-family: var(--f-mono); font-size: 12.5px; }
+.en-fiche-fold > .gl-fold-body { padding: 4px 0 20px; font-size: var(--t-dense); }
+.en-fiche-fold:last-of-type { border-bottom: 1px solid var(--line); }
+.en-fiche-bar .btn svg { width: 14px; height: 14px; }
+.fiche-index { flex: 1 1 640px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.fiche-index li { border-bottom: 1px solid var(--line); }
+.fiche-index a { display: block; padding: 10px 0; text-decoration: none !important; font-weight: 600; font-size: var(--t-dense); color: var(--ink) !important; }
+.fiche-index a:hover { color: var(--accent) !important; }
+.fiche-index small { display: block; font-weight: 400; font-size: var(--t-small); color: var(--ink-3); }
+@media (max-width: 1023px) { .fiche-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .en-ff-t { flex: 1 1 100%; } .en-fiche-fold > summary { flex-wrap: wrap; } .en-fiche-fold > summary .gl-fold-hint { order: 3; flex: 1 1 100%; white-space: normal; } }
+
+.fiche { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(20px, 3vw, 36px); transition: border-color var(--dur-4) var(--ease-standard); scroll-margin-top: calc(var(--bar-h) + 16px); }
+.fiche + .fiche { margin-top: 24px; }
+.fiche.is-target { border-color: var(--ink); }
+.fiche-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
+.fiche-head h3 { font-family: var(--f-serif); font-weight: 400; font-size: 28px; line-height: 34px; letter-spacing: -0.01em; }
+.fiche-head .sub { color: var(--ink-2); margin-top: 6px; font-size: var(--t-dense); }
+.fiche-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: var(--t-small); color: var(--ink-2); }
+.fiche-meta b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.fiche-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 36px; margin-top: 18px; font-size: var(--t-dense); line-height: 22px; }
+.fiche-body h4 { font-size: var(--t-dense); margin-bottom: 6px; }
+.fiche-body .full { grid-column: 1 / -1; }
+.fiche-body ul, .fiche-body ol { margin: 0; padding-left: 1.2em; }
+.fiche-body li + li { margin-top: 4px; }
+.timeline-3 { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); }
+/* three columns under one rule, thin separators between them (no open box: the old side borders looked cut at the bottom) */
+.timeline-3 li { margin: 0 !important; padding: 8px 14px 2px 0; color: var(--ink-2); }
+.timeline-3 li + li { padding-left: 14px; border-left: 1px solid var(--line); }
+.timeline-3 .dur { display: block; font-family: var(--f-mono); font-size: 12.5px; color: var(--ink-3); }
+.timeline-3 b { display: block; color: var(--ink); }
+.qa { width: 100%; border-collapse: collapse; }
+.qa th, .qa td { text-align: left; vertical-align: top; padding: 7px 10px 7px 0; border-top: 1px solid var(--line); }
+.qa thead th { border-top: 0; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+.qa td:first-child { width: 50%; }
+.errors { list-style: none; padding: 0 !important; display: grid; gap: 4px; }
+.errors li { padding-left: 16px; position: relative; color: var(--ink-2); }
+.errors li::before { content: '×'; position: absolute; left: 0; color: var(--ko); font-weight: 600; }
+.fiche-foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--ink-3); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.print-url { display: none; }
+@media (max-width: 767px) { .fiche-body, .timeline-3, .fiche-head { grid-template-columns: 1fr; } .timeline-3 li, .timeline-3 li + li { padding: 8px 0; border-left: 0; } .timeline-3 li + li { border-top: 1px solid var(--line); } }
+.en-indep { margin-top: 48px; font-size: var(--t-small); color: var(--ink-3); }
+
+/* print: the eleven sheets only (or one), A4, black and white */
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  .gl-bar, .gl-tabbar, .site-footer, .skip, .no-print, .print-btn, .en-indep { display: none !important; }
+  .en > .en-sec:not(.fiches), .en-hero, .en-fold, .en-toc { display: none !important; }
+  /* every folded sheet prints (enseignants.js opens them before printing; this is the fallback) */
+  .en-fiche-fold { border: 0 !important; padding: 0; margin: 0; }
+  .en-fiche-fold > summary { display: none !important; }
+  .en-fiche-fold > .gl-fold-body { display: block !important; padding: 0; animation: none; }
+  html.print-one .en-fiche-fold:not(.is-printing) { display: none !important; }
+  .en-sec.fiches { padding: 0; width: 100%; }
+  .fiche, .fiche * { color: #000 !important; background: transparent !important; }
+  .fiche { border: 0; padding: 0; border-radius: 0; break-after: page; font-size: 10pt; }
+  .en-fiche-fold:last-of-type .fiche { break-after: auto; }
+  .fiche + .fiche { margin-top: 0; }
+  .fiche-head { border-bottom-color: #000; grid-template-columns: 1fr; }
+  .fiche-head h3 { font-size: 20pt; line-height: 1.2; }
+  .fiche-body { font-size: 10pt; line-height: 1.35; gap: 8pt 18pt; margin-top: 10pt; }
+  .fiche-body > div { break-inside: avoid; }
+  .qa th, .qa td, .fiche-foot { border-color: #999 !important; }
+  .fiche a { text-decoration: none; }
+  .print-url { display: inline; }
+  html.print-one .fiche:not(.is-printing) { display: none !important; }
+}
+@media print { details.en-fiche-fold::details-content { content-visibility: visible !important; display: contents; } }

@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources · GaindéLab</title>
+  <meta name="description" content="Le registre des sources de GaindéLab : pour chaque fait, date ou chiffre, l’éditeur, la date, l’adresse, le jour où la page a été ouverte et ce qu’elle justifie.">
+  <meta name="theme-color" content="#F3F2EE">
+  <meta name="gl-build-date" content="2026-12-04">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/shell.css">
+  <link rel="stylesheet" href="./assets/css/sources.css">
+  <link rel="stylesheet" href="./assets/css/couleurs.css">
+  <script>(function (d) { var h = d.documentElement, p = {}; h.classList.replace('no-js', 'js'); try { p = JSON.parse(localStorage.getItem('gaindelab.profile.v1') || '{}') || {}; } catch (e) { /* private mode */ }
+    var sys = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    h.dataset.motion = p.motion === 'reduced' || p.motion === 'full' ? p.motion : (sys ? 'reduced' : 'full');
+    h.dataset.depth = p.depth || 'lycee';
+    if (/[?&]static=1/.test(location.search)) h.classList.add('static');
+    if (/[?&]embed=1/.test(location.search) && window.parent !== window) h.classList.add('embed'); })(document);</script>
+</head>
+<body class="body-page" data-space="actualites" data-nav="sources">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.4 5.6"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 2.2 4.5 5.4 4.5 9.2V16h-9v-4.3c0-3.8 1.5-7 4.5-9.2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7.5 13l-3 3v3l3-1.5M16.5 13l3 3v3l-3-1.5M10 19.5c.5 1.2 1.2 2 2 2s1.5-.8 2-2"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)"/><circle cx="20.2" cy="7.6" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-sat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1.2"/><path d="M9 12H6M18 12h-3"/><rect x="1.5" y="9.5" width="4.5" height="5" rx=".8"/><rect x="18" y="9.5" width="4.5" height="5" rx=".8"/><path d="M12 9V6.5M10.5 5.5a2.2 2.2 0 0 1 3 0"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="14" r="2"/><path d="M8.5 10.5a5 5 0 0 1 7 0M5.6 7.6a9 9 0 0 1 12.8 0M12 16v5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="17" height="10" rx="2.4"/><path d="M21.5 10.5v3"/><path d="M11.5 9l-2 3.2h3l-2 2.8" /></symbol>
+    <symbol id="i-earth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M4 8.5c2.5.3 3.5 1.8 3.2 3.6-.3 1.6 1.2 2.4 2.3 3.2.9.7.6 2.6.2 4.6M14 2.8c-.6 1.6.1 3 1.7 3.2 1.4.2 2 1.4 1.5 2.6-.5 1.3.4 2.4 1.8 2.5 1.2.1 2 .5 2.5 1.2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.2 7-11.5a7 7 0 1 0-14 0c0 5.3 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.2 4.5 3.5 4.8v13.4c3.7-.3 6.5.2 8.5 1.8 2-1.6 4.8-2.1 8.5-1.8V4.8C16.8 4.5 14 5 12 6.5zM12 6.5V20"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5 20.5V10l7-5 7 5v10.5M10 20.5v-5h4v5"/><circle cx="12" cy="10.5" r="1.6"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5L12 5l10 4.5-10 4.5L2 9.5z"/><path d="M6 11.4V16c1.6 1.6 3.6 2.4 6 2.4s4.4-.8 6-2.4v-4.6M22 9.5v5"/></symbol>
+    <symbol id="i-teacher" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="12.5" height="9" rx="1.6"/><circle cx="6" cy="9" r="2.6"/><path d="M1.8 20.5c.4-3.4 2-5.4 4.2-5.4 1.5 0 2.7.9 3.5 2.3l3.5-2.9"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.2 8-6.2s7.2 2.2 8 6.2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.75 5.84 6.4.78-4.72 4.4 1.2 6.33L12 17.03l-5.63 3.12 1.2-6.33-4.72-4.4 6.4-.78z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2c.5 3-1.3 4.6-3 6.3C7.8 10 6 12 6 15a6 6 0 0 0 12 0c0-2.2-1-4.2-2.4-5.6-.2 1.6-1 2.6-2 3 .6-3.6-.2-7.5-1.1-10.4z"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5l2.5 6M16 2.5l-2.5 6"/><circle cx="12" cy="15" r="6"/><path d="M12 12.2l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.6.5.8 1.2.8 2V17h6v-.7c0-.8.3-1.5.9-2A6.5 6.5 0 0 0 12 2.5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7 10l5 5 5-5M4 20.5h16"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 8.5a14 14 0 0 1 19 0M5.8 12a9 9 0 0 1 12.4 0M9.2 15.4a4 4 0 0 1 5.6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M3 3l18 18"/></symbol>
+    <symbol id="i-projector" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="9" rx="2.4"/><circle cx="16" cy="12.5" r="2.6"/><path d="M6 12.5h3.5M5 17v2.5M19 17v2.5M12 8l3-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5v17h17"/><path d="M7.5 15l3.5-4.5 3 2.5 5-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c3-4.2 7-6 11-5.2 3 .6 5.2 2.6 6.5 5.2-1.3 2.6-3.5 4.6-6.5 5.2-4 .8-8-1-11-5.2z"/><path d="M20 12l2-3.5v7z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-plant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V11M12 11c0-4 2.6-6.6 7.5-7 .1 4.6-2.6 7-7.5 7zM12 14c0-3-2-5-6-5.5-.2 3.6 2 5.6 6 5.5z"/><path d="M6 21.5h12"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.5 9.5 4.5 4.5 0 0 0 7 18.5z"/><path d="M9 21.5l1-1.6M13 21.5l1-1.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3M2 19.5c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M5 9.5c1-3.5 3.5-5.5 7-5.5s6 2 7 5.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5h6M10 2.5v6.2L4.3 18.4A2 2 0 0 0 6 21.5h12a2 2 0 0 0 1.7-3.1L14 8.7V2.5"/><path d="M7 14.5h10"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="14" height="13" rx="2.4"/><path d="M16.5 10l5-3v10l-5-3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9V3.5h11V9M6.5 17.5h-2a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2h-2"/><rect x="6.5" y="14" width="11" height="7" rx="1"/></symbol>
+    <symbol id="i-colonne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M12 21V3M8 17h8M9 12.5h6M10 8h4"/><circle cx="12" cy="3" r="1"/></symbol>
+    <symbol id="i-etabli" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v10M19 10v10M5 15h14"/><path d="M8 10V6.5h3V10M14 10V4h2.5v6"/></symbol>
+    <symbol id="i-carnet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4M11 8h5M11 12h5"/></symbol>
+
+    <!-- v7 (lot F): 20 px grid, 1.5 px stroke, no fill, currentColor -->
+    <symbol id="i-missions" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="10" rx="8" ry="3.6" transform="rotate(-24 10 10)"/><circle cx="10" cy="10" r="2.4"/><path d="M15.6 4.2v3.2M15.6 4.2h2.6l-.8 1.1.8 1.1h-2.6"/></symbol>
+    <symbol id="i-atelier" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V3l4 4"/><path d="M3 17h14l-4-4"/><path d="m10.5 6.5 3-1.5 3 1.5v3.4l-3 1.6-3-1.6z"/><path d="m10.5 6.5 3 1.6 3-1.6M13.5 8.1v3.4"/></symbol>
+    <symbol id="i-news" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="1.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/><circle cx="13" cy="13" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-data" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="14" height="13" rx="1.5"/><path d="M3 8h14M3 12.3h14M8 3.5v13"/></symbol>
+    <symbol id="i-idea" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="11" height="11" rx="1.5"/><path d="M6 7h5M6 10h3"/><path d="M7 17h10V7"/></symbol>
+    <symbol id="i-real" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-announced" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="4 3"/></symbol>
+    <symbol id="i-imagined" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="0.1 3"/></symbol>
+    <symbol id="i-depth-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h14"/><path d="M4 12h3"/></symbol>
+    <symbol id="i-depth-2" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h14"/><path d="M4 12h3M4 9h6"/></symbol>
+    <symbol id="i-depth-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h14"/><path d="M4 12h3M4 9h6M4 6h10"/></symbol>
+    <symbol id="i-open-mission" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 7 7-7 7-7-7z"/></symbol>
+    <symbol id="i-play-scene" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="0"/><path d="m8.5 7.5 4 2.5-4 2.5z"/></symbol>
+    <symbol id="i-cours" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5C8.3 4.2 6 3.8 3 4v11c3-.2 5.3.2 7 1.5 1.7-1.3 4-1.7 7-1.5V4c-3-.2-5.3.2-7 1.5z"/><path d="M10 5.5v11"/></symbol>
+    <symbol id="i-sims" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h14"/><path d="M4 14c2.5-7 9.5-9 12-9"/><circle cx="16" cy="5" r="1.3"/><path d="M4 14l2-1"/></symbol>
+    <symbol id="i-observer" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2 3 4.3 3 7s-1 5-3 7c-2-2-3-4.3-3-7s1-5 3-7z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="10" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="15.5" cy="10" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-me" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.8-3 3.2-4.6 6.2-4.6s5.4 1.6 6.2 4.6"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="10" rx="1.5"/><path d="M5 8h.01M8 8h.01M11 8h.01M14 8h.01M6 12h8"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 3.5 8.5 7 12"/><path d="M3.5 8.5H12a4.5 4.5 0 0 1 0 9H8"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="12" height="15" rx="1.5"/><path d="M7 6h6M7 10h.01M10 10h.01M13 10h.01M7 13.5h.01M10 13.5h.01M13 13.5h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7"/></symbol>
+    <symbol id="i-send" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"/><path d="M17.5 4v12"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c2.5 0 3.5-6 7-6s4.5 6 7 6"/><path d="M3 16h14"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="appbar gl-bar " data-header>
+  <div class="gl-bar-in">
+    <a class="gl-brand" href="./index.html" aria-label="GaindéLab, accueil" data-tip="Accueil" data-keys="g h"><svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#111418"/><circle cx="11" cy="13" r="5" fill="none" stroke="#ECEAE4" stroke-width="1.5"/><path d="M2.6 16.6C7 19.2 17.4 13.6 21.4 7.4" fill="none" stroke="#FFC629" stroke-width="1.5" stroke-linecap="round"/><circle cx="20.6" cy="8" r="1.9" fill="#111418" stroke="#FFC629" stroke-width="1.5"/></svg>
+<span>GaindéLab</span></a>
+    <nav class="gl-tabs" aria-label="Espaces">
+      <a class="gl-tab " href="./cours.html" data-tab="cours" data-tip="Comprendre : leçons à manipuler, parcours, annales, expériences, métiers" data-keys="g c">Cours</a>
+      <a class="gl-tab " href="./labo.html" data-tab="simulations" data-tip="Expérimenter : orbites, fusée, énergie, liaison, GPS…" data-keys="g s">Simulations</a>
+      <a class="gl-tab " href="./atelier.html" data-tab="atelier" data-tip="Concevoir et faire voler une mission ; outils de calcul" data-keys="g a">Atelier</a>
+      <a class="gl-tab " href="./missions.html" data-tab="missions" data-tip="Les missions du pays et les projets imaginés, du besoin à l’impact" data-keys="g m">Missions</a>
+      <a class="gl-tab " href="./observer.html" data-tab="observer" data-tip="Le Sénégal vu d’en haut : images réelles, mesures, usages" data-keys="g o">Observer</a>
+      <a class="gl-tab is-active" aria-current="page" href="./actualites.html" data-tab="actualites" data-tip="Annoncé / Réel, calendrier, journal du site, données ouvertes" data-keys="g n">Actualités</a>
+    </nav>
+    <div class="gl-bar-end">
+      <div class="gl-open-wrap" data-open-wrap hidden>
+        <button class="gl-open" type="button" data-open-mission aria-haspopup="menu" aria-expanded="false" data-tip="Mission ouverte" data-keys="g f">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-open-mission"/></svg><span class="gl-open-name" data-open-name></span><span class="gl-open-var" data-open-variant></span><span class="gl-verdict" data-open-verdict></span>
+        </button>
+        <div class="gl-menu" role="menu" aria-label="Mission ouverte" data-open-menu hidden></div>
+      </div>
+      <button class="gl-search" type="button" data-cmdk aria-label="Chercher (Ctrl K)" data-tip="Chercher, aller, calculer" data-keys="mod+k">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg><span class="gl-search-label">Chercher</span><kbd>Ctrl K</kbd>
+      </button>
+      <a class="gl-link gl-teach " href="./enseignants.html" data-tab="enseignants" data-tip="Séances, mode classe, paquet hors ligne" data-keys="g e">Enseignants</a>
+      <div class="gl-me-wrap">
+        <button class="gl-me " type="button" data-me aria-label="Moi" aria-haspopup="menu" aria-expanded="false" data-tip="Carnet, missions, profondeur, mouvement" data-keys="g u">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-me"/></svg><span>Moi</span>
+        </button>
+        <div class="gl-menu gl-menu-me" role="menu" aria-label="Moi" data-me-menu hidden>
+          <a role="menuitem" href="./carnet.html">Mon carnet</a>
+          <a role="menuitem" href="./atelier.html">Mes missions</a>
+          <a role="menuitem" class="gl-only-narrow" href="./enseignants.html">Enseignants</a>
+          <div class="gl-menu-sep" role="separator"></div>
+          <div class="gl-menu-label" id="gl-depth-l">Profondeur</div>
+          <div class="gl-menu-seg" role="group" aria-labelledby="gl-depth-l">
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-depth="decouverte">Découverte</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-depth="lycee">Lycée</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-depth="ingenieur">Ingénieur</button>
+          </div>
+          <div class="gl-menu-label" id="gl-motion-l">Mouvement</div>
+          <div class="gl-menu-seg" role="group" aria-labelledby="gl-motion-l">
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="system">Système</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="reduced">Réduit</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="full">Complet</button>
+          </div>
+          <div class="gl-menu-sep" role="separator"></div>
+          <button type="button" role="menuitem" data-shortcuts>Raccourcis clavier <kbd>?</kbd></button>
+          <a role="menuitem" href="./a-propos.html">À propos et méthode</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="gl-tabbar" aria-label="Espaces, barre du bas">
+  <a class="gl-tabbar-item " href="./cours.html" data-tab="cours"><svg width="20" height="20" aria-hidden="true"><use href="#i-cours"/></svg><span>Cours</span></a>
+  <a class="gl-tabbar-item " href="./labo.html" data-tab="simulations"><svg width="20" height="20" aria-hidden="true"><use href="#i-sims"/></svg><span>Simulations</span></a>
+  <a class="gl-tabbar-item " href="./atelier.html" data-tab="atelier"><svg width="20" height="20" aria-hidden="true"><use href="#i-atelier"/></svg><span>Atelier</span></a>
+  <a class="gl-tabbar-item " href="./missions.html" data-tab="missions"><svg width="20" height="20" aria-hidden="true"><use href="#i-missions"/></svg><span>Missions</span></a>
+  <div class="gl-plus-wrap">
+    <button class="gl-tabbar-item gl-plus" type="button" data-plus aria-haspopup="menu" aria-expanded="false"><svg width="20" height="20" aria-hidden="true"><use href="#i-more"/></svg><span>Plus</span></button>
+    <div class="gl-menu gl-menu-plus" role="menu" aria-label="Plus" data-plus-menu hidden>
+      <a role="menuitem" class="" href="./observer.html">Observer</a>
+      <a role="menuitem" class="is-active" aria-current="page" href="./actualites.html">Actualités</a>
+      <a role="menuitem" class="" href="./enseignants.html">Enseignants</a>
+      <a role="menuitem" href="./atelier.html" data-plus-open hidden>Mission ouverte</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<!-- Generated from src/assets/data/sources.js by: node src/assets/js/pages/sources.js --write (do not edit by hand) -->
+<div class="src-page">
+<header class="src-head">
+<h1 class="ed-title">Sources</h1>
+<p class="src-lead">Chaque date, chiffre ou nom cité sur GaindéLab renvoie à l’une de ces 149 sources. Pour chacune : l’éditeur, la date de publication, l’adresse, le jour où la page a été ouverte et ce qu’elle justifie sur le site.</p>
+<p class="src-facts"><span>Registre vérifié le 4 décembre 2026</span><span>121 pages ouvertes et lues</span><span>28 non rouvertes ou internes, signalées</span><a href="donnees.html#sources">Télécharger le registre (CSV, JSON)</a></p>
+</header>
+<div class="src-tools" role="search" aria-label="Filtrer les sources">
+<label class="src-search"><svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Chercher une source</span><input class="gl-input" type="search" data-src-q placeholder="Chercher : titre, éditeur, phrase, id…" autocomplete="off" spellcheck="false"></label>
+<label class="src-select"><span class="sr-only">Thème</span><select class="gl-select" data-src-topic><option value="">Tous les thèmes</option><option value="spatial-senegal">Le spatial au Sénégal</option><option value="donnees-1a">GaindéSat-1A : données et outils</option><option value="formations">Formations et métiers</option><option value="education">Éducation au Sénégal</option><option value="besoins">Besoins du terrain</option><option value="observation">Observation de la Terre</option><option value="references">Références scientifiques et techniques</option><option value="calendrier">Calendrier</option></select></label>
+<div class="gl-seg" role="group" aria-label="État de la source" data-src-state><button type="button" aria-pressed="true" data-state="">Toutes</button><button type="button" aria-pressed="false" data-state="opened">Ouvertes</button><button type="button" aria-pressed="false" data-state="unopened">Non rouvertes</button><button type="button" aria-pressed="false" data-state="internal">Internes</button></div>
+<output class="src-result" data-src-count aria-live="polite">149 sources</output>
+</div>
+<div class="src-layout">
+<nav class="src-toc" aria-label="Thèmes"><ul>
+<li><a href="#spatial" data-topic-link="spatial-senegal"><span>Le spatial au Sénégal</span><span class="src-count" data-count-for="spatial-senegal">25</span></a></li>
+<li><a href="#donnees" data-topic-link="donnees-1a"><span>GaindéSat-1A : données et outils</span><span class="src-count" data-count-for="donnees-1a">9</span></a></li>
+<li><a href="#formations" data-topic-link="formations"><span>Formations et métiers</span><span class="src-count" data-count-for="formations">16</span></a></li>
+<li><a href="#education" data-topic-link="education"><span>Éducation au Sénégal</span><span class="src-count" data-count-for="education">14</span></a></li>
+<li><a href="#besoins" data-topic-link="besoins"><span>Besoins du terrain</span><span class="src-count" data-count-for="besoins">10</span></a></li>
+<li><a href="#observation" data-topic-link="observation"><span>Observation de la Terre</span><span class="src-count" data-count-for="observation">42</span></a></li>
+<li><a href="#references" data-topic-link="references"><span>Références scientifiques et techniques</span><span class="src-count" data-count-for="references">30</span></a></li>
+<li><a href="#calendrier" data-topic-link="calendrier"><span>Calendrier</span><span class="src-count" data-count-for="calendrier">3</span></a></li>
+</ul></nav>
+<div class="src-body">
+<section class="src-group" id="spatial" data-topic="spatial-senegal" aria-labelledby="spatial-t">
+<details class="gl-fold src-fold" data-fold="sources.spatial-senegal" open>
+<summary><h2 class="src-group-title" id="spatial-t">Le spatial au Sénégal <span class="src-count">25</span></h2></summary>
+<div class="gl-fold-body">
+<article class="src-item" id="s-ases-creation" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Le communiqué du Conseil des ministres de ce 22 mars 2023</h3><a class="src-anchor" href="#s-ases-creation" data-copy-link aria-label="Lien vers la source ases-creation" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Ndarinfo · <time datetime="2023-03-22">22 mars 2023</time> · <span class="src-id">s-ases-creation</span></p>
+<p class="src-quote">Le 22 mars 2023, le président de la République annonce en Conseil des ministres sa décision de créer l’ASES.</p>
+<p class="src-foot"><a class="src-url" href="https://www.ndarinfo.com/Le-communique-du-conseil-des-ministres-de-ce-22-mars-2023_a35558.html" rel="noopener">ndarinfo.com/Le-communique-du-conseil-des-ministres-de-ce-22-mars-20…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ases-decret" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">L’ASES et Prométhée Earth Intelligence s’allient pour le développement de l’activité spatiale au Sénégal</h3><a class="src-anchor" href="#s-ases-decret" data-copy-link aria-label="Lien vers la source ases-decret" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Seneweb · <time datetime="2024-01-26">26 janvier 2024</time> · <span class="src-id">s-ases-decret</span></p>
+<p class="src-quote">Le décret 2023-254 crée l’ASES et fixe ses règles d’organisation et de fonctionnement.</p>
+<p class="src-note">Le texte du décret au Journal officiel n’a pas été consulté.</p>
+<p class="src-foot"><a class="src-url" href="https://www.seneweb.com/news/Video/l-rsquo-ases-et-promethee-earth-intellig_n_431583.html" rel="noopener">seneweb.com/news/Video/l-rsquo-ases-et-promethee-earth-intellig_n_4…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ases-missions" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Maram Kaïré, DG Ases : « Le spatial peut efficacement contribuer à l’atteinte des ODD »</h3><a class="src-anchor" href="#s-ases-missions" data-copy-link aria-label="Lien vers la source ases-missions" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2025-04-07">7 avril 2025</time> · <span class="src-id">s-ases-missions</span></p>
+<p class="src-quote">Le décret de création date de fin mars 2023 ; les trois missions de l’ASES citées entre guillemets.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/maram-kaire-dg-ases-le-spatial-peut-efficacement-contribuer-a-latteinte-des-odd/" rel="noopener">lesoleil.sn/actualites/maram-kaire-dg-ases-le-spatial-peut-efficace…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ases-strategie" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Un acteur donne la recette pour faire du pays un pivot de la recherche et de l’économie spatiales</h3><a class="src-anchor" href="#s-ases-strategie" data-copy-link aria-label="Lien vers la source ases-strategie" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Agence de presse sénégalaise, repris par AllAfrica · <time datetime="2026-02-18">18 février 2026</time> · <span class="src-id">s-ases-strategie</span></p>
+<p class="src-quote">L’ASES prépare avec l’état-major général des armées « deux premiers satellites d’une constellation qui en comptera sept », pour la surveillance maritime et des frontières ; Maram Kairé dirige l’ASES.</p>
+<p class="src-note">Cet article ne mentionne pas le décret 2023-254, contrairement à ce qu’indiquait le registre initial.</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202602190192.html" rel="noopener">fr.allafrica.com/stories/202602190192.html</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-lancement" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Senegal Successfully Launches First Satellite: Gaindesat-1A</h3><a class="src-anchor" href="#s-lancement" data-copy-link aria-label="Lien vers la source lancement" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">UN-SPIDER (Nations unies) · <time datetime="2024-08-21">21 août 2024</time> · <span class="src-id">s-lancement</span></p>
+<p class="src-quote">GaindéSat-1A, premier satellite du Sénégal, est lancé le 16 août 2024 depuis Vandenberg (Californie), avec le CSUM ; objectifs : ressources en eau, prévisions météo, sécurité aérienne.</p>
+<p class="src-foot"><a class="src-url" href="https://un-spider.org/news-and-events/news/senegal-successfully-launches-first-satellite-gaindesat-1a" rel="noopener">un-spider.org/news-and-events/news/senegal-successfully-launches-firs…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-fin-mission" data-topic="spatial-senegal" data-state="opened"><span class="src-alias" id="s-lesoleil-fin-mission"></span>
+<div class="src-item-head"><h3 class="src-title">Souveraineté spatiale : fin de mission pour GaindéSat-1A, GaindéSat-1B prend le relais</h3><a class="src-anchor" href="#s-fin-mission" data-copy-link aria-label="Lien vers la source fin-mission" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2026-03-12">12 mars 2026</time> · <span class="src-id">s-fin-mission</span></p>
+<p class="src-quote">GaindéSat-1A a collecté des données environnementales au lac de Guiers et à Diamniadio ; fin de mission le 21 janvier 2026 à 4 h 56 UTC, après 17 mois et 5 jours ; coût d’environ 700 millions de FCFA ; 1B attendu pour l’été 2026, puis 1C, 1D et la constellation Ninki Nanka (2028, observation de la Terre : agriculture, environnement, urbanisme).</p>
+<p class="src-note">L’article ne parle ni de capteurs ni de station sol.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/technologie/souverainete-spatiale-fin-de-mission-pour-gaindesat-1a-gaindesat-1b-prend-le-relais/" rel="noopener">lesoleil.sn/actualites/technologie/souverainete-spatiale-fin-de-mis…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-competences" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Fin de mission pour GaindeSat-1A : « La vraie réussite de GaindeSat, ce sont les compétences et l’écosystème créé »</h3><a class="src-anchor" href="#s-competences" data-copy-link aria-label="Lien vers la source competences" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Osiris, d’après Pressafrik et L’Observateur · <time datetime="2026-03-12">12 mars 2026</time> · <span class="src-id">s-competences</span></p>
+<p class="src-quote">Citation du Pr Gayane Faye ; plus de 60 structures de l’État consultées sur leurs besoins en données ; 1D à assembler au Sénégal ; premiers lancements de la constellation vers 2028.</p>
+<p class="src-foot"><a class="src-url" href="https://www.osiris.sn/fin-de-mission-pour-gaindesat-1a-la-vraie-reussite-de-gaindesat-ce-sont-les.html" rel="noopener">osiris.sn/fin-de-mission-pour-gaindesat-1a-la-vraie-reussite-de-g…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-1b-annonce" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Espace : le Sénégal annonce le lancement d’un deuxième satellite cette année</h3><a class="src-anchor" href="#s-1b-annonce" data-copy-link aria-label="Lien vers la source 1b-annonce" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2026-01-18">18 janvier 2026</time> · <span class="src-id">s-1b-annonce</span></p>
+<p class="src-quote">Le 15 janvier 2026, au CHEDS, le Pr Gayane Faye, coordonnateur de SENSAT et directeur du laboratoire de télédétection appliquée de l’UCAD, annonce GaindéSat-1B pour 2026.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/economie/espace-le-senegal-annonce-le-lancement-dun-deuxieme-satellite-cette-annee/" rel="noopener">lesoleil.sn/actualites/economie/espace-le-senegal-annonce-le-lancem…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-1b-spaceinafrica" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Senegal to Expand Space Capabilities with GAINDESAT-1B Launch in 2026</h3><a class="src-anchor" href="#s-1b-spaceinafrica" data-copy-link aria-label="Lien vers la source 1b-spaceinafrica" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Space in Africa · <time datetime="2026-02-02">2 février 2026</time> · <span class="src-id">s-1b-spaceinafrica</span></p>
+<p class="src-quote">GaindéSat-1B est entièrement intégré et assemblé par des ingénieurs sénégalais ; lancement annoncé pour 2026 par le Pr Gayane Faye (mi-janvier 2026) ; il doit consolider la collecte de données pour l’environnement, la gestion des ressources et la sécurité nationale.</p>
+<p class="src-note">Au 3 décembre 2026, aucun lancement de 1B n’est confirmé : le site écrit « annoncé ».</p>
+<p class="src-foot"><a class="src-url" href="https://spaceinafrica.com/2026/02/02/senegal-to-expand-space-capabilities-with-gaindesat-1b-launch-in-2026/" rel="noopener">spaceinafrica.com/2026/02/02/senegal-to-expand-space-capabilities-with-ga…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-constellation" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Sénégal : les sciences spatiales au cœur des enjeux de développement</h3><a class="src-anchor" href="#s-constellation" data-copy-link aria-label="Lien vers la source constellation" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil (Ibrahima Mbaye) · <time datetime="2026-10-28">28 octobre 2026</time> · <span class="src-id">s-constellation</span></p>
+<p class="src-quote">Atelier de Toubab Dialaw (26-28 octobre 2026) : constellation dédiée à la souveraineté, à la surveillance maritime et au contrôle des frontières ; lutte contre la pêche illicite.</p>
+<p class="src-note">Le nombre de satellites n’est pas précisé.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/sciences/senegal-les-sciences-spatiales-au-coeur-des-enjeux-de-developpement" rel="noopener">lesoleil.sn/actualites/sciences/senegal-les-sciences-spatiales-au-c…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-memo-constellation" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Senegal Launches Plan for Its First Satellite Constellation</h3><a class="src-anchor" href="#s-memo-constellation" data-copy-link aria-label="Lien vers la source memo-constellation" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">We Are Tech Africa · <time datetime="2025-06-10">10 juin 2025</time> · <span class="src-id">s-memo-constellation</span></p>
+<p class="src-quote">Le 5 juin 2025, l’état-major général des armées et l’ASES signent un protocole d’accord de cinq ans pour une constellation de nanosatellites d’observation de la Terre, avec l’appui technique de Prométhée Earth Intelligence.</p>
+<p class="src-foot"><a class="src-url" href="https://www.wearetech.africa/en/fils-uk/news/tech/senegal-launches-plan-for-its-first-satellite-constellation" rel="noopener">wearetech.africa/en/fils-uk/news/tech/senegal-launches-plan-for-its-firs…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-cnes" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Senegal and France Sign Strategic Space Partnership to Boost Innovation and Development</h3><a class="src-anchor" href="#s-cnes" data-copy-link aria-label="Lien vers la source cnes" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Space in Africa · <time datetime="2025-06-21">21 juin 2025</time> · <span class="src-id">s-cnes</span></p>
+<p class="src-quote">Accord ASES-CNES signé le 19 juin 2025 au salon du Bourget par Maram Kairé et François Jacq.</p>
+<p class="src-foot"><a class="src-url" href="https://spaceinafrica.com/2025/06/21/senegal-and-france-sign-strategic-space-partnership-to-boost-innovation-and-development/" rel="noopener">spaceinafrica.com/2025/06/21/senegal-and-france-sign-strategic-space-part…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-artemis" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Senegal becomes 56th country to sign Artemis Accords for peaceful space exploration</h3><a class="src-anchor" href="#s-artemis" data-copy-link aria-label="Lien vers la source artemis" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Space.com · <time datetime="2025-07-25">25 juillet 2025</time> · <span class="src-id">s-artemis</span></p>
+<p class="src-quote">Le 24 juillet 2025, au siège de la NASA à Washington, le Sénégal devient le 56e signataire des accords Artemis et le 4e pays africain.</p>
+<p class="src-foot"><a class="src-url" href="https://www.space.com/space-exploration/senegal-becomes-56th-country-to-sign-artemis-accords-for-peaceful-space-exploration" rel="noopener">space.com/space-exploration/senegal-becomes-56th-country-to-sign-…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-khombole" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Le Sénégal pose la première pierre de son premier observatoire astronomique à Khombole</h3><a class="src-anchor" href="#s-khombole" data-copy-link aria-label="Lien vers la source khombole" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2025-11">novembre 2025</time> · <span class="src-id">s-khombole</span></p>
+<p class="src-quote">Première pierre le 13 novembre 2025 ; télescope principal de 600 mm, quatre télescopes C14, institut de formation en astronomie et astrophysique.</p>
+<p class="src-note">Aucune durée de travaux n’est donnée.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/politique/le-senegal-pose-la-premiere-pierre-de-son-premier-observatoire-astronomique-a-khombole/" rel="noopener">lesoleil.sn/actualites/politique/le-senegal-pose-la-premiere-pierre…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-spacebus" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Après un satellite mis en orbite, une caravane de l’espace : le Sénégal, les yeux pleins d’étoiles, en pole position</h3><a class="src-anchor" href="#s-spacebus" data-copy-link aria-label="Lien vers la source spacebus" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le360 Afrique · <time datetime="2025-04-07">7 avril 2025</time> · <span class="src-id">s-spacebus</span></p>
+<p class="src-quote">Le SpaceBus de l’ASES passe dans les 14 régions du 6 avril au 13 mai 2025.</p>
+<p class="src-foot"><a class="src-url" href="https://afrique.le360.ma/societe/apres-un-satellite-mis-en-orbite-une-caravane-de-lespace-le-senegal-les-yeux-pleins-detoiles-se-met_2WDBLFBGCVAP7LN6YPZ55723EE/" rel="noopener">afrique.le360.ma/societe/apres-un-satellite-mis-en-orbite-une-caravane-d…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-vision2050" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Climat, agriculture, santé… Le spatial, levier stratégique de la Vision Sénégal 2050</h3><a class="src-anchor" href="#s-vision2050" data-copy-link aria-label="Lien vers la source vision2050" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil, repris par AllAfrica · <time datetime="2026-01-08">8 janvier 2026</time> · <span class="src-id">s-vision2050</span></p>
+<p class="src-quote">Météo, qualité de l’air et de l’eau, catastrophes naturelles, surveillance marine, politiques agricoles ciblées, télémédecine, souveraineté technologique ; l’agriculture, « pilier de l’économie nationale », « pourrait bénéficier pleinement de l’imagerie satellitaire à haute résolution ».</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202601080158.html" rel="noopener">fr.allafrica.com/stories/202601080158.html</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-cse" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Centre de Suivi Ecologique (CSE)</h3><a class="src-anchor" href="#s-cse" data-copy-link aria-label="Lien vers la source cse" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">UN-SPIDER (Nations unies) · <span>non daté</span> · <span class="src-id">s-cse</span></p>
+<p class="src-quote">Le CSE, créé en 1986 pour étudier la désertification, suit les ressources naturelles du Sénégal avec des données spatiales.</p>
+<p class="src-foot"><a class="src-url" href="https://www.un-spider.org/centre-de-suivi-ecologique-cse" rel="noopener">un-spider.org/centre-de-suivi-ecologique-cse</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-mangroves" data-topic="spatial-senegal" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Observer: how Earth observation supports mangrove monitoring in West Africa</h3><a class="src-anchor" href="#s-mangroves" data-copy-link aria-label="Lien vers la source mangroves" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Agence de l’Union européenne pour le programme spatial (EUSPA) · <span>non daté</span> · <span class="src-id">s-mangroves</span></p>
+<p class="src-quote">Les images satellites servent à suivre les mangroves d’Afrique de l’Ouest.</p>
+<p class="src-note">Source reprise du registre de recherche, non rouverte par ce chantier.</p>
+<p class="src-foot"><a class="src-url" href="https://eu-space.europa.eu/news/observer-how-earth-observation-supports-mangrove-monitoring-west-africa" rel="noopener">eu-space.europa.eu/news/observer-how-earth-observation-supports-mangrove-m…</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-1b-serie1" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Programme spatial du Sénégal : Gaindesat-1B, quand le lion prend de l’altitude (1/3)</h3><a class="src-anchor" href="#s-1b-serie1" data-copy-link aria-label="Lien vers la source 1b-serie1" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2025-11-26">26 novembre 2025</time> · <span class="src-id">s-1b-serie1</span></p>
+<p class="src-quote">GaindéSat-1B présenté comme le jumeau de 1A, fabriqué en entier par les ingénieurs du programme ; lancement prévu en mars 2026 (prévision de novembre 2025) ; constellation Ninki-Nanka « en phase d’étude » ; charge utile « 100 % nationale » en développement ; programme porté par le ministère de l’Enseignement supérieur.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/societe-fait-divers/programme-spatial-du-senegal-gaindesat-1b-quand-le-lion-prend-de-laltitude-1-3/" rel="noopener">lesoleil.sn/actualites/societe-fait-divers/programme-spatial-du-sen…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-1b-serie2" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Conception, montage, tests : plongée dans les coulisses d’un satellite sénégalais (2/3)</h3><a class="src-anchor" href="#s-1b-serie2" data-copy-link aria-label="Lien vers la source 1b-serie2" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2025-11-26">26 novembre 2025</time> · <span class="src-id">s-1b-serie2</span></p>
+<p class="src-quote">Modules d’un CubeSat (ordinateur de bord, panneaux, radio, caméras, alimentation) ; essais en vibrations, chaleur, vide et radiofréquence ; durée d’intégration donnée comme ordre de grandeur : 12 à 24 mois selon Ousmane Diop, 18 à 36 mois selon Ismaïla Sall.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/societe-fait-divers/conception-montage-tests-plongee-dans-les-coulisses-dun-satellite-senegalais-2-3/" rel="noopener">lesoleil.sn/actualites/societe-fait-divers/conception-montage-tests…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ndarinfo-2024" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Le Sénégal s’apprête à lancer son premier satellite au service de l’environnement</h3><a class="src-anchor" href="#s-ndarinfo-2024" data-copy-link aria-label="Lien vers la source ndarinfo-2024" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Ndarinfo, d’après The Conversation Africa (Pr Gayane Faye) · <time datetime="2024-05-23">23 mai 2024</time> · <span class="src-id">s-ndarinfo-2024</span></p>
+<p class="src-quote">La DGPRE dispose de stations de mesure dans tout le pays et les données sont collectées à la main ; GaindéSat-1A doit relever ces stations à chaque passage et renvoyer les données au centre de contrôle de Diamniadio ; autres usagers cités : OLAC et ANACIM ; projet financé à 100 % par l’État.</p>
+<p class="src-foot"><a class="src-url" href="https://www.ndarinfo.com/Le-Senegal-s-apprete-a-lancer-son-premier-satellite-au-service-de-l-environnement_a38153.html" rel="noopener">ndarinfo.com/Le-Senegal-s-apprete-a-lancer-son-premier-satellite-au-…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-frontieres" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Constellation de satellites : les frontières à la loupe</h3><a class="src-anchor" href="#s-frontieres" data-copy-link aria-label="Lien vers la source frontieres" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2025-04-04">4 avril 2025</time> · <span class="src-id">s-frontieres</span></p>
+<p class="src-quote">Un projet de constellation pour la surveillance des frontières est présenté comme en cours de finalisation.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/constellation-de-satellites-les-frontieres-a-la-loupe/" rel="noopener">lesoleil.sn/actualites/constellation-de-satellites-les-frontieres-a…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ssw2026" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Space: Maram Kaïré’s ASES announces satellite and data processing projects</h3><a class="src-anchor" href="#s-ssw2026" data-copy-link aria-label="Lien vers la source ssw2026" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Seneweb · <time datetime="2026-05-20">20 mai 2026</time> · <span class="src-id">s-ssw2026</span></p>
+<p class="src-quote">Senegal Space Week 2026 : l’ASES annonce un centre de traitement des données spatiales, sans lieu ni date ; le directeur général cite le manque d’ingénieurs, de spécialistes des données et d’experts en intelligence artificielle.</p>
+<p class="src-foot"><a class="src-url" href="https://www.seneweb.com/fr/news/Technologie/space-maram-kaires-ases-announces-satellite-and-data-processing-projects_n_493064.html" rel="noopener">seneweb.com/fr/news/Technologie/space-maram-kaires-ases-announces-s…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-khombole-seneweb" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Astronomie : le Sénégal pose la première pierre de son observatoire astronomique à Khombole</h3><a class="src-anchor" href="#s-khombole-seneweb" data-copy-link aria-label="Lien vers la source khombole-seneweb" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Seneweb · <time datetime="2025-11-13">13 novembre 2025</time> · <span class="src-id">s-khombole-seneweb</span></p>
+<p class="src-quote">Première pierre de l’observatoire de Khombole : télescope de 600 mm et télescopes C14 de 300 mm pilotables à distance, site de 2 ha, centre de recherche, institut de formation et espace de vulgarisation.</p>
+<p class="src-foot"><a class="src-url" href="https://seneweb.com/fr/news/Societe/astronomie-le-senegal-pose-la-premiere-pierre-de-son-observatoire-astronomique-a-khombole_n_474257.html" rel="noopener">seneweb.com/fr/news/Societe/astronomie-le-senegal-pose-la-premiere-…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-wiki-1a" data-topic="spatial-senegal" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">GaindéSat-1A</h3><a class="src-anchor" href="#s-wiki-1a" data-copy-link aria-label="Lien vers la source wiki-1a" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Wikipédia (en anglais) · <span>non daté</span> · <span class="src-id">s-wiki-1a</span></p>
+<p class="src-quote">Heure du lancement (18 h 56 GMT) ; usagers cités : DGPRE et ANACIM.</p>
+<p class="src-note">Source secondaire, utilisée seulement quand une source primaire manque.</p>
+<p class="src-foot"><a class="src-url" href="https://en.wikipedia.org/wiki/Gaind%C3%A9Sat-1A" rel="noopener">en.wikipedia.org/wiki/GaindéSat-1A</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+</div>
+</details>
+</section>
+<section class="src-group" id="donnees" data-topic="donnees-1a" aria-labelledby="donnees-t">
+<details class="gl-fold src-fold" data-fold="sources.donnees-1a">
+<summary><h2 class="src-group-title" id="donnees-t">GaindéSat-1A : données et outils <span class="src-count">9</span></h2></summary>
+<div class="gl-fold-body">
+<article class="src-item" id="s-sunuground" data-topic="donnees-1a" data-state="internal">
+<div class="src-item-head"><h3 class="src-title">GaindéSat-1A à partir de données publiques seulement (rapport technique v2)</h3><a class="src-anchor" href="#s-sunuground" data-copy-link aria-label="Lien vers la source sunuground" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Étude indépendante SunuGround, porteur de GaindéLab · <time datetime="2026-11">novembre 2026</time> · <span class="src-id">s-sunuground</span></p>
+<p class="src-quote">Rassemblement et nettoyage des données publiques de GaindéSat-1A : 280 TLE (29/08/2024 → 21/01/2026), 277 mesures de tension de la batterie, une trame du 23/08/2025 ; hypothèses du bilan de liaison reprises par les simulations.</p>
+<p class="src-note">Document interne, non publié en ligne ; il n’engage ni SENSAT, ni l’ASES, ni le CNES. Le site n’en reprend que les données publiques et les hypothèses de calcul (option A) ; les calculs sont vérifiés par les tests unitaires de GaindéLab.</p>
+<p class="src-foot"><span class="src-state" data-state="internal">Document interne, pas d’adresse en ligne</span></p>
+</article>
+<article class="src-item" id="s-celestrak" data-topic="donnees-1a" data-state="opened"><span class="src-alias" id="s-celestrak-1a"></span>
+<div class="src-item-head"><h3 class="src-title">SATCAT, fiche NORAD 60529 (GAINDESAT-1A)</h3><a class="src-anchor" href="#s-celestrak" data-copy-link aria-label="Lien vers la source celestrak" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">CelesTrak · <span>non daté</span> · <span class="src-id">s-celestrak</span></p>
+<p class="src-quote">Désignation 2024-149BP, lancement le 16 août 2024, rentrée le 21 janvier 2026 ; source des éléments orbitaux (TLE) rejoués par le labo.</p>
+<p class="src-foot"><a class="src-url" href="https://celestrak.org/satcat/table-satcat.php?CATNR=60529" rel="noopener">celestrak.org/satcat/table-satcat.php?CATNR=60529</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-satnogs" data-topic="donnees-1a" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">SatNOGS, réseau de stations sol ouvertes (observation 12246473)</h3><a class="src-anchor" href="#s-satnogs" data-copy-link aria-label="Lien vers la source satnogs" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Libre Space Foundation · <time datetime="2025-08-23">23 août 2025</time> · <span class="src-id">s-satnogs</span></p>
+<p class="src-quote">La trame de 158 octets décodée dans le labo et les balises de tension de la batterie.</p>
+<p class="src-note">La page d’observation demande une connexion aux visiteurs automatiques ; la trame a été lue par l’API publique de SatNOGS.</p>
+<p class="src-foot"><a class="src-url" href="https://network.satnogs.org/observations/12246473/" rel="noopener">network.satnogs.org/observations/12246473/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-satellite-js" data-topic="donnees-1a" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">satellite.js 5.0.0, bibliothèque SGP4/SDP4 en JavaScript</h3><a class="src-anchor" href="#s-satellite-js" data-copy-link aria-label="Lien vers la source satellite-js" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Projet libre satellite.js · <span>non daté</span> · <span class="src-id">s-satellite-js</span></p>
+<p class="src-quote">Calcul de la position de GaindéSat-1A à partir de ses éléments orbitaux.</p>
+<p class="src-note">Bibliothèque ou fond de carte embarqué dans le site (version figée) ; page d’accueil non rouverte.</p>
+<p class="src-foot"><a class="src-url" href="https://github.com/shashwatak/satellite-js" rel="noopener">github.com/shashwatak/satellite-js</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-natural-earth" data-topic="donnees-1a" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Natural Earth, frontières au 1/50 000 000</h3><a class="src-anchor" href="#s-natural-earth" data-copy-link aria-label="Lien vers la source natural-earth" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Natural Earth (domaine public) · <span>non daté</span> · <span class="src-id">s-natural-earth</span></p>
+<p class="src-quote">Carte du Sénégal et des pays voisins.</p>
+<p class="src-note">Bibliothèque ou fond de carte embarqué dans le site (version figée) ; page d’accueil non rouverte.</p>
+<p class="src-foot"><a class="src-url" href="https://www.naturalearthdata.com/" rel="noopener">naturalearthdata.com</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-gunter" data-topic="donnees-1a" data-state="opened"><span class="src-alias" id="s-skyrocket-1a"></span>
+<div class="src-item-head"><h3 class="src-title">GaindeSat 1A</h3><a class="src-anchor" href="#s-gunter" data-copy-link aria-label="Lien vers la source gunter" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Gunter’s Space Page (Gunter D. Krebs) · <span>non daté</span> · <span class="src-id">s-gunter</span></p>
+<p class="src-quote">Plateforme CSUM 1U v3.5 d’environ 1 kg, caméra UCAM-3 (environ 10 km au sol), collecte de données en UHF (400-450 MHz) ; lancement par Falcon 9 (mission Transporter-11) ; désignation 2024-149BP.</p>
+<p class="src-note">Le déployeur nommé par cette page n’est confirmé par aucune autre source : le site ne le nomme pas.</p>
+<p class="src-foot"><a class="src-url" href="https://space.skyrocket.de/doc_sdat/gaindesat-1a.htm" rel="noopener">space.skyrocket.de/doc_sdat/gaindesat-1a.htm</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-celestrak-gainde" data-topic="donnees-1a" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">SATCAT, recherche par nom « GAINDE »</h3><a class="src-anchor" href="#s-celestrak-gainde" data-copy-link aria-label="Lien vers la source celestrak-gainde" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">CelesTrak · <span>non daté</span> · <span class="src-id">s-celestrak-gainde</span></p>
+<p class="src-quote">Au 4 décembre 2026, la recherche ne renvoie qu’un objet : GAINDESAT-1A (NORAD 60529, 2024-149BP), lancé le 16 août 2024, rentré le 21 janvier 2026. Aucun objet GaindéSat-1B n’est catalogué ; dernier état publié : 171 × 158 km, 97,37°, 87,78 min.</p>
+<p class="src-note">Rouverte le 4 décembre 2026 par le lot C : même résultat que le rapport R4a.</p>
+<p class="src-foot"><a class="src-url" href="https://celestrak.org/satcat/records.php?NAME=GAINDE" rel="noopener">celestrak.org/satcat/records.php?NAME=GAINDE</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-satnogs-tx-1a" data-topic="donnees-1a" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">SatNOGS DB, émetteurs du satellite NORAD 60529</h3><a class="src-anchor" href="#s-satnogs-tx-1a" data-copy-link aria-label="Lien vers la source satnogs-tx-1a" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Libre Space Foundation (SatNOGS DB) · <time datetime="2026-01-26">26 janvier 2026</time> · <span class="src-id">s-satnogs-tx-1a</span></p>
+<p class="src-quote">Fiche publique de l’émetteur de GaindéSat-1A : 401,8 MHz, 2 400 bauds, marqué inactif, mise à jour le 26 janvier 2026.</p>
+<p class="src-foot"><a class="src-url" href="https://db.satnogs.org/api/transmitters/?satellite__norad_cat_id=60529&amp;format=json" rel="noopener">db.satnogs.org/api/transmitters/?satellite__norad_cat_id=60529&amp;format=…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-satnogs-tx-dj1b" data-topic="donnees-1a" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">SatNOGS DB, émetteurs du satellite NORAD 62402 (Djibouti-1B)</h3><a class="src-anchor" href="#s-satnogs-tx-dj1b" data-copy-link aria-label="Lien vers la source satnogs-tx-dj1b" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Libre Space Foundation (SatNOGS DB) · <span>non daté</span> · <span class="src-id">s-satnogs-tx-dj1b</span></p>
+<p class="src-quote">Fiche publique : 401,8 MHz en GMSK à 2 400 bauds, marqué actif.</p>
+<p class="src-foot"><a class="src-url" href="https://db.satnogs.org/api/transmitters/?satellite__norad_cat_id=62402&amp;format=json" rel="noopener">db.satnogs.org/api/transmitters/?satellite__norad_cat_id=62402&amp;format=…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+</div>
+</details>
+</section>
+<section class="src-group" id="formations" data-topic="formations" aria-labelledby="formations-t">
+<details class="gl-fold src-fold" data-fold="sources.formations">
+<summary><h2 class="src-group-title" id="formations-t">Formations et métiers <span class="src-count">16</span></h2></summary>
+<div class="gl-fold-body">
+<article class="src-item" id="s-csum" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Visite du ministre de l’Enseignement supérieur du Sénégal au CSUM (communiqué de presse)</h3><a class="src-anchor" href="#s-csum" data-copy-link aria-label="Lien vers la source csum" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Fondation Van Allen, université de Montpellier · <time datetime="2023-12-18">18 décembre 2023</time> · <span class="src-id">s-csum</span></p>
+<p class="src-quote">Dix étudiants sénégalais accueillis au CSUM (cinq en licence pro AIT à l’IUT de Nîmes, cinq en mastère spécialisé à Polytech Montpellier) ; mission de mesure de pluviométrie, crues, évapotranspiration et niveau des fleuves ; réception du satellite par le ministre.</p>
+<p class="src-foot"><a class="src-url" href="https://fondationvanallen.edu.umontpellier.fr/files/2023/12/231219_csum-visiteMESRI-Senegal.pdf" rel="noopener">fondationvanallen.edu.umontpellier.fr/files/2023/12/231219_csum-visiteMESRI-Senegal.pdf</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-sensat" data-topic="formations" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Article sur les ingénieurs du programme SENSAT (titre non relevé)</h3><a class="src-anchor" href="#s-sensat" data-copy-link aria-label="Lien vers la source sensat" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">AllAfrica · <time datetime="2025-06">juin 2025</time> · <span class="src-id">s-sensat</span></p>
+<p class="src-quote">SENSAT compte une quinzaine d’ingénieurs ; les dix étudiants formés au CSUM sont détaillés dans la fiche s-csum.</p>
+<p class="src-note">Source reprise du registre ; la page a refusé l’accès automatique le 3 décembre 2026.</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202506200680.html" rel="noopener">fr.allafrica.com/stories/202506200680.html</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-oumy-thiam" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Oumy Thiam, ingénieure au cœur du montage de GAINDESAT-1B</h3><a class="src-anchor" href="#s-oumy-thiam" data-copy-link aria-label="Lien vers la source oumy-thiam" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil, repris par SenePlus · <time datetime="2026-04-17">17 avril 2026</time> · <span class="src-id">s-oumy-thiam</span></p>
+<p class="src-quote">Oumy Thiam, ingénieure chez SENSAT, participe au montage de GaindéSat-1B au CSUM ; étapes de l’AIT (procédures, salle blanche ISO 8, pot vibrant, inspection).</p>
+<p class="src-foot"><a class="src-url" href="https://www.seneplus.com/article/oumy-thiam-ingenieure-au-coeur-du-montage-de-gaindesat-1b" rel="noopener">seneplus.com/article/oumy-thiam-ingenieure-au-coeur-du-montage-de-ga…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-salma-sylla" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Salma Sylla, la tête dans les étoiles, les pieds sur terre</h3><a class="src-anchor" href="#s-salma-sylla" data-copy-link aria-label="Lien vers la source salma-sylla" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Agence de presse sénégalaise, repris par AllAfrica · <time datetime="2026-05-08">8 mai 2026</time> · <span class="src-id">s-salma-sylla</span></p>
+<p class="src-quote">Parcours de Salma Sylla : physique à l’UCAD, ingénieure de l’ESMT, thèse soutenue le 2 mai 2026 sur les étoiles RR Lyrae.</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202605080476.html" rel="noopener">fr.allafrica.com/stories/202605080476.html</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ist-ucad" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Espace : le Sénégal annonce le lancement d’un deuxième satellite cette année</h3><a class="src-anchor" href="#s-ist-ucad" data-copy-link aria-label="Lien vers la source ist-ucad" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2026-01-18">18 janvier 2026</time> · <span class="src-id">s-ist-ucad</span></p>
+<p class="src-quote">Le Pr Gayane Faye dirige le laboratoire de télédétection appliquée (LTA) de l’UCAD.</p>
+<p class="src-note">Même article que s-1b-annonce. L’article nomme le laboratoire « LTA de l’UCAD » sans citer l’IST.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/economie/espace-le-senegal-annonce-le-lancement-dun-deuxieme-satellite-cette-annee/" rel="noopener">lesoleil.sn/actualites/economie/espace-le-senegal-annonce-le-lancem…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ussein" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">USSEIN Launches Pioneering Geomatics Master’s Programme in Collaboration with ASES and French Embassy</h3><a class="src-anchor" href="#s-ussein" data-copy-link aria-label="Lien vers la source ussein" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Space in Africa · <time datetime="2024-01-18">18 janvier 2024</time> · <span class="src-id">s-ussein</span></p>
+<p class="src-quote">Master de géomatique de l’USSEIN (Kaolack) avec l’ASES, première promotion d’environ 25 étudiants dont 13 femmes.</p>
+<p class="src-foot"><a class="src-url" href="https://spaceinafrica.com/?p=23153" rel="noopener">spaceinafrica.com/?p=23153</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-urdfs" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Secteur spatial : l’URDFS et l’ASES s’unissent pour propulser l’innovation au Sénégal</h3><a class="src-anchor" href="#s-urdfs" data-copy-link aria-label="Lien vers la source urdfs" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Seneweb · <time datetime="2026-01-30">30 janvier 2026</time> · <span class="src-id">s-urdfs</span></p>
+<p class="src-quote">Convention URDFS-ASES du 30 janvier 2026 : masters interuniversitaires et formations certifiantes prévus.</p>
+<p class="src-foot"><a class="src-url" href="https://seneweb.com/fr/news/61/secteur-spatial-lurdfs-et-lases-sunissent-pour-propulser-linnovation-au-senegal_n_481953.html" rel="noopener">seneweb.com/fr/news/61/secteur-spatial-lurdfs-et-lases-sunissent-po…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-cpge" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Classes préparatoires aux grandes écoles de Thiès : la montée en puissance des effectifs en ligne de mire</h3><a class="src-anchor" href="#s-cpge" data-copy-link aria-label="Lien vers la source cpge" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2026-09-03">3 septembre 2026</time> · <span class="src-id">s-cpge</span></p>
+<p class="src-quote">CPGE lancées en 2022 sur le campus de l’EPT de Thiès ; filières mathématiques-physique et physique-chimie ; rentrée de la 3e promotion le 2 septembre 2026.</p>
+<p class="src-note">Remplace l’adresse SenePlus du registre initial, qui affiche une autre page.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/education/classes-preparatoires-aux-grandes-ecoles-de-thies-la-montee-en-puissance-des-effectifs-en-ligne-de-mire/" rel="noopener">lesoleil.sn/actualites/education/classes-preparatoires-aux-grandes-…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ept" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Classes préparatoires aux grandes écoles de Thiès : la montée en puissance des effectifs en ligne de mire</h3><a class="src-anchor" href="#s-ept" data-copy-link aria-label="Lien vers la source ept" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2026-09-03">3 septembre 2026</time> · <span class="src-id">s-ept</span></p>
+<p class="src-quote">Des classes préparatoires aux grandes écoles existent depuis 2022 sur le campus de l’École polytechnique de Thiès.</p>
+<p class="src-note">Même article que s-cpge. L’adresse SenePlus du registre initial (seneplus.com/node/177107) affiche une autre page le 3 décembre 2026.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/education/classes-preparatoires-aux-grandes-ecoles-de-thies-la-montee-en-puissance-des-effectifs-en-ligne-de-mire/" rel="noopener">lesoleil.sn/actualites/education/classes-preparatoires-aux-grandes-…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-masta" data-topic="formations" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Bourses Master en technologies spatiales (MASTA) : appel à candidatures en Chine</h3><a class="src-anchor" href="#s-masta" data-copy-link aria-label="Lien vers la source masta" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Guindima · <time datetime="2026">2026</time> · <span class="src-id">s-masta</span></p>
+<p class="src-quote">Le ministère de l’Enseignement supérieur relaie des bourses pour le master MASTA à l’université Beihang (Pékin).</p>
+<p class="src-note">Le site était injoignable le 3 décembre 2026 ; fait repris du registre, à revérifier.</p>
+<p class="src-foot"><a class="src-url" href="https://guindima.sn/news/article/bourses-master-en-technologies-spatiales-masta-appel-a-candidatures-en-chine/" rel="noopener">guindima.sn/news/article/bourses-master-en-technologies-spatiales-m…</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-ept-aero" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Génie aérospatial</h3><a class="src-anchor" href="#s-ept-aero" data-copy-link aria-label="Lien vers la source ept-aero" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">École polytechnique de Thiès · <span>non daté</span> · <span class="src-id">s-ept-aero</span></p>
+<p class="src-quote">Diplôme d’ingénieur de conception en génie aérospatial : systèmes spatiaux (satellites, lanceurs, missions), propulsion, avionique.</p>
+<p class="src-foot"><a class="src-url" href="https://ept.edu.sn/genie-aerospatial/" rel="noopener">ept.edu.sn/genie-aerospatial/</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-esp" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Catalogue des formations 2023-2024</h3><a class="src-anchor" href="#s-esp" data-copy-link aria-label="Lien vers la source esp" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">École supérieure polytechnique (UCAD) · <time datetime="2023">2023</time> · <span class="src-id">s-esp</span></p>
+<p class="src-quote">Électronique et systèmes de télécommunication ; master Systèmes, réseaux et télécommunications ; laboratoires d’océanographie et de géomatique.</p>
+<p class="src-foot"><a class="src-url" href="https://esp.sn/wp-content/uploads/2023/08/Catalogue-Formations-ESP-2023-2024.pdf" rel="noopener">esp.sn/wp-content/uploads/2023/08/Catalogue-Formations-ESP-202…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-esp-sensat" data-topic="formations" data-state="opened"><span class="src-alias" id="s-ucad-2024"></span>
+<div class="src-item-head"><h3 class="src-title">L’UCAD au cœur du premier satellite du Sénégal</h3><a class="src-anchor" href="#s-esp-sensat" data-copy-link aria-label="Lien vers la source esp-sensat" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Seneweb · <time datetime="2024-08-26">26 août 2024</time> · <span class="src-id">s-esp-sensat</span></p>
+<p class="src-quote">Parmi la douzaine d’ingénieurs et de techniciens recrutés pour SENSAT, « une bonne moitié est issue de l’ESP ». La station de réception est au centre de contrôle de Diamniadio.</p>
+<p class="src-foot"><a class="src-url" href="https://seneweb.com/fr/news/Education/l-rsquo-ucad-au-c-oelig-ur-du-premier-sa_n_448936.html" rel="noopener">seneweb.com/fr/news/Education/l-rsquo-ucad-au-c-oelig-ur-du-premier…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ensmg" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Laboratoire de télédétection appliquée</h3><a class="src-anchor" href="#s-ensmg" data-copy-link aria-label="Lien vers la source ensmg" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ENSMG, UCAD · <span>non daté</span> · <span class="src-id">s-ensmg</span></p>
+<p class="src-quote">Laboratoire de télédétection appliquée de l’ENSMG (ex-IST), spécialité géomatique : télédétection et SIG.</p>
+<p class="src-foot"><a class="src-url" href="https://ensmg.ucad.sn/node/186" rel="noopener">ensmg.ucad.sn/node/186</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ugb-ipsl" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Évaluation externe du diplôme d’ingénieur en électromécanique de l’IPSL</h3><a class="src-anchor" href="#s-ugb-ipsl" data-copy-link aria-label="Lien vers la source ugb-ipsl" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ANAQ-Sup · <time datetime="2025-03">mars 2025</time> · <span class="src-id">s-ugb-ipsl</span></p>
+<p class="src-quote">L’Institut polytechnique de Saint-Louis (UGB) forme des ingénieurs ; l’UGB enseigne aussi la physique et la télédétection en géographie.</p>
+<p class="src-foot"><a class="src-url" href="https://anaqsup.sn/wp-content/uploads/2025/03/Rapport-de%CC%81valuation-externe-DIC-Electromecanique_IPSL_UGB.pdf" rel="noopener">anaqsup.sn/wp-content/uploads/2025/03/Rapport-dévaluation-externe…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-esmt" data-topic="formations" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">École supérieure multinationale des télécommunications</h3><a class="src-anchor" href="#s-esmt" data-copy-link aria-label="Lien vers la source esmt" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ESMT · <span>non daté</span> · <span class="src-id">s-esmt</span></p>
+<p class="src-quote">École de télécommunications fondée en 1981 à Dakar par sept États ; ingénieurs et masters en réseaux et télécommunications.</p>
+<p class="src-foot"><a class="src-url" href="https://www.esmt.sn" rel="noopener">esmt.sn</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+</div>
+</details>
+</section>
+<section class="src-group" id="education" data-topic="education" aria-labelledby="education-t">
+<details class="gl-fold src-fold" data-fold="sources.education">
+<summary><h2 class="src-group-title" id="education-t">Éducation au Sénégal <span class="src-count">14</span></h2></summary>
+<div class="gl-fold-body">
+<article class="src-item" id="s-enic-naric" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Sénégal (fiche pays, document PDF)</h3><a class="src-anchor" href="#s-enic-naric" data-copy-link aria-label="Lien vers la source enic-naric" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">France Éducation international, centre ENIC-NARIC · <time datetime="2025-07">juillet 2025</time> · <span class="src-id">s-enic-naric</span></p>
+<p class="src-quote">Élémentaire 6 ans (CFEE), moyen 4 ans (BFEM), secondaire 3 ans (bac).</p>
+<p class="src-foot"><a class="src-url" href="https://www.france-education-international.fr/system/files/medias/fichiers/2025/09/S%C3%A9n%C3%A9gal.pdf" rel="noopener">france-education-international.fr/system/files/medias/fichiers/2025/09/Sénégal.pdf</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-bac2026" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">La dangereuse baisse des sciences, par Daouda Mane</h3><a class="src-anchor" href="#s-bac2026" data-copy-link aria-label="Lien vers la source bac2026" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil, chiffres de l’Office du Bac · <time datetime="2026-05-09">9 mai 2026</time> · <span class="src-id">s-bac2026</span></p>
+<p class="src-quote">Bac 2026 : 180 786 inscrits, environ 15,5 % en séries scientifiques, 600 candidats en S1.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/le-decodeur/chronique/la-dangereuse-baisse-des-sciences-par-daouda-mane/" rel="noopener">lesoleil.sn/le-decodeur/chronique/la-dangereuse-baisse-des-sciences…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-bac-reussite" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Bac 2026 : un taux de réussite de 54,5 % noté au niveau national avec 12 162 mentions</h3><a class="src-anchor" href="#s-bac-reussite" data-copy-link aria-label="Lien vers la source bac-reussite" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2026-08-21">21 août 2026</time> · <span class="src-id">s-bac-reussite</span></p>
+<p class="src-quote">Bac général 2026 : 54,5 % de réussite ; séries scientifiques 70,2 %.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/education/bac-2026-un-taux-de-reussite-de-545-note-au-niveau-national-avec-12-162-mentions/" rel="noopener">lesoleil.sn/actualites/education/bac-2026-un-taux-de-reussite-de-54…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-bac-reforme" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Réforme du baccalauréat : dans le secret des délibérations de la commission technique</h3><a class="src-anchor" href="#s-bac-reforme" data-copy-link aria-label="Lien vers la source bac-reforme" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil, repris par AllAfrica · <time datetime="2026-02-06">6 février 2026</time> · <span class="src-id">s-bac-reforme</span></p>
+<p class="src-quote">Une commission technique recommande de réduire 18 séries à 4 parcours ; « Sciences, numérique et innovation » regrouperait S1, S2, S1A, S2A et F6.</p>
+<p class="src-note">Recommandation, pas une réforme adoptée.</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202602060374.html" rel="noopener">fr.allafrica.com/stories/202602060374.html</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-s1-generalise" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Concours général 2026 : l’école, première richesse du pays</h3><a class="src-anchor" href="#s-s1-generalise" data-copy-link aria-label="Lien vers la source s1-generalise" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Sud Quotidien, repris par AllAfrica · <time datetime="2026-07-31">31 juillet 2026</time> · <span class="src-id">s-s1-generalise</span></p>
+<p class="src-quote">Le président demande de généraliser la terminale S1 dans tous les lycées.</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202607310318.html" rel="noopener">fr.allafrica.com/stories/202607310318.html</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-objectif-2031" data-topic="education" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Sénégal : réforme du bac, filières scientifiques et numérique</h3><a class="src-anchor" href="#s-objectif-2031" data-copy-link aria-label="Lien vers la source objectif-2031" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">info.fr (source secondaire) · <time datetime="2026-05">mai 2026</time> · <span class="src-id">s-objectif-2031</span></p>
+<p class="src-quote">Objectif d’au moins 15 % d’élèves en séries S d’ici 2031.</p>
+<p class="src-note">Incertain : source secondaire, non rouverte ; ce chiffre n’est pas utilisé sur le site.</p>
+<p class="src-foot"><a class="src-url" href="https://info.fr/senegal-bac-reforme-filieres-scientifiques-numerique/" rel="noopener">info.fr/senegal-bac-reforme-filieres-scientifiques-numerique/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-programme" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Programmes de sciences physiques des classes de terminales S1 et S2</h3><a class="src-anchor" href="#s-programme" data-copy-link aria-label="Lien vers la source programme" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Office du Bac, Commission nationale de sciences physiques · <time datetime="2008-08">août 2008</time> · <span class="src-id">s-programme</span></p>
+<p class="src-quote">Chapitres P1 (cinématique, dont la vitesse d’éjection des gaz d’une fusée), P3 (projectile, chute parabolique), P4 (gravitation universelle : satellites, géostationnaire, Kepler, vitesse de libération), P12 (interférences lumineuses, nature ondulatoire de la lumière), P13 (effet photoélectrique).</p>
+<p class="src-note">PDF lu en entier le 3 décembre 2026 : P1 (6 h), P2 (5 h), P3 (10 h), P4 (6 h), P12 (6 h), P13 (4 h).</p>
+<p class="src-foot"><a class="src-url" href="https://officedubac.sn/wp-content/uploads/2026/01/Programme_Sciences-Physiques_Tle_LS.pdf" rel="noopener">officedubac.sn/wp-content/uploads/2026/01/Programme_Sciences-Physiques…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-strategie-numerique" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Le Sénégal mise sur le numérique pour transformer son éducation : une stratégie de 130 milliards FCFA dévoilée</h3><a class="src-anchor" href="#s-strategie-numerique" data-copy-link aria-label="Lien vers la source strategie-numerique" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Osiris · <time datetime="2025-01-06">6 janvier 2025</time> · <span class="src-id">s-strategie-numerique</span></p>
+<p class="src-quote">Stratégie du numérique pour l’éducation 2025-2029, 130 milliards de FCFA.</p>
+<p class="src-foot"><a class="src-url" href="https://osiris.sn/le-senegal-mise-sur-le-numerique-pour-transformer-son-education-une-strategie.html" rel="noopener">osiris.sn/le-senegal-mise-sur-le-numerique-pour-transformer-son-e…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-connectivite" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Le numérique à l’école : 6 888 écoles et établissements à connecter à un internet haut débit</h3><a class="src-anchor" href="#s-connectivite" data-copy-link aria-label="Lien vers la source connectivite" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil, repris par Osiris · <time datetime="2026-09-26">26 septembre 2026</time> · <span class="src-id">s-connectivite</span></p>
+<p class="src-quote">6 888 écoles et établissements à raccorder, dont plus de 2 000 par des solutions satellitaires.</p>
+<p class="src-note">L’article ne donne pas de date d’achèvement.</p>
+<p class="src-foot"><a class="src-url" href="https://www.osiris.sn/le-numerique-a-l-ecole-6-888-ecoles-et-etablissements-a-connecter-a-un-internet.html" rel="noopener">osiris.sn/le-numerique-a-l-ecole-6-888-ecoles-et-etablissements-a…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-eleves-numerique" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Éducation et ressources numériques : entre accès massif et usage pédagogique faible</h3><a class="src-anchor" href="#s-eleves-numerique" data-copy-link aria-label="Lien vers la source eleves-numerique" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil, repris par AllAfrica · <time datetime="2026-02-17">17 février 2026</time> · <span class="src-id">s-eleves-numerique</span></p>
+<p class="src-quote">75 % des élèves disposent d’un appareil numérique ; WhatsApp domine les réseaux sociaux (« plus de 60 % ») — projet CNDES de la Cosydep.</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202602180423.html" rel="noopener">fr.allafrica.com/stories/202602180423.html</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-lycee-diourbel" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Lycée scientifique d’excellence de Diourbel : 60 nouveaux pensionnaires enrôlés</h3><a class="src-anchor" href="#s-lycee-diourbel" data-copy-link aria-label="Lien vers la source lycee-diourbel" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2026-10-26">26 octobre 2026</time> · <span class="src-id">s-lycee-diourbel</span></p>
+<p class="src-quote">Le lycée recrute chaque année 60 élèves de tout le pays par concours (11e promotion en 2026).</p>
+<p class="src-note">Le « 100 % au bac 2026 » du registre initial n’apparaît pas tel quel dans l’article.</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/education/lycee-scientifique-dexcellence-de-diourbel-60-nouveaux-pensionnaires-enroles/" rel="noopener">lesoleil.sn/actualites/education/lycee-scientifique-dexcellence-de-…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-concours" data-topic="education" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Article sur le concours national de mathématiques, sciences et technologie (titre non relevé)</h3><a class="src-anchor" href="#s-concours" data-copy-link aria-label="Lien vers la source concours" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">AllAfrica · <time datetime="2025-07">juillet 2025</time> · <span class="src-id">s-concours</span></p>
+<p class="src-quote">Concours du CM2 à la terminale à partir de 2025-2026.</p>
+<p class="src-note">Source reprise du registre ; la page a refusé l’accès automatique le 3 décembre 2026.</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202507310396.html" rel="noopener">fr.allafrica.com/stories/202507310396.html</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-bac-s2-2026" data-topic="education" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Sciences physiques, Bac S2, premier groupe 2026</h3><a class="src-anchor" href="#s-bac-s2-2026" data-copy-link aria-label="Lien vers la source bac-s2-2026" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Office du Bac (Sénégal) · <time datetime="2026-06">juin 2026</time> · <span class="src-id">s-bac-s2-2026</span></p>
+<p class="src-quote">Énoncé et données de l’exercice 3 (satellite à 600 km, orbite géostationnaire, transfert), rejoué dans la page des annales et les leçons C1 et C2.</p>
+<p class="src-note">Non rouvert par GaindéLab : mois de publication lu dans le chemin du fichier (2026/06), à confirmer à l’ouverture avec les données de l’exercice.</p>
+<p class="src-foot"><a class="src-url" href="https://officedubac.sn/wp-content/uploads/2026/06/SCIENCES-PHYSIQUES-S2-1ER-GR-26.pdf" rel="noopener">officedubac.sn/wp-content/uploads/2026/06/SCIENCES-PHYSIQUES-S2-1ER-GR…</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-bac-stidd-2026" data-topic="education" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Sciences physiques, Bac STIDD, premier groupe 2026</h3><a class="src-anchor" href="#s-bac-stidd-2026" data-copy-link aria-label="Lien vers la source bac-stidd-2026" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Office du Bac (Sénégal) · <time datetime="2026-06">juin 2026</time> · <span class="src-id">s-bac-stidd-2026</span></p>
+<p class="src-quote">Énoncé et données de l’exercice 3 sur GaindéSat-1A (500 km, période, tours par jour, énergie), rejoué dans la page des annales et la leçon C4.</p>
+<p class="src-note">Non rouvert par GaindéLab : mois de publication lu dans le chemin du fichier (2026/06), à confirmer à l’ouverture avec les données de l’exercice.</p>
+<p class="src-foot"><a class="src-url" href="https://officedubac.sn/wp-content/uploads/2026/06/SCIENCES-PHYSIQUES-1er-gr-2026_STIDD.pdf" rel="noopener">officedubac.sn/wp-content/uploads/2026/06/SCIENCES-PHYSIQUES-1er-gr-20…</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+</div>
+</details>
+</section>
+<section class="src-group" id="besoins" data-topic="besoins" aria-labelledby="besoins-t">
+<details class="gl-fold src-fold" data-fold="sources.besoins">
+<summary><h2 class="src-group-title" id="besoins-t">Besoins du terrain <span class="src-count">10</span></h2></summary>
+<div class="gl-fold-body">
+<article class="src-item" id="s-hivernage2026" data-topic="besoins" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Hivernage 2026 : l’Anacim annonce une saison globalement déficitaire</h3><a class="src-anchor" href="#s-hivernage2026" data-copy-link aria-label="Lien vers la source hivernage2026" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2026-05-07">7 mai 2026</time> · <span class="src-id">s-hivernage2026</span></p>
+<p class="src-quote">L’ANACIM annonce une première partie d’hivernage « globalement déficitaire » et un risque de « faux départs agricoles si les semis sont effectués trop tôt ».</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/hivernage-2026-lanacim-annonce-une-saison-globalement-deficitaire/" rel="noopener">lesoleil.sn/actualites/hivernage-2026-lanacim-annonce-une-saison-gl…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-peche-stlouis" data-topic="besoins" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Recrudescence des cas de disparition en mer : les pêcheurs dénoncent l’inaction publique</h3><a class="src-anchor" href="#s-peche-stlouis" data-copy-link aria-label="Lien vers la source peche-stlouis" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Sud Quotidien, repris par AllAfrica · <time datetime="2026-03-30">30 mars 2026</time> · <span class="src-id">s-peche-stlouis</span></p>
+<p class="src-quote">Région de Saint-Louis, 2018 → mars 2026 : 359 accidents en mer, 218 pêcheurs décédés et 79 disparus, chiffres présentés par Abdou Karime Sall (Agire) pour la plateforme PAPAS.</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202603300682.html" rel="noopener">fr.allafrica.com/stories/202603300682.html</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-pecheurs-disparus" data-topic="besoins" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Neuf pêcheurs disparus en mer, le manque de moyens pour localiser les bateaux dénoncé</h3><a class="src-anchor" href="#s-pecheurs-disparus" data-copy-link aria-label="Lien vers la source pecheurs-disparus" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">RFI, repris par AllAfrica · <time datetime="2026-02-05">5 février 2026</time> · <span class="src-id">s-pecheurs-disparus</span></p>
+<p class="src-quote">Neuf pêcheurs partis de la baie de Yarakh début janvier 2026 sont portés disparus ; les acteurs du secteur dénoncent « l’absence d’outils de localisation des pêcheurs disparus ».</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202602050514.html" rel="noopener">fr.allafrica.com/stories/202602050514.html</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-meteo-pecheurs" data-topic="besoins" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Deux pêcheurs tués par la foudre, les pirogues portées disparues retrouvées</h3><a class="src-anchor" href="#s-meteo-pecheurs" data-copy-link aria-label="Lien vers la source meteo-pecheurs" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Le Soleil · <time datetime="2026-08-23">23 août 2026</time> · <span class="src-id">s-meteo-pecheurs</span></p>
+<p class="src-quote">Après les orages du 18 au 20 août 2026, le ministère rappelle que des bulletins météo sont diffusés et demande de les consulter « avant toute sortie en mer ».</p>
+<p class="src-foot"><a class="src-url" href="https://lesoleil.sn/actualites/societe-fait-divers/deux-pecheurs-tues-par-la-foudre-les-pirogues-portees-disparues-retrouvees/" rel="noopener">lesoleil.sn/actualites/societe-fait-divers/deux-pecheurs-tues-par-l…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-omvs-2025" data-topic="besoins" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Webinaire sur le suivi satellitaire</h3><a class="src-anchor" href="#s-omvs-2025" data-copy-link aria-label="Lien vers la source omvs-2025" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">OMVS, diffusé par le RIOB · <time datetime="2025-04-22">22 avril 2025</time> · <span class="src-id">s-omvs-2025</span></p>
+<p class="src-quote">Réseau de 56 stations hydrométriques, dont 26 à transmission automatique ; les autres relevés passent par radio BLU ou téléphone ; trois envois par jour en crue (8 h, 12 h, 18 h) ; vandalisme et accès difficile aux stations ; stations virtuelles SWOT ; projet d’acquérir des stations automatiques ; emplacement des stations virtuelles SWOT déterminé en mars 2023.</p>
+<p class="src-foot"><a class="src-url" href="https://www.inbo-news.org/wp-content/uploads/2025/04/2025_Webinaire_Satellitaire_OMVS.pptx.pdf" rel="noopener">inbo-news.org/wp-content/uploads/2025/04/2025_Webinaire_Satellitaire_…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-sensat-balise-2025" data-topic="besoins" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Sénégal : balise de collecte de données par le projet spatial SENSAT</h3><a class="src-anchor" href="#s-sensat-balise-2025" data-copy-link aria-label="Lien vers la source sensat-balise-2025" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">La Nouvelle Tribune · <time datetime="2025-08-30">30 août 2025</time> · <span class="src-id">s-sensat-balise-2025</span></p>
+<p class="src-quote">Une balise de collecte de données est posée au lac de Guiers avec l’OLAC, après une première à Diamniadio ; elle transmet à GaindéSat-1A.</p>
+<p class="src-foot"><a class="src-url" href="https://lanouvelletribune.info/2025/08/senegal-balise-de-collecte-de-donnees-par-le-projet-spatial-sensat/" rel="noopener">lanouvelletribune.info/2025/08/senegal-balise-de-collecte-de-donnees-par-le-pr…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-dgpre-2026" data-topic="besoins" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Article sur la modernisation hydrologique de la DGPRE (titre non relevé)</h3><a class="src-anchor" href="#s-dgpre-2026" data-copy-link aria-label="Lien vers la source dgpre-2026" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Sud Quotidien, repris par AllAfrica · <time datetime="2026-05-06">6 mai 2026</time> · <span class="src-id">s-dgpre-2026</span></p>
+<p class="src-quote">La DGPRE modernise son système d’observation hydrologique et pose des stations automatiques ; le nombre n’est pas publié.</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202605060474.html" rel="noopener">fr.allafrica.com/stories/202605060474.html</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-giif-senegal" data-topic="besoins" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Le cas du Sénégal (restitution des résultats)</h3><a class="src-anchor" href="#s-giif-senegal" data-copy-link aria-label="Lien vers la source giif-senegal" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Global Index Insurance Facility · <time datetime="2022-05-27">27 mai 2022</time> · <span class="src-id">s-giif-senegal</span></p>
+<p class="src-quote">La CNAAS lance l’assurance indicielle en 2012 avec l’arachide ; 81 % de ses agriculteurs assurés le sont par un indice ; 269 000 assurés en 2019 ; rapport sinistres sur primes de 46 % sur 2012-2019 ; indices de pluie (ARC2) et d’évapotranspiration (EARS).</p>
+<p class="src-foot"><a class="src-url" href="https://www.globalinclusiveinsuranceforum.org/sites/default/files/Dissemination%20of%20results%20Senegal%20-%20FINAL.pdf" rel="noopener">globalinclusiveinsuranceforum.org/sites/default/files/Dissemination of results Senegal - …</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-greenpeace-2019" data-topic="besoins" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Greenpeace surprise de la réponse du ministre de la Pêche face aux nombreuses disparitions de pêcheurs sénégalais en mer</h3><a class="src-anchor" href="#s-greenpeace-2019" data-copy-link aria-label="Lien vers la source greenpeace-2019" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Greenpeace Afrique · <time datetime="2019-05-16">16 mai 2019</time> · <span class="src-id">s-greenpeace-2019</span></p>
+<p class="src-quote">En 2017, 141 morts ou disparus en mer, d’après la Direction de la protection et de la surveillance des pêches ; ce bilan ne concorde pas avec celui de Ndarinfo (181), les deux sont affichés.</p>
+<p class="src-note">Le bilan de 2017 diffère selon la source (voir ndarinfo-peche-2018) : les deux chiffres sont affichés tels quels.</p>
+<p class="src-foot"><a class="src-url" href="https://www.greenpeace.org/africa/fr/communiques-de-presse/7040/greenpeace-surprise-de-la-reponse-du-ministre-de-la-peche-face-aux-nombreuses-disparitions-de-pecheurs-senegalais-en-mer/" rel="noopener">greenpeace.org/africa/fr/communiques-de-presse/7040/greenpeace-surpris…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ndarinfo-peche-2018" data-topic="besoins" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">En 2017, la mer a tué 181 pêcheurs au Sénégal</h3><a class="src-anchor" href="#s-ndarinfo-peche-2018" data-copy-link aria-label="Lien vers la source ndarinfo-peche-2018" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Ndarinfo, d’après Sud Quotidien · <time datetime="2018-01-24">24 janvier 2018</time> · <span class="src-id">s-ndarinfo-peche-2018</span></p>
+<p class="src-quote">En 2017, 92 accidents en mer et 181 morts ou disparus selon le chef de la DPSP ; Saint-Louis est la localité la plus touchée.</p>
+<p class="src-foot"><a class="src-url" href="https://www.ndarinfo.com/En-2017-la-mer-a-tue-181-pecheurs-au-Senegal_a20849.html" rel="noopener">ndarinfo.com/En-2017-la-mer-a-tue-181-pecheurs-au-Senegal_a20849.html</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+</div>
+</details>
+</section>
+<section class="src-group" id="observation" data-topic="observation" aria-labelledby="observation-t">
+<details class="gl-fold src-fold" data-fold="sources.observation">
+<summary><h2 class="src-group-title" id="observation-t">Observation de la Terre <span class="src-count">42</span></h2></summary>
+<div class="gl-fold-body">
+<article class="src-item" id="s-gibs" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">GIBS API for Developers</h3><a class="src-anchor" href="#s-gibs" data-copy-link aria-label="Lien vers la source gibs" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA EOSDIS · <span>non daté</span> · <span class="src-id">s-gibs</span></p>
+<p class="src-quote">Toutes les images de la page Observer : service gratuit, sans compte, utilisable en direct.</p>
+<p class="src-foot"><a class="src-url" href="https://nasa-gibs.github.io/gibs-api-docs/" rel="noopener">nasa-gibs.github.io/gibs-api-docs/</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-fao-sen" data-topic="observation" data-state="opened"><span class="src-alias" id="s-giews-sen"></span>
+<div class="src-item-head"><h3 class="src-title">Note par pays : Sénégal</h3><a class="src-anchor" href="#s-fao-sen" data-copy-link aria-label="Lien vers la source fao-sen" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">FAO SMIAR/GIEWS · <time datetime="2024-12-03">3 décembre 2024</time> · <span class="src-id">s-fao-sen</span></p>
+<p class="src-quote">Début de la saison des pluies ; poches de sécheresse en 2024 à Kaffrine, Tambacounda et Kolda ; suivi des cultures par satellite.</p>
+<p class="src-foot"><a class="src-url" href="https://www.fao.org/giews/countrybrief/country.jsp?code=SEN&amp;lang=fr" rel="noopener">fao.org/giews/countrybrief/country.jsp?code=SEN&amp;lang=fr</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-cse-ndvi" data-topic="observation" data-state="opened"><span class="src-alias" id="s-cse-fourrage"></span>
+<div class="src-item-head"><h3 class="src-title">Estimation de la production fourragère des parcours du Sénégal à partir du NDVI</h3><a class="src-anchor" href="#s-cse-ndvi" data-copy-link aria-label="Lien vers la source cse-ndvi" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Diouf et al., CSE et Université de Liège · <time datetime="2014">2014</time> · <span class="src-id">s-cse-ndvi</span></p>
+<p class="src-quote">Le CSE estime chaque année le fourrage des pâturages à partir du NDVI satellitaire.</p>
+<p class="src-foot"><a class="src-url" href="https://orbi.uliege.be/bitstream/2268/203858/1/042-DIOUF-A.A.pdf" rel="noopener">orbi.uliege.be/bitstream/2268/203858/1/042-DIOUF-A.A.pdf</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-cse-feux" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Rapport de suivi des feux de brousse, saison 2017-2018</h3><a class="src-anchor" href="#s-cse-feux" data-copy-link aria-label="Lien vers la source cse-feux" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Centre de suivi écologique · <time datetime="2018">2018</time> · <span class="src-id">s-cse-feux</span></p>
+<p class="src-quote">535 546 ha brûlés ; Tambacounda 46 %, Kédougou 23 %, Kolda 13 % ; suivi par satellite depuis le début des années 1990 ; détection par MODIS (Terra et Aqua), 1 km, deux passages par jour et par satellite, après NOAA-AVHRR de 1990 à 2002.</p>
+<p class="src-foot"><a class="src-url" href="https://chm.cbd.int/api/v2013/documents/58DAD993-C79B-6275-8330-99B6F44BA483/attachments/Rapport_suivi_feux_2017-2018.pdf" rel="noopener">chm.cbd.int/api/v2013/documents/58DAD993-C79B-6275-8330-99B6F44BA48…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-sardinelle" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Resilience of Key Biological Parameters of the Senegalese Flat Sardinella</h3><a class="src-anchor" href="#s-sardinelle" data-copy-link aria-label="Lien vers la source sardinelle" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Ba et al., PLoS ONE · <time datetime="2016">2016</time> · <span class="src-id">s-sardinelle</span></p>
+<p class="src-quote">Upwelling de novembre à mai ; sardinelles 86 % des petits pélagiques débarqués en 2012 ; mer +0,03 °C par an (1985-2009).</p>
+<p class="src-foot"><a class="src-url" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0156143" rel="noopener">journals.plos.org/plosone/article?id=10.1371/journal.pone.0156143</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-upwelling" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Predicting Chlorophyll-a in the Mauritanian–Senegalese Coastal Upwelling</h3><a class="src-anchor" href="#s-upwelling" data-copy-link aria-label="Lien vers la source upwelling" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Calvo-Miguélez et al., Oceans · <time datetime="2025">2025</time> · <span class="src-id">s-upwelling</span></p>
+<p class="src-quote">La chlorophylle mesure la force de l’upwelling ; essai de prévision.</p>
+<p class="src-foot"><a class="src-url" href="https://www.mdpi.com/2673-1924/6/4/81" rel="noopener">mdpi.com/2673-1924/6/4/81</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-poussiere" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Observed and Modeled Seasonal Air Quality and Respiratory Health in Senegal</h3><a class="src-anchor" href="#s-poussiere" data-copy-link aria-label="Lien vers la source poussiere" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Toure et al., GeoHealth · <time datetime="2019">2019</time> · <span class="src-id">s-poussiere</span></p>
+<p class="src-quote">Niveaux dangereux de poussière à Dakar liés au Sahara, surtout en saison sèche ; alertes recommandées.</p>
+<p class="src-foot"><a class="src-url" href="https://pure.psu.edu/en/publications/observed-and-modeled-seasonal-air-quality-and-respiratory-health-/" rel="noopener">pure.psu.edu/en/publications/observed-and-modeled-seasonal-air-quali…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-chaleur-dakar" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Land Use/Land Cover Dynamics Effects on Urban Heat Islands: Dakar</h3><a class="src-anchor" href="#s-chaleur-dakar" data-copy-link aria-label="Lien vers la source chaleur-dakar" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Loembet Makaya et al. (ISI, CSE, UCAD) · <time datetime="2025">2025</time> · <span class="src-id">s-chaleur-dakar</span></p>
+<p class="src-quote">La perte d’espaces verts à Dakar renforce les îlots de chaleur (images Landsat).</p>
+<p class="src-foot"><a class="src-url" href="https://pubs.sciepub.com/env/13/1/3/env-13-1-3.pdf" rel="noopener">pubs.sciepub.com/env/13/1/3/env-13-1-3.pdf</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-anacim-chaleur" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Bulletin d’alerte précoce aux vagues de chaleur, 22-28 mai 2024</h3><a class="src-anchor" href="#s-anacim-chaleur" data-copy-link aria-label="Lien vers la source anacim-chaleur" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ANACIM, CNCS, Direction générale de la santé · <time datetime="2024-05">mai 2024</time> · <span class="src-id">s-anacim-chaleur</span></p>
+<p class="src-quote">Alertes de fortes chaleurs fondées sur les prévisions météo.</p>
+<p class="src-foot"><a class="src-url" href="https://www.anacim.sn/IMG/pdf/risque-sanitaire_22_au_28_mai_2024.pdf" rel="noopener">anacim.sn/IMG/pdf/risque-sanitaire_22_au_28_mai_2024.pdf</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-crue-2024" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Flooding in Senegal affects 55,600 people</h3><a class="src-anchor" href="#s-crue-2024" data-copy-link aria-label="Lien vers la source crue-2024" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Xinhua, repris par Arab Times · <time datetime="2024-10-20">20 octobre 2024</time> · <span class="src-id">s-crue-2024</span></p>
+<p class="src-quote">Crue d’octobre 2024 : près de 55 600 personnes et 1 002 ha de cultures touchés ; 774 ménages touchés.</p>
+<p class="src-foot"><a class="src-url" href="https://www.arabtimesonline.com/news/flooding-in-senegal-affects-55600-people" rel="noopener">arabtimesonline.com/news/flooding-in-senegal-affects-55600-people</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-viirs-crues" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Rising Waters: Leveraging VIIRS for Flood Preparedness and Response</h3><a class="src-anchor" href="#s-viirs-crues" data-copy-link aria-label="Lien vers la source viirs-crues" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NOAA NESDIS · · <span>non daté</span> · <span class="src-id">s-viirs-crues</span></p>
+<p class="src-quote">Les cartes d’inondation VIIRS servent aux secours.</p>
+<p class="src-foot"><a class="src-url" href="https://www.nesdis.noaa.gov/news/rising-waters-leveraging-viirs-enhanced-global-flood-preparedness-and-response" rel="noopener">nesdis.noaa.gov/news/rising-waters-leveraging-viirs-enhanced-global-flo…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-smap" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">SMAP Mission Description</h3><a class="src-anchor" href="#s-smap" data-copy-link aria-label="Lien vers la source smap" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA JPL · · <span>non daté</span> · <span class="src-id">s-smap</span></p>
+<p class="src-quote">Satellite SMAP lancé le 31 janvier 2015 : humidité du sol, sécheresses, crues.</p>
+<p class="src-foot"><a class="src-url" href="https://smap.jpl.nasa.gov/mission/description/" rel="noopener">smap.jpl.nasa.gov/mission/description/</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-electrification" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Detection of Rural Electrification in Africa using Night Lights Imagery</h3><a class="src-anchor" href="#s-electrification" data-copy-link aria-label="Lien vers la source electrification" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Min, Gaba, Sarr, Agalassou, Int. J. Remote Sensing · <time datetime="2013">2013</time> · <span class="src-id">s-electrification</span></p>
+<p class="src-quote">Avec l’ASER : les villages électrifiés du Sénégal et du Mali sont plus lumineux la nuit.</p>
+<p class="src-foot"><a class="src-url" href="https://public.websites.umich.edu/~brianmin/MinEtAl_Detection_IJRS_2013.pdf" rel="noopener">public.websites.umich.edu/~brianmin/MinEtAl_Detection_IJRS_2013.pdf</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-black-marble" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Black Marble</h3><a class="src-anchor" href="#s-black-marble" data-copy-link aria-label="Lien vers la source black-marble" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA Earthdata · · <span>non daté</span> · <span class="src-id">s-black-marble</span></p>
+<p class="src-quote">Images des lumières de la nuit ; suivi des villes et de l’accès à l’énergie.</p>
+<p class="src-foot"><a class="src-url" href="https://www.earthdata.nasa.gov/data/projects/black-marble" rel="noopener">earthdata.nasa.gov/data/projects/black-marble</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-langue-barbarie" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Langue de Barbarie</h3><a class="src-anchor" href="#s-langue-barbarie" data-copy-link aria-label="Lien vers la source langue-barbarie" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Wikipédia (en anglais) · <span>non daté</span> · <span class="src-id">s-langue-barbarie</span></p>
+<p class="src-quote">En octobre 2003, une brèche de 4 m est creusée dans la Langue de Barbarie ; elle s’élargit vite et des villages disparaissent.</p>
+<p class="src-note">Source secondaire ; la largeur actuelle de la brèche n’est pas vérifiée.</p>
+<p class="src-foot"><a class="src-url" href="https://en.wikipedia.org/wiki/Langue_de_Barbarie" rel="noopener">en.wikipedia.org/wiki/Langue_de_Barbarie</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-deafrica-cotes" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Digital Earth Africa et le suivi du littoral (CSE, ORLOA)</h3><a class="src-anchor" href="#s-deafrica-cotes" data-copy-link aria-label="Lien vers la source deafrica-cotes" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Digital Earth Africa · <time datetime="2026">2026</time> · <span class="src-id">s-deafrica-cotes</span></p>
+<p class="src-quote">Le service Coastlines mesure l’érosion à partir de Landsat et Sentinel-2 ; le CSE coordonne l’Observatoire régional du littoral ouest-africain ; côtes de plus de 718 km.</p>
+<p class="src-foot"><a class="src-url" href="https://digitalearthafrica.org/ar/?p=5416" rel="noopener">digitalearthafrica.org/ar/?p=5416</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-deafrica-ansd" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Accord Digital Earth Africa et ANSD</h3><a class="src-anchor" href="#s-deafrica-ansd" data-copy-link aria-label="Lien vers la source deafrica-ansd" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Digital Earth Africa · <time datetime="2026-02">février 2026</time> · <span class="src-id">s-deafrica-ansd</span></p>
+<p class="src-quote">Accord de 5 ans avec l’ANSD pour cartographier le riz, l’arachide, le mil et le maïs.</p>
+<p class="src-foot"><a class="src-url" href="https://digitalearthafrica.org/pt/?p=5410" rel="noopener">digitalearthafrica.org/pt/?p=5410</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-landsat-9" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Landsat 9</h3><a class="src-anchor" href="#s-landsat-9" data-copy-link aria-label="Lien vers la source landsat-9" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA · <span>non daté</span> · <span class="src-id">s-landsat-9</span></p>
+<p class="src-quote">Images à 30 m, retour au même endroit tous les 16 jours (8 jours avec Landsat 8) ; infrarouge thermique TIRS.</p>
+<p class="src-foot"><a class="src-url" href="https://science.nasa.gov/mission/landsat-9" rel="noopener">science.nasa.gov/mission/landsat-9</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-sentiwiki-s1" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Sentinel-1 mission</h3><a class="src-anchor" href="#s-sentiwiki-s1" data-copy-link aria-label="Lien vers la source sentiwiki-s1" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ESA SentiWiki (Copernicus) · <span>non daté</span> · <span class="src-id">s-sentiwiki-s1</span></p>
+<p class="src-quote">Radar en bande C qui voit à travers les nuages ; mode IW : bande de 250 km, 5 m × 20 m ; retour tous les 6 jours avec deux satellites.</p>
+<p class="src-foot"><a class="src-url" href="https://sentiwiki.copernicus.eu/web/s1-mission" rel="noopener">sentiwiki.copernicus.eu/web/s1-mission</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-sentiwiki-s2" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Sentinel-2 mission</h3><a class="src-anchor" href="#s-sentiwiki-s2" data-copy-link aria-label="Lien vers la source sentiwiki-s2" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ESA SentiWiki (Copernicus) · <span>non daté</span> · <span class="src-id">s-sentiwiki-s2</span></p>
+<p class="src-quote">13 bandes, 10 m, retour tous les 5 jours avec deux satellites.</p>
+<p class="src-foot"><a class="src-url" href="https://sentiwiki.copernicus.eu/web/s2-mission" rel="noopener">sentiwiki.copernicus.eu/web/s2-mission</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-sentiwiki-s3" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Sentinel-3 mission</h3><a class="src-anchor" href="#s-sentiwiki-s3" data-copy-link aria-label="Lien vers la source sentiwiki-s3" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ESA SentiWiki (Copernicus) · <span>non daté</span> · <span class="src-id">s-sentiwiki-s3</span></p>
+<p class="src-quote">Couleur de l’océan (OLCI : 21 bandes, environ 300 m) et altimètre radar SRAL pour la hauteur des lacs et rivières.</p>
+<p class="src-foot"><a class="src-url" href="https://sentiwiki.copernicus.eu/web/s3-mission" rel="noopener">sentiwiki.copernicus.eu/web/s3-mission</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ansd-2009" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Situation économique et sociale du Sénégal 2009</h3><a class="src-anchor" href="#s-ansd-2009" data-copy-link aria-label="Lien vers la source ansd-2009" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ANSD (diffusé par vie-publique.sn) · <time datetime="2009">2009</time> · <span class="src-id">s-ansd-2009</span></p>
+<p class="src-quote">Inondations de 2009 : 360 000 personnes touchées à Pikine et 22 000 à Guédiawaye ; 28 053 concessions inondées à Pikine.</p>
+<p class="src-foot"><a class="src-url" href="https://www.vie-publique.sn/documents/10139/assistance-sociale-situation-economique-et-sociale-senegal-2009-ansd" rel="noopener">vie-publique.sn/documents/10139/assistance-sociale-situation-economique…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-charte-2012" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Flooding in Senegal (activation de la Charte)</h3><a class="src-anchor" href="#s-charte-2012" data-copy-link aria-label="Lien vers la source charte-2012" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Charte internationale Espace et catastrophes majeures · <time datetime="2012-08-27">27 août 2012</time> · <span class="src-id">s-charte-2012</span></p>
+<p class="src-quote">Activation du 27 août 2012 pour les inondations de Dakar, Touba, Fatick et Kaolack, à la demande de l’UNOSAT et de la Protection civile.</p>
+<p class="src-foot"><a class="src-url" href="https://disasterscharter.org/activations/flooding-in-senegal" rel="noopener">disasterscharter.org/activations/flooding-in-senegal</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-menna-2016" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Upwelling au large du Sénégal (Menna et al., 2016)</h3><a class="src-anchor" href="#s-menna-2016" data-copy-link aria-label="Lien vers la source menna-2016" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">IRD, base documentaire Horizon · <time datetime="2016">2016</time> · <span class="src-id">s-menna-2016</span></p>
+<p class="src-quote">Température de la mer, chlorophylle-a et vents vus par satellite : au sud de 16° N, l’upwelling est le plus fort de décembre à juin.</p>
+<p class="src-foot"><a class="src-url" href="https://www.documentation.ird.fr/hor/fdi:010068333" rel="noopener">documentation.ird.fr/hor/fdi:010068333</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-fao-peche-2008" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Profil de la pêche par pays : Sénégal</h3><a class="src-anchor" href="#s-fao-peche-2008" data-copy-link aria-label="Lien vers la source fao-peche-2008" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">FAO · <time datetime="2008">2008</time> · <span class="src-id">s-fao-peche-2008</span></p>
+<p class="src-quote">Environ 600 000 emplois liés à la pêche (chiffre « non actualisé »), dont 52 000 pêcheurs artisans ; le poisson fournit 40 à 50 % des protéines animales consommées ; superficie de 196 722 km².</p>
+<p class="src-foot"><a class="src-url" href="https://fao.org/fishery/docs/DOCUMENT/fcp/fr/FI_CP_SN.pdf" rel="noopener">fao.org/fishery/docs/DOCUMENT/fcp/fr/FI_CP_SN.pdf</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-gfw-2024" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Global Fishing Watch commends Senegal’s publication of fishing vessel list</h3><a class="src-anchor" href="#s-gfw-2024" data-copy-link aria-label="Lien vers la source gfw-2024" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Global Fishing Watch · <time datetime="2024-05">mai 2024</time> · <span class="src-id">s-gfw-2024</span></p>
+<p class="src-quote">Le Sénégal publie la liste de ses navires de pêche avec l’appui de Global Fishing Watch ; 40 % du poisson pêché en Afrique de l’Ouest l’est de façon illégale.</p>
+<p class="src-foot"><a class="src-url" href="https://globalfishingwatch.org/statement/global-fishing-watch-commends-senegals-publication-of-fishing-vessel-list" rel="noopener">globalfishingwatch.org/statement/global-fishing-watch-commends-senegals-public…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-esa-s1-ia" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Sentinel-1 and AI reveal 75% of fishing vessels not tracked</h3><a class="src-anchor" href="#s-esa-s1-ia" data-copy-link aria-label="Lien vers la source esa-s1-ia" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Agence spatiale européenne (ESA) · <span>non daté</span> · <span class="src-id">s-esa-s1-ia</span></p>
+<p class="src-quote">En comparant radar et AIS, environ 75 % des navires de pêche industrielle n’apparaissent pas dans les systèmes de suivi publics (monde, 2017-2021).</p>
+<p class="src-foot"><a class="src-url" href="https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Sentinel-1_and_AI_reveal_75_of_fishing_vessels_not_tracked" rel="noopener">esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-icrisat-2024" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Cartographie des cultures du Sénégal avec Sentinel-2</h3><a class="src-anchor" href="#s-icrisat-2024" data-copy-link aria-label="Lien vers la source icrisat-2024" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ICRISAT, International Journal of Digital Earth · <time datetime="2024">2024</time> · <span class="src-id">s-icrisat-2024</span></p>
+<p class="src-quote">Carte des cultures de 2020 à partir de Sentinel-2 : plus de 75 % de bonnes réponses avec la meilleure méthode.</p>
+<p class="src-foot"><a class="src-url" href="https://oar.icrisat.org/12793/1/International%20Journal%20of%20Digital%20Earth_17_1_1-18_2024.pdf" rel="noopener">oar.icrisat.org/12793/1/International Journal of Digital Earth_17_1_1-1…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-guiers-rfi-2023" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Article sur le lac de Guiers (titre non relevé)</h3><a class="src-anchor" href="#s-guiers-rfi-2023" data-copy-link aria-label="Lien vers la source guiers-rfi-2023" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">RFI, repris par AllAfrica · <time datetime="2023-11-30">30 novembre 2023</time> · <span class="src-id">s-guiers-rfi-2023</span></p>
+<p class="src-quote">Le lac de Guiers fournit 65 % de l’eau potable de Dakar (chiffre de presse).</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202311300264.html" rel="noopener">fr.allafrica.com/stories/202311300264.html</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-swot-jpl" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">SWOT Mission Overview</h3><a class="src-anchor" href="#s-swot-jpl" data-copy-link aria-label="Lien vers la source swot-jpl" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA JPL · <span>non daté</span> · <span class="src-id">s-swot-jpl</span></p>
+<p class="src-quote">SWOT, lancé le 16 décembre 2022, mesure la hauteur des lacs et rivières sur une bande de 120 km ; orbite répétée tous les 21 jours.</p>
+<p class="src-foot"><a class="src-url" href="https://swot.jpl.nasa.gov/mission/overview/" rel="noopener">swot.jpl.nasa.gov/mission/overview/</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-inrae-swot" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">SWOT, groupe de travail en hydrologie spatiale</h3><a class="src-anchor" href="#s-inrae-swot" data-copy-link aria-label="Lien vers la source inrae-swot" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">INRAE · <span>non daté</span> · <span class="src-id">s-inrae-swot</span></p>
+<p class="src-quote">Les premiers travaux SWOT de l’INRAE portent sur le bassin du fleuve Sénégal, avec l’OMVS.</p>
+<p class="src-foot"><a class="src-url" href="https://app.inrae.fr/en/breves/swot-surface-water-ocean-topography-spatial-hydrology-working-group/" rel="noopener">app.inrae.fr/en/breves/swot-surface-water-ocean-topography-spatial-h…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-eumetsat-orages" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Forecasting storm speed across Africa</h3><a class="src-anchor" href="#s-eumetsat-orages" data-copy-link aria-label="Lien vers la source eumetsat-orages" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">EUMETSAT · <time datetime="2026">2026</time> · <span class="src-id">s-eumetsat-orages</span></p>
+<p class="src-quote">Touba, nuit du 16 au 17 septembre 2024 : 140 mm de pluie en 4 heures mesurés par l’ANACIM ; l’ANACIM est centre régional du réseau africain de prévision immédiate.</p>
+<p class="src-foot"><a class="src-url" href="https://www.eumetsat.int/features/forecasting-storm-speed-across-africa" rel="noopener">eumetsat.int/features/forecasting-storm-speed-across-africa</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-esa-mtg" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Meteosat Third Generation Imager</h3><a class="src-anchor" href="#s-esa-mtg" data-copy-link aria-label="Lien vers la source esa-mtg" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Agence spatiale européenne (ESA) · <time datetime="2022-11">novembre 2022</time> · <span class="src-id">s-esa-mtg</span></p>
+<p class="src-quote">Météosat de troisième génération photographie tout le disque terrestre toutes les 10 minutes.</p>
+<p class="src-foot"><a class="src-url" href="https://www.esa.int/ESA_Multimedia/Images/2022/11/Meteosat_Third_Generation_Imager" rel="noopener">esa.int/ESA_Multimedia/Images/2022/11/Meteosat_Third_Generation…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-paludisme-2020" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Points chauds du paludisme à Bambey et Fatick</h3><a class="src-anchor" href="#s-paludisme-2020" data-copy-link aria-label="Lien vers la source paludisme-2020" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">BMC Infectious Diseases (PMC) · <time datetime="2020">2020</time> · <span class="src-id">s-paludisme-2020</span></p>
+<p class="src-quote">Étude sur 575 villages (2008-2012) avec pluie et végétation vues par satellite : les points chauds changent dans l’espace et le temps.</p>
+<p class="src-foot"><a class="src-url" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7301493" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC7301493</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-nasa-mangroves" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">The Spread of Mangroves in Senegal</h3><a class="src-anchor" href="#s-nasa-mangroves" data-copy-link aria-label="Lien vers la source nasa-mangroves" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA Earth Observatory · <span>non daté</span> · <span class="src-id">s-nasa-mangroves</span></p>
+<p class="src-quote">En Casamance, entre 2000 et 2016, la mangrove gagne 48 km² et se régénère sur 148 km².</p>
+<p class="src-foot"><a class="src-url" href="https://science.nasa.gov/earth/earth-observatory/the-spread-of-mangroves-in-senegal-91867" rel="noopener">science.nasa.gov/earth/earth-observatory/the-spread-of-mangroves-in-sene…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-lombard-andrieu-2021" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Mangroves du Sénégal vues par Landsat (Lombard et Andrieu, 2021)</h3><a class="src-anchor" href="#s-lombard-andrieu-2021" data-copy-link aria-label="Lien vers la source lombard-andrieu-2021" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Remote Sensing, diffusé par le FFEM · <time datetime="2021">2021</time> · <span class="src-id">s-lombard-andrieu-2021</span></p>
+<p class="src-quote">Les mangroves du Sénégal augmentent en 20 ans, différemment dans le Saloum et en Casamance.</p>
+<p class="src-foot"><a class="src-url" href="https://www.ffem.fr/sites/ffem/files/2025-07/mangrove_senegal_landsatimagery_lombardandrieu_2021.pdf" rel="noopener">ffem.fr/sites/ffem/files/2025-07/mangrove_senegal_landsatimager…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-fin-mission-allafrica" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Article sur la fin de mission de GaindéSat-1A (titre non relevé)</h3><a class="src-anchor" href="#s-fin-mission-allafrica" data-copy-link aria-label="Lien vers la source fin-mission-allafrica" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">AllAfrica · <time datetime="2026-03-13">13 mars 2026</time> · <span class="src-id">s-fin-mission-allafrica</span></p>
+<p class="src-quote">GaindéSat-1A, 17 mois et 5 jours en orbite (16/08/2024 → 21/01/2026) ; données environnementales collectées au lac de Guiers et à Diamniadio.</p>
+<p class="src-foot"><a class="src-url" href="https://fr.allafrica.com/stories/202603130295.html" rel="noopener">fr.allafrica.com/stories/202603130295.html</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-lancement-spaceinafrica" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Senegal launches its first satellite, GAINDESAT-1A</h3><a class="src-anchor" href="#s-lancement-spaceinafrica" data-copy-link aria-label="Lien vers la source lancement-spaceinafrica" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Space in Africa · <time datetime="2024-08-17">17 août 2024</time> · <span class="src-id">s-lancement-spaceinafrica</span></p>
+<p class="src-quote">Lancement de GaindéSat-1A le 16 août 2024.</p>
+<p class="src-foot"><a class="src-url" href="https://spaceinafrica.com/2024/08/17/senegal-launches-its-first-satellite-gaindesat-1a/" rel="noopener">spaceinafrica.com/2024/08/17/senegal-launches-its-first-satellite-gaindes…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-rgph5" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">5e recensement de la population : le Sénégal compte 18 126 390 personnes</h3><a class="src-anchor" href="#s-rgph5" data-copy-link aria-label="Lien vers la source rgph5" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Dakaractu, d’après l’ANSD · <time datetime="2024-07-09">9 juillet 2024</time> · <span class="src-id">s-rgph5</span></p>
+<p class="src-quote">Recensement de 2023 : 18 126 390 habitants, dont 54,7 % en ville.</p>
+<p class="src-foot"><a class="src-url" href="https://www.dakaractu.com/5eme-Recensement-de-la-Population-le-Senegal-compte-18-126-390-personnes-selon-l-ANSD_a250847.amp.html" rel="noopener">dakaractu.com/5eme-Recensement-de-la-Population-le-Senegal-compte-18-…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ndvi-nasa" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Measuring Vegetation (NDVI &amp; EVI)</h3><a class="src-anchor" href="#s-ndvi-nasa" data-copy-link aria-label="Lien vers la source ndvi-nasa" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA Earth Observatory · <span>non daté</span> · <span class="src-id">s-ndvi-nasa</span></p>
+<p class="src-quote">Valeurs typiques du NDVI selon la surface (sable, steppe, forêt).</p>
+<p class="src-foot"><a class="src-url" href="https://science.nasa.gov/earth/earth-observatory/measuring-vegetation-ndvi-evi" rel="noopener">science.nasa.gov/earth/earth-observatory/measuring-vegetation-ndvi-evi</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-earthdata-policy" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Data Use Policy</h3><a class="src-anchor" href="#s-earthdata-policy" data-copy-link aria-label="Lien vers la source earthdata-policy" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA Earthdata · <span>non daté</span> · <span class="src-id">s-earthdata-policy</span></p>
+<p class="src-quote">Les données d’observation de la Terre de la NASA sont libres d’usage, avec citation demandée.</p>
+<p class="src-foot"><a class="src-url" href="https://www.earthdata.nasa.gov/earth-observation-data/data-use-policy" rel="noopener">earthdata.nasa.gov/earth-observation-data/data-use-policy</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-copernicus-legal" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Legal notice on the use of Copernicus Sentinel Data and Service Information</h3><a class="src-anchor" href="#s-copernicus-legal" data-copy-link aria-label="Lien vers la source copernicus-legal" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Commission européenne · <span>non daté</span> · <span class="src-id">s-copernicus-legal</span></p>
+<p class="src-quote">Accès libre et gratuit aux données Sentinel, avec mention de la source.</p>
+<p class="src-foot"><a class="src-url" href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" rel="noopener">sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+</div>
+</details>
+</section>
+<section class="src-group" id="references" data-topic="references" aria-labelledby="references-t">
+<details class="gl-fold src-fold" data-fold="sources.references">
+<summary><h2 class="src-group-title" id="references-t">Références scientifiques et techniques <span class="src-count">30</span></h2></summary>
+<div class="gl-fold-body">
+<article class="src-item" id="s-gps" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Space Segment</h3><a class="src-anchor" href="#s-gps" data-copy-link aria-label="Lien vers la source gps" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">GPS.gov (gouvernement des États-Unis) · <span>non daté</span> · <span class="src-id">s-gps</span></p>
+<p class="src-quote">Les satellites GPS volent en orbite moyenne à environ 20 200 km d’altitude et font deux fois le tour de la Terre par jour ; 31 satellites en service.</p>
+<p class="src-note">Page ouverte le 3 décembre 2026 ; l’ancienne adresse /systems/gps/space renvoie une erreur 404.</p>
+<p class="src-foot"><a class="src-url" href="https://www.gps.gov/space-segment" rel="noopener">gps.gov/space-segment</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-sentinel2" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Sentinel-2</h3><a class="src-anchor" href="#s-sentinel2" data-copy-link aria-label="Lien vers la source sentinel2" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Agence spatiale européenne (ESA) · <span>non daté</span> · <span class="src-id">s-sentinel2</span></p>
+<p class="src-quote">Deux satellites identiques sur la même orbite, 13 bandes spectrales, 10 m de résolution, fauchée de 290 km, revisite tous les 5 jours.</p>
+<p class="src-foot"><a class="src-url" href="https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2" rel="noopener">esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-tsi" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">A new, lower value of total solar irradiance: Evidence and climate significance (G. Kopp et J. L. Lean)</h3><a class="src-anchor" href="#s-tsi" data-copy-link aria-label="Lien vers la source tsi" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Geophysical Research Letters, vol. 38, L01706 · <time datetime="2011-01-14">14 janvier 2011</time> · <span class="src-id">s-tsi</span></p>
+<p class="src-quote">Éclairement solaire total de 1 360,8 ± 0,5 W/m² au minimum solaire de 2008, arrondi à 1 361 W/m² sur le site.</p>
+<p class="src-note">La page de l’éditeur (AGU) refuse la lecture automatique ; valeur recoupée le 3 décembre 2026 par les notices de la NASA et l’article Wikipédia « Solar constant », qui cite Kopp et Lean.</p>
+<p class="src-foot"><a class="src-url" href="https://doi.org/10.1029/2010GL045777" rel="noopener">doi.org/10.1029/2010GL045777</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-esa-navigation" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">How does satellite navigation work?</h3><a class="src-anchor" href="#s-esa-navigation" data-copy-link aria-label="Lien vers la source esa-navigation" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Agence spatiale européenne (ESA) · <time datetime="2026-11-19">19 novembre 2026</time> · <span class="src-id">s-esa-navigation</span></p>
+<p class="src-quote">Il faut 3 satellites pour la position et un 4e pour corriger l’horloge du récepteur ; les satellites portent des horloges atomiques, un téléphone une horloge à quartz ; le signal voyage à la vitesse de la lumière et porte son heure d’émission.</p>
+<p class="src-foot"><a class="src-url" href="https://www.esa.int/Applications/Satellite_navigation/How_satellite_navigation_works" rel="noopener">esa.int/Applications/Satellite_navigation/How_satellite_navigat…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-azur-cellule" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">30% Triple-Junction (TJ) Solar Cell 3G30-Advanced (8x8), fiche technique DB 00010892-01</h3><a class="src-anchor" href="#s-azur-cellule" data-copy-link aria-label="Lien vers la source azur-cellule" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">AZUR SPACE Solar Power GmbH · <time datetime="2025-04-11">11 avril 2025</time> · <span class="src-id">s-azur-cellule</span></p>
+<p class="src-quote">Cellule solaire spatiale à triple jonction de classe 30 % en début de vie, 60,35 cm² par cellule (8 × 8 cm) : base du calcul de puissance solaire de l’atelier et des projets imaginés.</p>
+<p class="src-foot"><a class="src-url" href="https://www.azurspace.com/media/uploads/file_links/file/bdb_00010892-01-00_tj3g30-advanced_8x8.pdf" rel="noopener">azurspace.com/media/uploads/file_links/file/bdb_00010892-01-00_tj3g30…</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-cds" data-topic="references" data-state="opened"><span class="src-alias" id="s-cds-14.1"></span><span class="src-alias" id="s-cds-rev14"></span>
+<div class="src-item-head"><h3 class="src-title">CubeSat Design Specification (CDS), révision 14.1</h3><a class="src-anchor" href="#s-cds" data-copy-link aria-label="Lien vers la source cds" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Cal Poly, programme CubeSat · <time datetime="2022-02">février 2022</time> · <span class="src-id">s-cds</span></p>
+<p class="src-quote">Un CubeSat 1U est un cube de 10 cm ; masses maximales 2,00 kg (1U), 6,00 kg (3U), 12,00 kg (6U) ; longueurs 113,5 mm (1U) et 340,5 mm (3U). GaindéSat-1A est un 1U.</p>
+<p class="src-note">Page d’accueil de la spécification : https://www.cubesat.org/cubesatinfo</p>
+<p class="src-foot"><a class="src-url" href="https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf" rel="noopener">cubesat.org/s/CDS-REV14_1-2022-02-09.pdf</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-aac-sts300" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">STS-300, récepteur AIS (fiche technique)</h3><a class="src-anchor" href="#s-aac-sts300" data-copy-link aria-label="Lien vers la source aac-sts300" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">AAC Clyde Space (SpaceQuest) · <time datetime="2022-05-25">25 mai 2022</time> · <span class="src-id">s-aac-sts300</span></p>
+<p class="src-quote">Récepteur AIS de 156 à 162 MHz, 6 récepteurs indépendants, 400 à 650 mW, 180 g, 95,9 × 90,2 × 20 mm : charge utile de référence d’un projet imaginé ; sensibilité de −95 dBm à 90 % de messages utiles.</p>
+<p class="src-foot"><a class="src-url" href="https://www.aac-clyde.space/wp-content/uploads/2021/11/STS-300.pdf" rel="noopener">aac-clyde.space/wp-content/uploads/2021/11/STS-300.pdf</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-eduscol-kineis" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">L’internet des objets satellitaire pour une connectivité planétaire</h3><a class="src-anchor" href="#s-eduscol-kineis" data-copy-link aria-label="Lien vers la source eduscol-kineis" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Revue 3EI (ENS Paris-Saclay et Kinéis), Eduscol · <span>non daté</span> · <span class="src-id">s-eduscol-kineis</span></p>
+<p class="src-quote">Terminal Kinéis : 250 mW typiques, 300 bit/s en montée, messages de 16 octets au plus ; constellation de 25 nanosatellites à 650 km et 20 stations sol : point de comparaison pour les projets imaginés ; puissance réglable jusqu’à 1 W, environ 2 ko par jour ; satellites de 30 kg déployés de juin 2024 à mars 2025 ; levée de 100 millions d’euros en 2020.</p>
+<p class="src-foot"><a class="src-url" href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/15725/15725-linternet-des-objets-satellitaire-pour-une-connectivite-planetaire-ensps.pdf" rel="noopener">sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagog…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-spacex-rideshare" data-topic="references" data-state="opened"><span class="src-alias" id="s-newspace-rideshare-2026"></span>
+<div class="src-item-head"><h3 class="src-title">SpaceX rideshare pricing as of February 2026</h3><a class="src-anchor" href="#s-spacex-rideshare" data-copy-link aria-label="Lien vers la source spacex-rideshare" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NewSpace Economy · <time datetime="2026-02-27">27 février 2026</time> · <span class="src-id">s-spacex-rideshare</span></p>
+<p class="src-quote">Prix d’entrée affiché pour l’orbite héliosynchrone : 350 000 $ jusqu’à 50 kg, puis 7 000 $ par kilogramme.</p>
+<p class="src-note">Source secondaire : la page de SpaceX n’affiche pas son prix sans JavaScript, non vérifiée à la source.</p>
+<p class="src-foot"><a class="src-url" href="https://newspaceeconomy.ca/2026/02/27/spacex-rideshare-pricing-as-of-february-2026-what-it-costs-whats-included-and-how-buyers-budget-a-mission/" rel="noopener">newspaceeconomy.ca/2026/02/27/spacex-rideshare-pricing-as-of-february-2026…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-eoportal-ciris" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">CIRiS (Compact Infrared Radiometer in Space)</h3><a class="src-anchor" href="#s-eoportal-ciris" data-copy-link aria-label="Lien vers la source eoportal-ciris" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">eoPortal (ESA) · <span>non daté</span> · <span class="src-id">s-eoportal-ciris</span></p>
+<p class="src-quote">Imageur thermique 6U, microbolomètre de 640 × 480 pixels, 166 m au sol à 500 km, champ de 12,2° × 9,2° : référence du calcul « faut-il un satellite ? » pour les feux.</p>
+<p class="src-foot"><a class="src-url" href="https://eoportal.org/satellite-missions/ciris" rel="noopener">eoportal.org/satellite-missions/ciris</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-satcatalog-multiscape" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">MultiScape100 CIS</h3><a class="src-anchor" href="#s-satcatalog-multiscape" data-copy-link aria-label="Lien vers la source satcatalog-multiscape" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">SatCatalog (Simera Sense) · <span>non daté</span> · <span class="src-id">s-satcatalog-multiscape</span></p>
+<p class="src-quote">Imageur multispectral pour 3U et 6U, 1,2 kg, 5,8 W en moyenne : charge utile de référence d’un projet imaginé.</p>
+<p class="src-note">La résolution n’est pas publiée sur la page ouverte.</p>
+<p class="src-foot"><a class="src-url" href="https://www.satcatalog.com/component/multiscape100-cis/" rel="noopener">satcatalog.com/component/multiscape100-cis/</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-copernicus-forest2" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">FOREST-2</h3><a class="src-anchor" href="#s-copernicus-forest2" data-copy-link aria-label="Lien vers la source copernicus-forest2" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Copernicus EMS (Rapid Response) · <span>non daté</span> · <span class="src-id">s-copernicus-forest2</span></p>
+<p class="src-quote">Satellite thermique FOREST-2 lancé le 12 juin 2023.</p>
+<p class="src-note">Aucune donnée chiffrée sur la fauchée dans la page ouverte.</p>
+<p class="src-foot"><a class="src-url" href="https://www.rapidresponse.copernicus.eu/?p=7800" rel="noopener">rapidresponse.copernicus.eu/?p=7800</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-nasa-earthfact" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Earth Fact Sheet</h3><a class="src-anchor" href="#s-nasa-earthfact" data-copy-link aria-label="Lien vers la source nasa-earthfact" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA, NSSDCA · <span>non daté</span> · <span class="src-id">s-nasa-earthfact</span></p>
+<p class="src-quote">Albédo de Bond de la Terre 0,294 et température de corps noir de 254,0 K, utilisés par le moteur thermique des simulations.</p>
+<p class="src-note">Page ouverte le 4 décembre 2026 par le rapport R5.</p>
+<p class="src-foot"><a class="src-url" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-smad-2011" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Space Mission Engineering: The New SMAD</h3><a class="src-anchor" href="#s-smad-2011" data-copy-link aria-label="Lien vers la source smad-2011" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">J. R. Wertz, D. F. Everett, J. J. Puschell, Microcosm Press · <time datetime="2011">2011</time> · <span class="src-id">s-smad-2011</span></p>
+<p class="src-quote">Formules d’énergie, de liaison, d’attitude, de thermique et de coût des moteurs de calcul.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-gilmore-2002" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Spacecraft Thermal Control Handbook, vol. 1</h3><a class="src-anchor" href="#s-gilmore-2002" data-copy-link aria-label="Lien vers la source gilmore-2002" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">D. G. Gilmore, The Aerospace Press · <time datetime="2002">2002</time> · <span class="src-id">s-gilmore-2002</span></p>
+<p class="src-quote">Bilan radiatif d’un nœud du moteur thermique.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-igrf-13" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">International Geomagnetic Reference Field: the thirteenth generation</h3><a class="src-anchor" href="#s-igrf-13" data-copy-link aria-label="Lien vers la source igrf-13" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">P. Alken et al., Earth, Planets and Space 73:49 · <time datetime="2021">2021</time> · <span class="src-id">s-igrf-13</span></p>
+<p class="src-quote">Coefficients g10, g11 et h11 de 2020, d’où le champ B0 = 29 806 nT du moteur d’attitude.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://doi.org/10.1186/s40623-020-01288-x" rel="noopener">doi.org/10.1186/s40623-020-01288-x</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-ecss-m-st-80c" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">ECSS-M-ST-80C, Risk management</h3><a class="src-anchor" href="#s-ecss-m-st-80c" data-copy-link aria-label="Lien vers la source ecss-m-st-80c" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ECSS, ESA-ESTEC · <time datetime="2008-07-31">31 juillet 2008</time> · <span class="src-id">s-ecss-m-st-80c</span></p>
+<p class="src-quote">Matrice vraisemblance × gravité de 5 × 5 du registre des risques.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://ecss.nl/standard/ecss-m-st-80c-risk-management/" rel="noopener">ecss.nl/standard/ecss-m-st-80c-risk-management/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-codata-sigma" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Constante de Stefan-Boltzmann, valeur CODATA 2018</h3><a class="src-anchor" href="#s-codata-sigma" data-copy-link aria-label="Lien vers la source codata-sigma" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NIST · <time datetime="2019">2019</time> · <span class="src-id">s-codata-sigma</span></p>
+<p class="src-quote">σ = 5,670 374 419 × 10⁻⁸ W m⁻² K⁻⁴.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://physics.nist.gov/cgi-bin/cuu/Value?sigma" rel="noopener">physics.nist.gov/cgi-bin/cuu/Value?sigma</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-parite-fcfa-euro" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Décision 98/683/CE du Conseil (parité du franc CFA)</h3><a class="src-anchor" href="#s-parite-fcfa-euro" data-copy-link aria-label="Lien vers la source parite-fcfa-euro" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Conseil de l’Union européenne ; BCEAO · <time datetime="1998-11-23">23 novembre 1998</time> · <span class="src-id">s-parite-fcfa-euro</span></p>
+<p class="src-quote">Parité fixe : 1 € = 655,957 FCFA.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://www.bceao.int/" rel="noopener">bceao.int</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-ocde-cad-glossaire" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Glossaire des principaux termes relatifs à l’évaluation et la gestion axée sur les résultats</h3><a class="src-anchor" href="#s-ocde-cad-glossaire" data-copy-link aria-label="Lien vers la source ocde-cad-glossaire" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">OCDE, Comité d’aide au développement · <time datetime="2002">2002</time> · <span class="src-id">s-ocde-cad-glossaire</span></p>
+<p class="src-quote">Chaîne réalisations, effets, impacts du moteur d’impact.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://www.oecd.org/fr/cad/evaluation/" rel="noopener">oecd.org/fr/cad/evaluation/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-nasa-sst-soa" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">State-of-the-Art of Small Spacecraft Technology</h3><a class="src-anchor" href="#s-nasa-sst-soa" data-copy-link aria-label="Lien vers la source nasa-sst-soa" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA Ames, Small Spacecraft Systems Virtual Institute · <time datetime="2024">2024</time> · <span class="src-id">s-nasa-sst-soa</span></p>
+<p class="src-quote">Ordres de grandeur des sous-systèmes de petits satellites.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://www.nasa.gov/smallsat-institute/sst-soa/" rel="noopener">nasa.gov/smallsat-institute/sst-soa/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-cds-6u-rev1" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">6U CubeSat Design Specification, révision 1.0</h3><a class="src-anchor" href="#s-cds-6u-rev1" data-copy-link aria-label="Lien vers la source cds-6u-rev1" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Cal Poly, programme CubeSat · <time datetime="2018">2018</time> · <span class="src-id">s-cds-6u-rev1</span></p>
+<p class="src-quote">Enveloppe d’un CubeSat 6U (100 × 226,3 × 366 mm) et masse maximale de 12 kg, dessinées par la maquette 3D du site.</p>
+<p class="src-note">Versée d’après la demande du lot A (agent A2), non rouverte par GaindéLab : URL et date de publication à vérifier à l’ouverture.</p>
+<p class="src-foot"><a class="src-url" href="https://www.cubesat.org/cubesatinfo" rel="noopener">cubesat.org/cubesatinfo</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-sws-decay" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Satellite Orbital Decay Calculations</h3><a class="src-anchor" href="#s-sws-decay" data-copy-link aria-label="Lien vers la source sws-decay" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">IPS Radio and Space Services, Australian Space Weather Services · <span>non daté</span> · <span class="src-id">s-sws-decay</span></p>
+<p class="src-quote">Densité de l’atmosphère et variation de période du moteur de durée de vie, domaine de 180 à 500 km, rentrée à 180 km, incertitude d’environ 10 %.</p>
+<p class="src-note">Ouverte par le rapport R5 le 4 décembre 2026 ; le document ne porte pas de date de publication lisible.</p>
+<p class="src-foot"><a class="src-url" href="https://www.sws.bom.gov.au/Category/Educational/Space%20Weather/Space%20Weather%20Effects/SatelliteOrbitalDecayCalculations.pdf" rel="noopener">sws.bom.gov.au/Category/Educational/Space Weather/Space Weather Effect…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-wgs84" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">World Geodetic System 1984 (NGA.STND.0036)</h3><a class="src-anchor" href="#s-wgs84" data-copy-link aria-label="Lien vers la source wgs84" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">National Geospatial-Intelligence Agency (NGA) · <time datetime="2014">2014</time> · <span class="src-id">s-wgs84</span></p>
+<p class="src-quote">Constante gravitationnelle μ, rayon et vitesse de rotation de la Terre des moteurs d’orbite.</p>
+<p class="src-note">Référence de norme citée par les moteurs de calcul, non rouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://earth-info.nga.mil/" rel="noopener">earth-info.nga.mil</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-egm96" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Modèle de gravité terrestre EGM96</h3><a class="src-anchor" href="#s-egm96" data-copy-link aria-label="Lien vers la source egm96" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA Goddard et NIMA · <time datetime="1998">1998</time> · <span class="src-id">s-egm96</span></p>
+<p class="src-quote">Coefficient J2 = 1,082 626 68 × 10⁻³ des moteurs d’orbite.</p>
+<p class="src-note">Référence citée par les moteurs de calcul, non rouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://cddis.nasa.gov/926/egm96/" rel="noopener">cddis.nasa.gov/926/egm96/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-noaa-solcalc" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Solar Calculation Details</h3><a class="src-anchor" href="#s-noaa-solcalc" data-copy-link aria-label="Lien vers la source noaa-solcalc" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NOAA Global Monitoring Laboratory · <span>non daté</span> · <span class="src-id">s-noaa-solcalc</span></p>
+<p class="src-quote">Position apparente du Soleil, déclinaison et jours sans ombre des moteurs du ciel et des leçons A2 et A3.</p>
+<p class="src-note">Citée par les moteurs du ciel et par les leçons, non rouverte par GaindéLab : la page ne donne pas de date de publication, à ouvrir avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" rel="noopener">gml.noaa.gov/grad/solcalc/calcdetails.html</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-mulberry32" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">mulberry32, générateur pseudo-aléatoire</h3><a class="src-anchor" href="#s-mulberry32" data-copy-link aria-label="Lien vers la source mulberry32" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">T. Ettinger (domaine public) · <time datetime="2017">2017</time> · <span class="src-id">s-mulberry32</span></p>
+<p class="src-quote">Seule source de hasard de la simulation de mission (pannes tirées à partir d’une graine).</p>
+<p class="src-note">Citée par le moteur de simulation, non rouverte par GaindéLab : date à vérifier à l’ouverture.</p>
+<p class="src-foot"><a class="src-url" href="https://gist.github.com/tommyettinger/46a874533244883189143505d203312c" rel="noopener">gist.github.com/tommyettinger/46a874533244883189143505d203312c</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-nasa-iss" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Space Station Facts and Figures</h3><a class="src-anchor" href="#s-nasa-iss" data-copy-link aria-label="Lien vers la source nasa-iss" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA · <span>non daté</span> · <span class="src-id">s-nasa-iss</span></p>
+<p class="src-quote">Altitude de la Station spatiale internationale, environ 400 km (leçons A1 et A5, moteur des échelles).</p>
+<p class="src-note">Citée par les leçons et le moteur des échelles, non rouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" rel="noopener">nasa.gov/international-space-station/space-station-facts-and-fig…</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-nasa-moon" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Moon Facts</h3><a class="src-anchor" href="#s-nasa-moon" data-copy-link aria-label="Lien vers la source nasa-moon" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA Science · <span>non daté</span> · <span class="src-id">s-nasa-moon</span></p>
+<p class="src-quote">Distance moyenne de la Terre à la Lune, 384 400 km (leçons A1 et A9, moteurs des échelles et des éclipses).</p>
+<p class="src-note">Citée par les leçons et les moteurs, non rouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://science.nasa.gov/moon/facts/" rel="noopener">science.nasa.gov/moon/facts/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-nasa-moon-orbit" data-topic="references" data-state="unopened">
+<div class="src-item-head"><h3 class="src-title">Eclipses and the Moon’s Orbit</h3><a class="src-anchor" href="#s-nasa-moon-orbit" data-copy-link aria-label="Lien vers la source nasa-moon-orbit" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA Goddard (Fred Espenak) · <span>non daté</span> · <span class="src-id">s-nasa-moon-orbit</span></p>
+<p class="src-quote">Inclinaison de l’orbite de la Lune sur l’écliptique, 5,145° (leçon A9, moteur des éclipses).</p>
+<p class="src-note">Citée par la leçon A9 et le moteur des éclipses, non rouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-foot"><a class="src-url" href="https://eclipse.gsfc.nasa.gov/SEhelp/moonorbit.html" rel="noopener">eclipse.gsfc.nasa.gov/SEhelp/moonorbit.html</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+</div>
+</details>
+</section>
+<section class="src-group" id="calendrier" data-topic="calendrier" aria-labelledby="calendrier-t">
+<details class="gl-fold src-fold" data-fold="sources.calendrier">
+<summary><h2 class="src-group-title" id="calendrier-t">Calendrier <span class="src-count">3</span></h2></summary>
+<div class="gl-fold-body">
+<article class="src-item" id="s-newspace" data-topic="calendrier" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Dakar to Host the 2027 Edition of the NewSpace Africa Conference</h3><a class="src-anchor" href="#s-newspace" data-copy-link aria-label="Lien vers la source newspace" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Space in Africa · <time datetime="2026-10-12">12 octobre 2026</time> · <span class="src-id">s-newspace</span></p>
+<p class="src-quote">Sixième NewSpace Africa Conference à Dakar du 19 au 23 avril 2027, accueillie par le ministère de l’Enseignement supérieur.</p>
+<p class="src-note">Rouverte le 4 décembre 2026 : dates du 19 au 23 avril 2027 confirmées (la même page parle aussi d’une conférence de quatre jours).</p>
+<p class="src-foot"><a class="src-url" href="https://spaceinafrica.com/2026/10/12/dakar-to-host-the-2027-edition-of-the-newspace-africa-conference/" rel="noopener">spaceinafrica.com/2026/10/12/dakar-to-host-the-2027-edition-of-the-newspa…</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-eclipse-2027-nasa" data-topic="calendrier" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Annular Solar Eclipse of 2027 Feb 06</h3><a class="src-anchor" href="#s-eclipse-2027-nasa" data-copy-link aria-label="Lien vers la source eclipse-2027-nasa" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA Goddard (Fred Espenak) · <span>non daté</span> · <span class="src-id">s-eclipse-2027-nasa</span></p>
+<p class="src-quote">Éclipse annulaire du 6 février 2027, maximum à 15 h 59 min 35 s TU ; vue partielle du Sénégal (heures par ville dans la page Escale).</p>
+<p class="src-foot"><a class="src-url" href="https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Feb06Apath.html" rel="noopener">eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Feb06Apath.html</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-worldspaceweek" data-topic="calendrier" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">World Space Week</h3><a class="src-anchor" href="#s-worldspaceweek" data-copy-link aria-label="Lien vers la source worldspaceweek" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">World Space Week Association · <span>non daté</span> · <span class="src-id">s-worldspaceweek</span></p>
+<p class="src-quote">La Semaine mondiale de l’espace, déclarée par les Nations unies, a lieu du 4 au 10 octobre chaque année.</p>
+<p class="src-note">La page des Nations unies (UNOOSA) renvoyait une erreur 404 le 4 décembre 2026 ; la page ouverte ne dit pas quelle résolution a déclaré la semaine.</p>
+<p class="src-foot"><a class="src-url" href="https://www.worldspaceweek.org/" rel="noopener">worldspaceweek.org</a><span class="src-state" data-state="opened">Ouverte le 4 décembre 2026</span></p>
+</article>
+</div>
+</details>
+</section>
+<div class="gl-empty src-empty" data-src-empty hidden><h3>Aucune source ne correspond</h3><p>Essaie un autre mot, ou retire les filtres.</p><button class="btn btn-line btn-sm" type="button" data-src-reset>Retirer les filtres</button></div>
+</div>
+</div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="gl-footer-in">
+    <nav class="gl-footer-nav" aria-label="Pied de page">
+      <a href="./a-propos.html">À propos</a>
+      <a href="./methode.html">Méthode</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./donnees.html">Données ouvertes</a>
+      <a href="./a-propos.html#contact">Indépendance</a>
+      <a href="./a-propos.html#hors-ligne">Télécharger le site</a>
+    </nav>
+    <p class="gl-footer-date">Contenu à jour au <time datetime="2026-12-04">04/12/2026</time></p>
+    <p class="gl-footer-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p>
+  </div>
+</footer>
+
+<div class="toast-zone" aria-live="polite"></div>
+<script src="./assets/js/ui/migrate.js"></script>
+<script src="./assets/js/ui/progress.js"></script>
+<script src="./assets/js/core/spring.js"></script>
+<script src="./assets/js/core/statechart.js"></script>
+<script src="./assets/js/ui/shell/profile.js"></script>
+<script src="./assets/js/ui/shell/motion.js"></script>
+<script src="./assets/js/ui/shell/keys.js"></script>
+<script src="./assets/js/ui/shell/commands.js"></script>
+<script src="./assets/js/ui/shell/toast.js"></script>
+<script src="./assets/js/ui/shell/undo.js"></script>
+<script src="./assets/js/ui/shell/flip.js"></script>
+<script src="./assets/js/ui/shell/peek.js"></script>
+<script src="./assets/js/ui/shell/contextmenu.js"></script>
+<script src="./assets/js/ui/shell/inspector.js"></script>
+<script src="./assets/js/ui/shell/marks.js"></script>
+<script src="./assets/js/ui/shell/openmission.js"></script>
+<script src="./assets/js/ui/shell/shell.js"></script>
+<script src="./assets/js/ui/site.js"></script>
+<script src="./assets/js/ui/palette.js"></script>
+<script src="./assets/data/sources.js"></script>
+<script src="./assets/js/pages/sources.js"></script>
+</body>
+</html>

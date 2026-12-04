@@ -1,0 +1,124 @@
+/* GaindéLab v6 — the défi loop (pari, essai, compare, pourquoi, chez nous). "Relevé de terrain": light, ink lines,
+   the learner's bet in pencil grey, reality in ink, the action colour is laterite. */
+
+.df { --frame-h: calc(100vh - var(--header-h) - 150px); max-width: 1240px; margin: 0 auto; padding: 18px 24px 40px; }
+.df-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 28px; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
+.df-where { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--ink-3); }
+.df-where a { color: var(--ink-2); font-family: var(--f-data); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+.df-where a:hover { color: var(--blue); border-color: var(--blue); }
+.df-title { font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -.025em; }
+.df-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+.df-steps button { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-3); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.df-steps b { display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--line-2); border-radius: 50%; font: 500 11.5px/1 var(--f-data); }
+.df-steps button.done { color: var(--ink-2); }
+.df-steps button.done b { background: var(--ink); border-color: var(--ink); color: var(--on-accent); }
+.df-steps button[aria-current="step"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--laterite); }
+.df-steps button[aria-current="step"] b { border-color: var(--laterite); color: var(--laterite); background: var(--sheet); }
+.df-steps button:disabled { cursor: default; opacity: .55; }
+.df-body { padding-top: 22px; }
+.df-body [tabindex="-1"]:focus { outline: none; }
+
+/* 1 bet / 4 why: big readable choices */
+.df-pari, .df-why { max-width: 880px; }
+.df-accroche { font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
+.df-q { margin: 18px 0 14px; font-size: clamp(21px, 2vw, 27px); font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+.df-opts { display: grid; gap: 8px; }
+.df-opts button { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 16px; border: 1.5px solid var(--line-2); border-radius: var(--r); background: var(--sheet); color: var(--ink); font-size: 16.5px; line-height: 1.35; text-align: left; }
+.df-opts button:hover:not(:disabled) { border-color: var(--ink); }
+.df-opts kbd { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line-2); border-radius: var(--r-sm); font: 500 13px/1 var(--f-data); color: var(--ink-3); background: var(--bg); }
+.df-opts button[aria-pressed="true"] { border-color: var(--laterite); background: var(--laterite-tint); }
+.df-opts button[aria-pressed="true"] kbd { background: var(--laterite); border-color: var(--laterite); color: var(--on-accent); }
+.df-opts .df-idk { justify-content: center; min-height: 44px; border-style: dashed; color: var(--ink-2); font-size: 15px; }
+.df-opts button.no { border-color: var(--line); color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--laterite); }
+.df-opts-why button[aria-pressed="true"] { border-color: var(--green); background: var(--green-tint); }
+.df-opts-why button[aria-pressed="true"] kbd { background: var(--green); border-color: var(--green); }
+.df-note { margin-top: 12px; font-size: 14px; color: var(--ink-3); }
+.df-fb { min-height: 1.5em; margin-top: 12px; font-size: 15.5px; line-height: 1.5; color: var(--t-ko); max-width: 70ch; }
+.df-expl { margin-top: 6px; padding: 16px 18px; border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--sheet); }
+.df-expl > p:first-child { font-size: 17px; line-height: 1.55; max-width: 70ch; }
+.df-actions { margin-top: 16px; }
+
+/* 2 try: the simulation takes the room */
+.df[data-step="2"] { max-width: none; padding-bottom: 12px; }
+.df[data-step="2"] .df-head { max-width: 1240px; margin: 0 auto; }
+.df-essai-bar { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; max-width: 1240px; margin: 0 auto 12px; }
+.df-essai-bar p { flex: 1 1 360px; font-size: 16.5px; line-height: 1.45; }
+.df-state { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-3); }
+.df-state svg { width: 16px; height: 16px; }
+.df-state.ok { color: var(--green-2); font-weight: 600; }
+.df-frame { display: block; width: 100%; height: max(560px, var(--frame-h)); border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--bg); }
+
+/* 3 compare: pencil vs ink */
+.df-compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--sheet); }
+.df-c { padding: 16px 18px 18px; border-left: 1px solid var(--line-2); }
+.df-c:first-child { border-left: 0; }
+.df-c h2 { font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); margin-bottom: 8px; }
+.df-c p { font-size: 16.5px; line-height: 1.55; }
+.df-c-mine p { font-style: italic; color: var(--ink-3); }
+.df-c-real p b { font-family: var(--f-data); font-weight: 500; color: var(--ink); }
+.df-c-verdict h2 { color: var(--laterite); font-size: 16px; }
+.df-compare .df-actions { grid-column: 1 / -1; margin: 0; padding: 14px 18px; border-top: 1px solid var(--line-2); }
+
+/* 5 home: what it changes here */
+.df-home { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px 32px; }
+.df-home-txt { font-size: 19px; line-height: 1.55; max-width: 60ch; }
+.df-links { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 2px; }
+.df-links a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; font-weight: 600; color: var(--blue); text-underline-offset: 4px; }
+.df-links svg { width: 15px; height: 15px; }
+.df-home-side { display: grid; gap: 8px; align-content: start; }
+.df-side-a { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--sheet); color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.df-side-a svg { width: 20px; height: 20px; color: var(--ink); margin-top: 1px; }
+.df-side-a b { display: block; color: var(--ink); font-size: 15.5px; }
+.df-side-a:hover { border-color: var(--ink); }
+.df-next { border-color: var(--laterite); }
+.df-next svg { color: var(--laterite); }
+.df-src { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); padding-top: 12px; border-top: 1px solid var(--line); }
+.df-src a { color: var(--ink-2); }
+.df-again { grid-column: 1 / -1; font-size: 14px; color: var(--ink-3); }
+.link-btn { border: 0; background: none; padding: 0; margin-right: 8px; color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* list of défis (defi.html without id) */
+.df-list { max-width: 1000px; margin: 0 auto; padding: 28px 24px 40px; }
+.df-lead { margin: 10px 0 18px; font-size: 17px; color: var(--ink-2); max-width: 62ch; }
+.df-list section { padding: 14px 0; border-top: 1px solid var(--line-2); }
+.df-list h2 { font-size: 15px; font-family: var(--f-data); font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-bottom: 6px; }
+.df-list ul { list-style: none; margin: 0; padding: 0; }
+.df-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.df-list li a { display: grid; padding: 8px 0; text-decoration: none; color: var(--ink); }
+.df-list li a b { font-size: 17px; font-weight: 600; }
+.df-list li a span { font-size: 14px; color: var(--ink-3); }
+.df-list li a:hover b { color: var(--blue); text-decoration: underline; }
+.df-list em { font-style: normal; font-size: 13px; color: var(--ink-2); border-bottom: 2px solid var(--ink); }
+.df-list .st-crayon em { border-bottom-style: dashed; border-color: var(--ink-3); }
+.df-list .st-couleur em { border-color: var(--green); }
+
+@media (max-width: 1020px) {
+  .df-head { grid-template-columns: 1fr; }
+  .df-steps { overflow-x: auto; scrollbar-width: none; }
+  .df-compare { grid-template-columns: 1fr; }
+  .df-c { border-left: 0; border-top: 1px solid var(--line-2); }
+  .df-c:first-child { border-top: 0; }
+  .df-home { grid-template-columns: 1fr; }
+  .df-frame { height: 78vh; min-height: 520px; }
+}
+@media (max-width: 560px) {
+  .df { padding: 12px 14px 32px; }
+  .df-steps button { padding: 0 6px; font-size: 13px; gap: 5px; }
+  .df-steps button:not([aria-current="step"]) { font-size: 0; gap: 0; }
+  .df-accroche { font-size: 16.5px; }
+  .df-opts button { font-size: 15.5px; padding: 10px 12px; }
+}
+
+/* v7 (lot H) — the list of challenges as a floor plan: altitude column on the left, rows on the right. */
+.df-list { max-width: 1040px; padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 40px) 64px; }
+.df-list > h1, .df-list > h2:first-child { font-family: var(--f-serif); font-weight: 400; letter-spacing: -0.015em; }
+.df-lead { font-family: var(--f-serif); font-size: var(--t-story); line-height: var(--lh-story); color: var(--ink-2); max-width: 36em; }
+@media (min-width: 900px) {
+  .df-list section { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top-color: var(--line); }
+  .df-list section h2 { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+}
+.df-list li { border-bottom: 1px solid var(--line); }
+.df-list li:last-child { border-bottom: 0; }
+.df-list li a { flex: 1; padding: 10px 8px; margin: 0 -8px; border-radius: var(--r-sm); transition: background var(--dur-2) var(--ease-standard); }
+.df-list li a:hover { background: var(--surface-2); }
+.df-list li a:hover b { color: var(--ink); text-decoration: none; }

@@ -1,0 +1,67 @@
+/* GaindéLab v7 — « La vie de GaindéSat-1A » (agent G2).
+ * « Courbe »: light field-survey sheet, the chart is a technical drawing (thin grid, dimension lines with arrows and values).
+ * « En orbite »: the shared GLScene (night) over the sheet, or a to-scale flat drawing. Ink = data, --mine = the cursor
+ * (the object the student moves), --ko = the student's bet (always dashed). Common parts: sims-signal.css (.ins-*). */
+
+.v1-scene { display: flex; flex-direction: column; gap: 8px; padding: 12px 20px 12px; background: var(--surface); color: var(--ink); }
+.v1-strip { margin: 0; flex: none; font-size: var(--t-small); line-height: var(--lh-small); color: var(--ink-2); }
+.v1-strip b { color: var(--ko); font-weight: 600; }
+.v1-strip[hidden] { display: none; }
+.v1-chart { position: relative; flex: 1 1 auto; min-height: 240px; }
+.v1-svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; user-select: none; }
+.v1-slider { flex: none; }
+.v1-slider[hidden] { display: none; }
+.v1-slider .ins-ctrl-head output { font-family: var(--f-mono); font-size: 14px; }
+.range-bet { --c: var(--ko); }
+.v1-btn { white-space: normal; text-align: left; line-height: 20px; }
+.v1-btn:disabled { background: var(--surface-2); color: var(--ink-3); cursor: not-allowed; }
+[data-verdict] { margin-bottom: 10px; }
+
+/* chart strokes and labels */
+.v1-grid { stroke: var(--line-strong); stroke-width: 1; }
+.v1-grid-minor { stroke: var(--line); }
+.v1-axis { stroke: var(--ink-2); stroke-width: 1.2; }
+.v1-lab { font-family: var(--f-sans); font-size: 12px; fill: var(--ink-3); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.v1-mono { font-family: var(--f-mono); }
+.v1-lab-ink { fill: var(--ink); }
+.v1-lab-big { font-size: 15px; fill: var(--ink-2); }
+.v1-lab-bet { fill: var(--ko); font-weight: 600; }
+.v1-curve { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.v1-rate { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linejoin: round; }
+.v1-thresh { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 5 4; }
+.v1-tick-tle { stroke: var(--ink-3); stroke-width: 1; }
+.v1-ref { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 4; }
+.v1-pt-start, .v1-pt-end { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.v1-cursor { stroke: var(--mine); stroke-width: 1.5; }
+.v1-handle { fill: var(--surface); stroke: var(--mine); stroke-width: 2.5; }
+.v1-cote { stroke: var(--ink-2); stroke-width: 1; }
+.v1-cote-ext { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 2; }
+.v1-arrhead { fill: var(--ink-2); }
+.v1-arrhead-bet { fill: var(--ko); }
+.v1-cote-bet { stroke: var(--ko); }
+.v1-bet-line { stroke: var(--ko); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.v1-bet-curve { fill: none; stroke: var(--ko); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.v1-bet-dot { fill: var(--surface); stroke: var(--ko); stroke-width: 2.5; }
+
+/* « En orbite »: covers the chart, the sliders stay usable below */
+.v1-globe { position: absolute; z-index: 1; left: 0; right: 0; top: 0; bottom: var(--v1-ctrl-h, 100px); background: var(--night); overflow: hidden; }
+.v1-globe[hidden] { display: none; }
+.v1-globe-note { position: absolute; z-index: 2; left: 16px; top: 12px; max-width: 56ch; margin: 0; padding: 8px 10px; background: var(--night-2); border: 1px solid var(--night-line); border-radius: var(--r); color: var(--n-text); font-size: var(--t-small); line-height: var(--lh-small); pointer-events: none; }
+.v1-globe-note[hidden] { display: none; }
+.v1-flat { width: 100%; height: 100%; display: block; }
+.v1f-earth { fill: #1E3A4A; stroke: var(--n-text-2); stroke-width: 1; }
+.v1f-karman { fill: none; stroke: var(--n-text-2); stroke-width: 1; stroke-dasharray: 1 3; }
+.v1f-first { fill: none; stroke: var(--n-real); stroke-width: 1.2; stroke-dasharray: 5 4; opacity: .7; }
+.v1f-now { fill: none; stroke: var(--n-real); stroke-width: 2; }
+.v1f-box { fill: var(--night-2); stroke: var(--night-line); }
+.v1f-grid { stroke: var(--night-line); stroke-width: 1; }
+.v1f-ground { stroke: var(--n-text-2); stroke-width: 1.2; }
+.v1f-lab { fill: var(--n-text-2); font: 400 11px var(--f-mono); }
+
+@media (max-width: 1023px) {
+  .v1-scene { padding: 8px 12px 72px; gap: 6px; }
+  .v1-chart { min-height: 200px; }
+  .v1-globe { bottom: calc(var(--v1-ctrl-h, 100px) + 64px); }
+  .v1-globe-note { left: 12px; right: 12px; font-size: 12px; line-height: 16px; }
+  .v1-app .gl-crumb, .v1-app [data-sim-prev], .v1-app [data-sim-next], .v1-app .gl-toolbar .gl-tool-sep { display: none; }
+}

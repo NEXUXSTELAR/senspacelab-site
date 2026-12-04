@@ -1,0 +1,159 @@
+/* GaindéLab v7 — missions-scenes.css : the mission scenes (GLMissionScenes). Lot E, agent E3.
+   A scene is a document: the 3D frame is night (radius 0), the panel stays light and dense (tool = Plex Sans).
+   Status is written in words ; the verdict carries its word, colour only doubles it. */
+
+.ms-host { container-type: inline-size; container-name: ms; min-width: 0; }
+.ms { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.ms[data-density="card"] { grid-template-columns: minmax(0, 1fr); }
+@container ms (max-width: 860px) { .ms { grid-template-columns: minmax(0, 1fr); } }
+
+.ms-stage-wrap { position: relative; min-height: 460px; background: var(--night); }
+.ms[data-density="card"] .ms-stage-wrap { min-height: 240px; }
+@container ms (max-width: 860px) { .ms-stage-wrap { min-height: 300px; } }
+.ms-stage { position: absolute; inset: 0; }
+.ms .ms-legend { margin: 0; font: 12px/16px var(--f-mono); color: var(--ink-3); }   /* pass S: in the « Données » section, no longer on the stage */
+.ms-no3d { position: absolute; inset: auto 16px 40px 16px; margin: 0; color: var(--n-text-2); font-size: 13px; }
+
+.ms-panel { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; border-left: 1px solid var(--line); }
+.ms[data-density="card"] .ms-panel { border-left: 0; border-top: 1px solid var(--line); padding: 12px 16px 16px; gap: 10px; }
+@container ms (max-width: 860px) { .ms-panel { border-left: 0; border-top: 1px solid var(--line); } }
+.ms-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ms-title { margin: 0; font: 600 var(--t-panel, 15px/20px) var(--f-sans); color: var(--ink); }
+.ms-hyp, .ms-sub, .ms-ref, .ms-note { margin: 0; font: 13px/18px var(--f-sans); color: var(--ink-2); }
+.ms-sub, .ms-note { color: var(--ink-3); }
+
+.ms-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; }
+.ms-ctl-label { font: 500 13px/18px var(--f-sans); color: var(--ink-3); }
+.ms-seg { flex-wrap: wrap; justify-self: start; }
+.ms-seg button { font-variant-numeric: tabular-nums; min-width: 36px; }
+
+.ms-out { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ms-out > div { padding: 10px 0; }
+.ms-out > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.ms-out dt { font: 500 13px/18px var(--f-sans); color: var(--ink-3); }
+.ms-out dd { margin: 2px 0 0; }
+.ms-big { font: 500 26px/32px var(--f-mono); font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; }
+.ms[data-density="card"] .ms-big { font-size: 22px; line-height: 28px; }
+.ms[data-busy] .ms-big { color: var(--ink-3); }
+
+.ms .ms-verdict { display: block; height: auto; margin: 0; padding: 0; border: 0; background: none; white-space: normal; font: 500 13px/18px var(--f-sans); }   /* not the chip of missions-sheet.css */
+.ms .ms-verdict::before { content: none; }
+.ms-verdict[data-verdict="ok"] { color: var(--ok); }
+.ms-verdict[data-verdict="ko"] { color: var(--ko); }
+
+.ms-strip { position: relative; }
+.ms-strip-svg { display: block; width: 100%; height: 56px; }
+.ms[data-density="card"] .ms-strip-svg { height: 44px; }
+.ms-strip-svg .ms-axis { stroke: var(--line-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ms-strip-svg .ms-tick { fill: var(--imagined); }
+.ms-strip-svg .ms-gap { fill: none; stroke: var(--mine); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ms-strip-svg .ms-night { fill: var(--surface-2); }
+.ms-strip-axis { display: flex; justify-content: space-between; font: 12px/16px var(--f-mono); color: var(--ink-3); }
+
+.ms-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ms-answer { margin: 4px 0 0; font: 400 19px/28px var(--f-serif); color: var(--ink-2); padding-top: 12px; border-top: 1px solid var(--line); transition: color var(--dur-4, 240ms) var(--ease-standard, ease); }
+.ms-answer.is-final { color: var(--ink); }
+.ms[data-density="card"] .ms-answer { font-size: 17px; line-height: 25px; }
+
+.ms-method { font: 13px/19px var(--f-sans); color: var(--ink-2); }
+.ms-method summary { cursor: pointer; font-weight: 500; color: var(--accent); }
+.ms-method p { margin: 8px 0 0; }
+.ms-method code { font: 12px/18px var(--f-mono); }
+
+/* comparison bars of « Le trou de la nuit » */
+.ms-bars { display: grid; gap: 6px; }
+.ms-bar-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 96px; gap: 8px; align-items: center; font: 12px/16px var(--f-sans); color: var(--ink-2); }
+.ms-bar-row.is-sel { color: var(--ink); font-weight: 600; }
+.ms-bar-track { position: relative; height: 12px; background: var(--surface-2); }
+.ms-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--line-strong); }
+.ms-bar-row.is-sel .ms-bar { background: var(--imagined); }
+.ms-bar-mean { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
+.ms-limit-line, .ms-goal-line { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1px dashed var(--ko); }
+.ms-goal-line { border-left: 1px dotted var(--ok); }
+.ms-bar-val { font: 12px/16px var(--f-mono); font-variant-numeric: tabular-nums; color: var(--ink-3); white-space: nowrap; }
+.ms-bars-scale { position: relative; height: 16px; }
+.ms-bars-scale span { position: absolute; top: 0; transform: translateX(-50%); font: 11px/16px var(--f-sans); white-space: nowrap; }
+.ms-bars-scale .ms-limit { color: var(--ko); }
+.ms-bars-scale .ms-goal { color: var(--ok); }
+.ms-bars-key { margin: 2px 0 0; font: 12px/16px var(--f-sans); color: var(--ink-3); }
+
+/* NDOX-NET architecture */
+.ms-arch-wrap { overflow: hidden; }
+.ms-arch-canvas { position: absolute; inset: 0; outline: none; cursor: grab; touch-action: none; }
+.ms-arch-canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--n-accent); }
+.ms-arch-svg { width: 100%; height: 100%; display: block; }
+.ms-arch-svg .ms-t { font: 15px var(--f-mono); fill: var(--n-text-2); }
+.ms-arch-svg .ms-t-group { font: 500 16px var(--f-sans); fill: var(--n-text); }
+.ms-arch-svg .ms-t-small { font: 12px var(--f-mono); fill: var(--n-text-2); }
+.ms-arch-svg .ms-t-val { font: 500 13px var(--f-mono); fill: var(--n-mine); }
+.ms-arch-svg .ms-plane { fill: none; stroke: var(--n-imagined); stroke-width: 1.5; stroke-dasharray: 1.5 4; stroke-linecap: round; opacity: .9; }
+.ms-arch-svg .ms-sat rect { fill: var(--night-2); stroke: var(--n-text); stroke-width: 1.5; }
+.ms-arch-svg .ms-sat line { stroke: var(--n-text-2); stroke-width: 1.5; }
+.ms-arch-svg .ms-ground { fill: #10151F; stroke: var(--night-line); }
+.ms-arch-svg .ms-grid { stroke: var(--night-line); stroke-width: 1; }
+.ms-arch-svg .ms-river { fill: none; stroke: #4F7FA8; stroke-width: 3; stroke-linejoin: round; opacity: .8; }
+.ms-arch-svg .ms-st, .ms-arch-svg .ms-st-ico { fill: var(--night); stroke: var(--n-text); stroke-width: 1.5; }
+.ms-arch-svg .ms-ctl { fill: var(--n-text); }
+.ms-arch-svg .ms-sensor-ico { fill: var(--night); stroke: var(--n-real); stroke-width: 2; }
+.ms-arch-svg .ms-sensor { fill: var(--n-real); }
+.ms-arch-svg .ms-flow { fill: none; stroke-width: 1.5; stroke-dasharray: 6 6; animation: ms-flow 1.6s linear infinite; }
+.ms-arch-svg .ms-flow.k-up { stroke: var(--n-real); }
+.ms-arch-svg .ms-flow.k-down { stroke: var(--n-imagined); opacity: .7; }
+.ms-arch-svg .ms-flow.k-ground { stroke: var(--n-text-2); stroke-dasharray: none; animation: none; }
+.ms-arch-svg .ms-flow.is-faint { opacity: .35; }
+@keyframes ms-flow { to { stroke-dashoffset: -24; } }
+html[data-motion="reduced"] .ms-arch-svg .ms-flow, html.static .ms-arch-svg .ms-flow { animation: none; }
+.ms-arch-svg .ms-node { cursor: pointer; }
+.ms-arch-svg .ms-node.is-sel .ms-t-group { fill: var(--n-mine); }
+.ms-arch-svg .ms-detail, .ms-arch-svg .ms-values, .ms-arch-svg .ms-t-detail { opacity: 0; transition: opacity var(--dur-3, 180ms) var(--ease-standard, ease); }
+.ms[data-zoom="detail"] .ms-detail, .ms[data-zoom="values"] .ms-detail, .ms[data-zoom="detail"] .ms-t-detail, .ms[data-zoom="values"] .ms-t-detail, .ms[data-zoom="values"] .ms-values { opacity: 1; }
+.ms-arch-tools { position: absolute; right: 8px; bottom: 8px; z-index: 4; display: flex; align-items: center; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r, 8px); }
+.ms-arch-tools .gl-icon-btn { width: 32px; height: 32px; font: 500 18px/1 var(--f-sans); }
+.ms-arch-tools .btn { color: var(--ink); background: var(--surface); }
+.ms-zoom-label { min-width: 48px; text-align: center; font: 12px/16px var(--f-mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ms-arch-nodes { display: flex; flex-wrap: wrap; gap: 6px; }
+.ms-node-btn { appearance: none; font: 13px/18px var(--f-sans); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm, 4px); padding: 4px 8px; cursor: pointer; text-align: left; }
+.ms-node-btn:hover { background: var(--surface-2); }
+.ms-node-btn[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); background: var(--surface-2); }
+.ms-node-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ms-arch-insp h4 { margin: 0 0 4px; font: 600 14px/20px var(--f-sans); }
+.ms-arch-insp p { margin: 0 0 6px; font: 13px/19px var(--f-sans); color: var(--ink-2); }
+.ms-arch-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font: 12px/16px var(--f-sans); color: var(--ink-3); }
+.ms-arch-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px dashed var(--ink-3); }
+.ms-arch-legend i.k-up { border-top-color: #00798C; }
+.ms-arch-legend i.k-down { border-top: 2px dotted var(--imagined); }
+.ms-arch-legend i.k-ground { border-top-style: solid; }
+
+.ms-empty { margin: 0; padding: 16px; color: var(--ink-3); font-size: 13px; }
+
+/* ---------------------------------------------------------------- pass S, rule 3 « la 3D respire » (agent S4b)
+   Globe of the Salle des missions (js/missions/globe.js): the legend is a panel beside or under the scene, never on the
+   Earth. The scene frame shrinks while it is open, the engine reframes the whole Earth in what is left. */
+.mx-gl-btn { position: absolute; z-index: 5; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 8px; appearance: none; border: 1px solid var(--night-line); border-radius: var(--r, 8px); background: rgb(10 13 20 / .62); color: var(--n-text); font: 500 13px/1 var(--f-sans); cursor: pointer; transition: background-color var(--dur-2, 120ms) var(--ease-standard, ease), border-color var(--dur-2, 120ms) var(--ease-standard, ease); }
+.mx-gl-btn:hover, .mx-gl-btn[aria-expanded="true"] { background: var(--night-2); border-color: var(--n-text-2); }
+.mx-gl-btn:focus-visible { outline: 2px solid var(--n-accent); outline-offset: 2px; }
+.mx-gl-i, .ms-i { display: inline-grid; place-items: center; width: 16px; height: 16px; border: 1.2px solid currentColor; border-radius: 50%; font: 600 12px/1 var(--f-serif); color: var(--n-text-2); }
+.mx-gl-panel { position: absolute; z-index: 4; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 14px 16px 16px; background: var(--night); color: var(--n-text); font-size: 12px; line-height: 17px; }
+.mx-gl-panel[hidden] { display: none; }
+.mx-gl-panel .mx-gl-title:first-child { margin-top: 0; }
+[data-gl-layout="side"] > .mx-gl-panel { top: 0; right: 0; bottom: 0; width: 300px; border-left: 1px solid var(--night-line); padding-top: 54px; }
+[data-gl-layout="under"] > .mx-gl-panel { left: 0; right: 0; bottom: 0; height: 44%; border-top: 1px solid var(--night-line); }
+[data-gl-open="1"][data-gl-layout="side"] > .mx-globe-scene { right: 300px; }
+[data-gl-open="1"][data-gl-layout="under"] > .mx-globe-scene { bottom: 44%; }
+[data-gl-open="1"][data-gl-layout="side"] > .mx-gl-btn { right: 12px; }
+
+/* Mission scenes: one short pill on the stage (status + name), the rest in a foldable « Données » section of the panel. */
+.ms-pill { position: absolute; z-index: 4; left: 12px; top: 12px; max-width: calc(100% - 24px); display: inline-flex; align-items: center; gap: 8px; padding: 3px 8px 3px 4px; border-radius: var(--r, 8px); background: rgb(10 13 20 / .62); color: var(--n-text); font: 500 12px/18px var(--f-sans); pointer-events: none; }
+.ms-pill b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ms-pill .status { flex: none; font-size: 12px; line-height: 16px; padding: 0 6px; }
+.ms-data { border-top: 1px solid var(--line); margin-top: 2px; }
+.ms-data-btn { appearance: none; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 6px 2px; border: 0; background: none; color: var(--ink); font: 600 13px/18px var(--f-sans); text-align: left; cursor: pointer; border-radius: var(--r-sm, 4px); }
+.ms-data-btn::after { content: ''; flex: none; width: 7px; height: 7px; margin: 0 4px 3px auto; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(45deg); transition: transform var(--dur-3, 180ms) var(--ease-standard, ease); }
+.ms-data-btn[aria-expanded="true"]::after { transform: translateY(3px) rotate(-135deg); }
+.ms-data-btn:hover { background: var(--surface-2); }
+.ms-data-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ms-data-btn .ms-i { color: var(--ink-3); }
+.ms-data-meta { font: 12px/16px var(--f-mono); color: var(--ink-3); font-weight: 400; }
+.ms-data-body { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 6px; }
+.ms-data-body[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .ms-data-btn::after { transition: none; } }

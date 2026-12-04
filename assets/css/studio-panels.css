@@ -1,0 +1,175 @@
+/* GaindéLab v7 — panels and analyses of the Atelier (lot F3): chronologie, console, Journal de bord, revue A4,
+ * variants side by side, sweep. Tokens of tokens.css only; tool in sans-serif, numbers in Plex Mono (DESIGN.md §2). */
+
+/* ------------------------------------------------------------ common */
+.sp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sp-note { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.sp-empty { padding: 12px; font-size: 13px; line-height: 18px; color: var(--ink-3); list-style: none; }
+.sp-bar { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 5px 8px; border-bottom: 1px solid var(--line); background: var(--surface); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; position: relative; }
+.sp-bar::-webkit-scrollbar { display: none; }
+.sp-bar > * { flex: none; }
+.sp-bar .gl-spacer { flex: 1 1 auto; }
+.sp-bar .gl-select { height: 28px; font-family: var(--f-mono); font-size: 12px; }
+.sp-lbl { display: inline-flex; }
+.sp-count { font: 12px/16px var(--f-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.sp-small { font-size: 12px; color: var(--ink-3); }
+
+/* ------------------------------------------------------------ chronologie */
+.sp-chrono { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--surface); }
+.sp-play { gap: 6px; min-width: 116px; justify-content: center; }
+.sp-play svg { width: 14px; height: 14px; }
+.sp-phase { font: 500 12px/16px var(--f-sans); padding: 3px 8px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); color: var(--ink-2); }
+.sp-phase[data-phase="nominal"] { color: var(--ok); border-color: currentColor; }
+.sp-phase[data-phase="safe"] { color: var(--ko); border-color: currentColor; }
+.sp-phase[data-phase="deploy"] { color: var(--warn); border-color: currentColor; border-style: dashed; }
+.sp-phase[data-phase="eclipse"] { color: var(--ink); border-color: var(--ink-3); }
+.sp-clock { font: 12px/16px var(--f-mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sp-override { padding: 4px 10px; border-bottom: 1px solid var(--line); }
+.sp-override .link { font-size: 13px; border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.sp-tracks { flex: 1 1 0; min-height: 0; overflow: hidden; display: grid; grid-template-columns: 188px 1fr; grid-template-rows: minmax(0, 1fr); }
+.sp-labels { min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 0 0 14px; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.sp-labels li { height: var(--th, 20px); display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 8px; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 14px; min-width: 0; overflow: hidden; }
+.sp-labels li:last-child { border-bottom: 0; }
+.sp-tl { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-tv { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sp-plot { position: relative; min-width: 0; }
+.sp-plot canvas { position: absolute; inset: 0; display: block; cursor: col-resize; touch-action: none; }
+.sp-plot canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sp-fault-menu { position: fixed; z-index: 320; min-width: 260px; display: flex; flex-direction: column; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-float); }
+.sp-fault-menu button { text-align: left; border: 0; background: transparent; padding: 6px 10px; border-radius: var(--r-sm); font-size: 13px; color: var(--ink); }
+.sp-fault-menu button:hover, .sp-fault-menu button:focus-visible { background: var(--surface-2); outline: none; }
+.sp-fault-menu .gl-menu-label { padding: 4px 10px; font-size: 12px; color: var(--ink-3); }
+.sp-fault-menu .gl-menu-sep { height: 1px; margin: 4px 0; background: var(--line); }
+
+/* compact: the bottom panel of the Atelier is 124 px high (160 minus its tabs) */
+.sp-chrono.is-compact .sp-bar { min-height: 34px; padding: 3px 8px; gap: 6px; }
+.sp-chrono.is-compact .sp-bar .btn-sm, .sp-chrono.is-compact .sp-bar .gl-select { height: 26px; min-height: 26px; }
+.sp-chrono.is-compact .gl-seg > button { height: 22px; }
+.sp-chrono.is-compact .sp-labels li { font-size: 10.5px; line-height: 11px; }
+.sp-chrono.is-compact .sp-tv { font-size: 10px; }
+.sp-chrono.is-compact .sp-tv .gl-mark { display: none; }
+
+/* ------------------------------------------------------------ console */
+.sp-console { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--surface); }
+.sp-search .gl-input { height: 28px; width: 180px; }
+.sp-events { list-style: none; margin: 0; padding: 2px 0; flex: 1 1 auto; min-height: 40px; overflow-y: auto; font: 12px/18px var(--f-mono); }
+.sp-ev { display: grid; grid-template-columns: 136px 1fr; gap: 8px; width: 100%; text-align: left; border: 0; background: transparent; padding: 1px 10px; color: var(--ink-2); font: inherit; cursor: pointer; }
+.sp-ev:hover { background: var(--surface-2); color: var(--ink); }
+.sp-ev:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sp-ev.is-now { color: var(--ink); background: var(--tint-soft); }
+.sp-ev-t { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.sp-ev[data-type="fault"] .sp-ev-m, .sp-ev[data-type="safe-in"] .sp-ev-m, .sp-ev[data-type="battery-empty"] .sp-ev-m { color: var(--ko); }
+.sp-ev[data-type="memory-full"] .sp-ev-m { color: var(--warn); }
+.sp-out { max-height: 96px; overflow-y: auto; border-top: 1px solid var(--line); }
+.sp-out:empty { display: none; }
+.sp-out-line { margin: 0; padding: 2px 10px; font: 12px/17px var(--f-mono); color: var(--ink-2); white-space: pre-wrap; }
+.sp-out-line.is-error { color: var(--ko); }
+.sp-cmd { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-top: 1px solid var(--line); }
+.sp-cmd[hidden] { display: none; }
+.sp-prompt { font: 500 13px/1 var(--f-mono); color: var(--mine); }
+.sp-cmd-input { flex: 1; font-family: var(--f-mono); font-size: 12.5px; }
+.sp-guide-note { padding: 6px 10px; border-top: 1px solid var(--line); }
+.sp-guide-note[hidden] { display: none; }
+
+/* ------------------------------------------------------------ Journal de bord */
+.sp-journal { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--surface); }
+.sp-journal-head { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.sp-journal-head .sp-note { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-journal-body { flex: 1 1 auto; overflow-y: auto; padding: 8px 12px 12px; }
+.sp-lb-day h3 { margin: 6px 0 4px; font: 600 13px/18px var(--f-sans); color: var(--ink); }
+.sp-lb-day ol { list-style: none; margin: 0 0 8px; padding: 0; }
+.sp-lb-line { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 2px 6px; border-radius: var(--r-sm); font: 15px/23px var(--f-serif); color: var(--ink-2); cursor: pointer; }
+.sp-lb-line:hover { background: var(--surface-2); color: var(--ink); }
+.sp-lb-line:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sp-lb-line.is-now { color: var(--ink); background: var(--tint-soft); }
+.sp-lb-line[data-kind="fault"], .sp-lb-line[data-kind="safe"] { color: var(--ink); }
+.sp-lb-end { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font: 15px/23px var(--f-serif); color: var(--ink); }
+
+/* ------------------------------------------------------------ dialogs of the analyses */
+.sp-layer { padding-top: 6vh; }
+.sp-layer .sp-dialog { width: min(980px, 100%); max-height: 88vh; }
+.sp-dialog-actions { display: flex; gap: 8px; }
+.sp-h3 { margin: 16px 0 6px; font: 600 14px/20px var(--f-sans); }
+.sp-table-wrap { overflow-x: auto; }
+.sp-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 18px; }
+.sp-table th, .sp-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.sp-table thead th { font-weight: 600; color: var(--ink-2); border-bottom-color: var(--line-strong); white-space: nowrap; }
+.sp-table .num { font-family: var(--f-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-table tr[aria-current="true"] th { color: var(--mine); }
+.sp-table .is-best { font-weight: 600; color: var(--ink); }
+.sp-best { font: 500 11px/1 var(--f-sans); color: var(--ok); border: 1px solid currentColor; border-radius: var(--r-sm); padding: 1px 4px; margin-left: 4px; }
+.sp-cur { font: 500 11px/1 var(--f-sans); color: var(--mine); border: 1px solid currentColor; border-radius: var(--r-sm); padding: 1px 4px; margin-left: 4px; }
+.sp-diff { margin: 0; padding-left: 18px; font-size: 13px; line-height: 20px; }
+.sp-diff code { font: 12px var(--f-mono); background: var(--surface-2); padding: 0 4px; border-radius: var(--r-sm); }
+.sp-sweep-charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 12px 0; }
+.sp-sweep-fig { margin: 0; border: 1px solid var(--line); border-radius: var(--r); padding: 8px; }
+.sp-sweep-fig figcaption { font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
+.sp-sweep-fig svg { width: 100%; height: auto; display: block; }
+.sp-sweep .sp-bar { border: 0; padding: 0 0 8px; }
+
+/* ------------------------------------------------------------ revue de mission A4 */
+.sp-review .sp-dialog { width: min(900px, 100%); max-height: 94vh; }
+.sp-review .gl-dialog-body { background: var(--surface-2); padding: 16px; }
+.rv-doc { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.rv-page { box-sizing: border-box; width: 210mm; max-width: 100%; min-height: 297mm; padding: 16mm 16mm 22mm; background: #fff; color: var(--ink); border: 1px solid var(--line); position: relative; font: 10pt/1.45 var(--f-sans); }
+.rv-cover { padding-bottom: 8mm; margin-bottom: 6mm; border-bottom: 1.5px solid var(--ink); }
+.rv-kicker { margin: 0 0 4mm; font: 500 10pt/1.3 var(--f-sans); color: var(--ink-3); }
+.rv-title { margin: 0 0 3mm; font: 400 26pt/1.15 var(--f-serif); letter-spacing: -0.015em; }
+.rv-meta { margin: 0 0 4mm; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 10pt; color: var(--ink-2); }
+.rv-verdict { margin: 0; font: 500 12pt/1.4 var(--f-sans); }
+.rv-verdict[data-verdict="ok"] { color: var(--ok); }
+.rv-verdict[data-verdict="warn"] { color: var(--warn); }
+.rv-verdict[data-verdict="ko"] { color: var(--ko); }
+.rv-page h3 { margin: 6mm 0 2mm; font: 600 12pt/1.3 var(--f-sans); break-after: avoid; }
+.rv-page h4 { margin: 3mm 0 1mm; font: 600 10pt/1.3 var(--f-sans); }
+.rv-page p { margin: 0 0 2mm; }
+.rv-small { font-size: 9pt; color: var(--ink-2); }
+.rv-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 1mm 0 3mm; }
+.rv-table th, .rv-table td { border-bottom: 0.5pt solid var(--line-strong); padding: 1.2mm 1.5mm; text-align: left; vertical-align: top; }
+.rv-table thead th { font-weight: 600; border-bottom: 1pt solid var(--ink); }
+.rv-table .num { font-family: var(--f-mono); font-size: 8.5pt; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rv-kv th { width: 55%; font-weight: 400; color: var(--ink-2); }
+.rv-matrix tr { break-inside: avoid; }
+.rv-matrix td:first-child { white-space: nowrap; font-family: var(--f-mono); font-size: 8.5pt; }
+.rv-proof { font-family: var(--f-mono); font-size: 7.5pt; color: var(--ink-3); }
+.rv-st { font-weight: 600; white-space: nowrap; }
+.rv-st[data-st="ok"] { color: var(--ok); }
+.rv-st[data-st="warn"] { color: var(--warn); }
+.rv-st[data-st="ko"] { color: var(--ko); }
+.rv-st[data-st="na"] { color: var(--ink-3); }
+.rv-fig { margin: 2mm 0 3mm; }
+.rv-fig svg { width: 100%; height: auto; display: block; }
+.rv-fig figcaption { font-size: 8.5pt; color: var(--ink-3); margin-top: 1mm; }
+.rv-book ul { margin: 0 0 2mm; padding-left: 4mm; font: 10pt/1.45 var(--f-serif); }
+.rv-book li { margin: 0 0 0.6mm; }
+.rv-foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; gap: 6mm; font-size: 7.5pt; color: var(--ink-3); border-top: 0.5pt solid var(--line); padding-top: 2mm; }
+
+@media print {
+  @page { size: A4; margin: 14mm 16mm 14mm; }
+  html.sp-review-open body > *:not(.sp-review) { display: none !important; }
+  html.sp-review-open, html.sp-review-open body { background: #fff !important; height: auto !important; overflow: visible !important; }
+  html.sp-review-open .sp-review { position: static; display: block; padding: 0; }
+  html.sp-review-open .sp-review .gl-backdrop, html.sp-review-open .sp-review .gl-dialog-head { display: none !important; }
+  html.sp-review-open .sp-review .sp-dialog { width: auto; max-height: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; animation: none; display: block; }
+  html.sp-review-open .sp-review .gl-dialog-body { padding: 0; background: #fff; overflow: visible; }
+  html.sp-review-open .rv-doc { display: block; }
+  /* sections flow over as many sheets as needed (a 14-day logbook is long); each section starts a new sheet */
+  html.sp-review-open .rv-page { width: auto; height: auto; min-height: 0; padding: 0; border: 0; margin: 0; break-after: page; }
+  html.sp-review-open .rv-foot { position: static; margin-top: 8mm; }
+  html.sp-review-open .rv-page:last-child { break-after: auto; }
+}
+
+/* ------------------------------------------------------------ narrow screens */
+@media (max-width: 760px) {
+  .sp-tracks { grid-template-columns: 112px 1fr; }
+  .sp-labels li { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding: 0 6px; font-size: 11px; }
+  .sp-tv { font-size: 10.5px; }
+  .sp-play { min-width: 0; }
+  .sp-ev { grid-template-columns: 1fr; gap: 0; }
+  .sp-search .gl-input { width: 120px; }
+  .sp-journal-head { flex-direction: column; align-items: stretch; gap: 6px; }
+  .sp-review .gl-dialog-body { padding: 8px; }
+  .rv-page { padding: 8mm 6mm 18mm; min-height: 0; font-size: 9.5pt; }
+  .rv-title { font-size: 20pt; }
+  .rv-foot { position: static; margin-top: 6mm; flex-direction: column; gap: 1mm; }
+}

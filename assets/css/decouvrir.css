@@ -1,0 +1,86 @@
+/* GaindéLab — Découvrir : « une question, tu joues » : a guide band (question, goal, check) above a real tool of the site. */
+
+.qx { display: flex; flex-direction: column; gap: 10px; padding: 12px; height: calc(100vh - var(--header-h)); min-height: 620px; }
+.qx-guide { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 42%); gap: 16px; align-items: stretch; padding: 12px 14px 12px 20px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.qx-top { display: flex; align-items: center; gap: 16px; }
+.qx-count { flex: none; font-size: 13px; color: var(--ink-3); }
+.qx-count span { color: var(--ink); font-weight: 600; }
+.qx-dots { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.qx-dots button { width: 28px; height: 28px; border: 1px solid var(--line-2); border-radius: 50%; background: var(--sheet); font: 500 12px/1 var(--f-data); color: var(--ink-3); }
+.qx-dots button:hover { border-color: var(--blue); color: var(--ink); }
+.qx-dots button.got { background: var(--green-tint); border-color: transparent; color: var(--green-2); }
+.qx-dots button[aria-current="step"] { background: var(--blue); border-color: var(--blue); color: var(--on-accent); }
+.qx-nav { display: flex; gap: 6px; flex: none; }
+.qx-arrow { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: var(--r); background: var(--sheet); color: var(--ink-2); }
+.qx-arrow:hover:not([disabled]) { border-color: var(--blue); color: var(--blue); }
+.qx-arrow[disabled] { opacity: .35; cursor: default; }
+.qx-arrow svg { width: 16px; height: 16px; }
+.qx-main { min-width: 0; }
+.qx-q { margin: 8px 0 8px; font-size: clamp(22px, 2vw, 30px); letter-spacing: -.025em; line-height: 1.1; max-width: none; }
+
+.qx-goal { min-width: 0; }
+.qx-check { padding: 12px 14px; border-radius: var(--r); min-width: 0; align-self: stretch; }
+.qx-check { background: var(--blue-tint); }
+.qx-lbl { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); margin-bottom: 4px; }
+.qx-lbl svg { width: 15px; height: 15px; }
+.qx-ok { color: var(--green-2); }
+.qx-goal-t { font-size: 15px; line-height: 1.45; color: var(--ink-2); max-width: 70ch; }
+.qx-goal .qx-lbl { display: none; }
+.qx-goal { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.qx-goal-t b { font-weight: 600; }
+.qx-state { display: inline-flex; align-items: center; gap: 6px; margin-top: 1px; flex: none; padding: 3px 10px; border-radius: var(--r-pill); background: var(--sheet); border: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); }
+.qx-state.ok { background: var(--green-tint); border-color: transparent; color: var(--green-2); font-weight: 600; }
+.qx-state svg { width: 14px; height: 14px; }
+.qx-wait { font-size: 14px; color: var(--ink-2); margin-bottom: 8px; }
+.qx-ask { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.qx-opts { display: grid; gap: 5px; }
+.qx-opts button { padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--sheet); color: var(--ink); font-size: 13.5px; line-height: 1.35; text-align: left; }
+.qx-opts button:hover:not([disabled]) { border-color: var(--blue); }
+.qx-opts button.no { border-color: var(--laterite); color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--laterite); }
+.qx-fb { margin-top: 8px; font-size: 13.5px; line-height: 1.45; color: var(--t-ko); }
+.qx-why { font-size: 14.5px; line-height: 1.5; }
+.qx-why b { font-weight: 600; }
+.qx-after { display: flex; align-items: center; gap: 16px; margin-top: 10px; flex-wrap: wrap; font-size: 14px; }
+
+.qx-stage { flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--bg); }
+.qx-frame { display: block; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 1020px) {
+  .qx { height: auto; min-height: 0; }
+  .qx-guide { grid-template-columns: 1fr; }
+  .qx-stage { height: 78vh; flex: none; }
+}
+@media (max-width: 640px) {
+  .qx { padding: 8px; }
+  .qx-guide { padding: 12px; }
+  .qx-count { display: none; }
+  .qx-stage { height: 82vh; }
+}
+
+@media (min-width: 1021px) { .body-decouvrir { overflow: hidden; } }
+.body-decouvrir .site-footer { display: none; }
+
+/* attestation (printed at the end of the 12 questions) */
+.qx-certf { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.qx-certf label { display: grid; gap: 4px; font-size: 12.5px; color: var(--ink-3); }
+.qx-certf input { height: 34px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--sheet); font-size: 14px; }
+.qx-cert { display: none; }
+@media print {
+  .qx { display: none !important; }
+  .qx-cert { display: block; padding: 18mm 16mm; border: 2pt solid #0A0E1A; margin: 10mm; color: #0A0E1A; font-family: var(--f-text); }
+  .qc-brand { font-size: 10pt; color: #5A6273; }
+  .qx-cert h2 { margin: 10mm 0 6mm; font-size: 30pt; letter-spacing: -.02em; }
+  .qc-name { font-size: 22pt; font-weight: 600; border-bottom: 1pt solid #0A0E1A; padding-bottom: 2mm; }
+  .qc-txt { margin-top: 6mm; font-size: 11.5pt; line-height: 1.5; }
+  .qc-list { margin: 5mm 0; padding-left: 6mm; font-size: 10pt; line-height: 1.55; columns: 2; column-gap: 10mm; }
+  .qc-date { margin-top: 6mm; font-size: 11pt; }
+  .qc-note { margin-top: 8mm; font-size: 8.5pt; color: #5A6273; }
+}
+
+/* v7 (lot H) — the guide band reads like the shell: serif question, quiet check panel, mono counter. */
+.qx-q { font-family: var(--f-serif); font-weight: 400; letter-spacing: -0.015em; line-height: 1.15; }
+.qx-check { background: var(--surface-2); border: 1px solid var(--line); }
+.qx-count { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.qx-dots button { transition: background var(--dur-2) var(--ease-standard), border-color var(--dur-2) var(--ease-standard); }
+.qx-dots button[aria-current="step"] { background: var(--ink); border-color: var(--ink); }
+.qx-opts button { transition: border-color var(--dur-2) var(--ease-standard); }
