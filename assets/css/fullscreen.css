@@ -1,0 +1,79 @@
+/* SenSpaceLab — plein écran (js/ui/fullscreen.js, GLFullscreen ; pass « téléphone », 10/12/2026 ; DESIGN.md §6).
+ * A bar on top (« Retour » at the top left, the name, zoom buttons for figures) and the element under it, over the
+ * whole screen, bars of the site included. The rest of the page is visibility: hidden while the view is open (not
+ * painted, not focusable, not touchable). Tokens only, no shadow, no gradient. */
+
+/* ------------------------------------------------------------------ the button on an element (phones and touch screens) */
+.gl-fs-host { position: relative; }
+.gl-fs-btn { position: absolute; z-index: 8; top: 8px; right: 8px; display: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); color: var(--ink); cursor: pointer; }
+.gl-fs-btn::after { content: ''; position: absolute; inset: -4px; }
+.gl-fs-btn[data-pos="tl"] { right: auto; left: 8px; }
+.gl-fs-btn[data-pos="bl"] { top: auto; bottom: 8px; right: auto; left: 8px; }
+.gl-fs-btn[data-pos="br"] { top: auto; bottom: 8px; }
+.gl-fs-btn:hover { background: var(--surface-2); }
+.gl-fs-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-surface="night"] .gl-fs-btn, .gl-fs-btn[data-surface="night"] { border-color: var(--night-line); background: var(--night-2); color: var(--n-text); }
+[data-surface="night"] .gl-fs-btn:hover { background: var(--night); }
+[data-surface="night"] .gl-fs-btn:focus-visible { outline-color: var(--n-accent); }
+.gl-fs-wrap { position: relative; max-width: 100%; overflow-x: auto; }
+@media (max-width: 1023px), (pointer: coarse) {
+  .gl-fs-btn { display: grid; width: var(--tap); height: var(--tap); }
+  .gl-fs-btn::after { content: none; }
+}
+/* the sims put their own toolbar over the top right corner of the scene on a phone: the button goes to the top left
+ * under the mode line ; the home Earth keeps its « Faire tourner » at the bottom right */
+.ins-app > .gl-canvas > .gl-fs-btn { top: 40px; }
+.gl-fs-open .gl-fs-btn, .static .gl-fs-btn, .embed .gl-fs-btn { display: none !important; }
+@media print { .gl-fs-btn { display: none !important; } }
+
+/* ------------------------------------------------------------------ the open view */
+html.gl-fs-open, html.gl-fs-open body { overflow: hidden !important; overscroll-behavior: none; }
+html.gl-fs-open body { visibility: hidden; }
+html.gl-fs-open .gl-fs, html.gl-fs-open .gl-fs-live { visibility: visible; }
+.gl-fs { --fs-bar: 52px; position: fixed; z-index: 500; inset: 0; display: grid; grid-template-rows: calc(var(--fs-bar) + var(--safe-t)) minmax(0, 1fr); background: var(--bg); color: var(--ink); }
+.gl-fs[data-mode="live"] { background: transparent; pointer-events: none; }
+.gl-fs[data-mode="live"] > .gl-fs-bar { pointer-events: auto; }
+.gl-fs-bar { display: flex; align-items: center; gap: 8px; min-width: 0; padding: var(--safe-t) calc(8px + var(--safe-r)) 0 calc(6px + var(--safe-l)); background: var(--surface); border-bottom: 1px solid var(--line); }
+.gl-fs-back { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 14px 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 600 16px/20px var(--f-sans); cursor: pointer; }
+.gl-fs-back:hover { background: var(--surface-2); }
+.gl-fs-back:focus-visible, .gl-fs-tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gl-fs-title { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 500 14px/20px var(--f-sans); color: var(--ink-2); }
+.gl-fs-tools { flex: none; display: flex; gap: 4px; }
+.gl-fs-tools button { min-width: var(--tap); height: var(--tap); padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 500 20px/1 var(--f-sans); cursor: pointer; }
+.gl-fs-tools .gl-fs-fit { font-size: 14px; }
+.gl-fs-tools button:disabled { color: var(--ink-3); border-color: var(--line); cursor: default; }
+@media (max-width: 400px) { .gl-fs-tools .gl-fs-fit { display: none; } }
+.gl-fs-tools[hidden] { display: none; }
+.gl-fs-proxy { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: var(--tap); height: var(--tap); padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 600 15px/1 var(--f-sans); cursor: pointer; }
+.gl-fs-proxy.is-main { border-color: var(--accent); background: var(--accent); color: var(--on-accent, #FFFFFF); }
+.gl-fs-proxy:disabled { opacity: .5; cursor: default; }
+.gl-fs-proxy svg { flex: none; }
+.gl-fs-stage { position: relative; min-height: 0; overflow: hidden; touch-action: none; overscroll-behavior: contain; }
+.gl-fs[data-mode="live"] .gl-fs-stage { pointer-events: auto; }
+.gl-fs[data-mode="live"] .gl-fs-stage:empty { pointer-events: none; }
+
+/* a copy of a still figure, fitted to the screen, zoomed and moved by the finger */
+.gl-fs-pan { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; user-select: none; -webkit-user-select: none; }
+.gl-fs-pan > svg.gl-fs-content { display: block; width: 100%; height: auto; max-height: 100%; border: 0; background: var(--surface); }
+.gl-fs-pan > img.gl-fs-content { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; -webkit-user-drag: none; }
+.gl-fs-pan > .gl-fs-content:not(svg):not(img) { max-width: none; }
+.gl-fs-table { padding: 8px; background: var(--surface); border: 1px solid var(--line); }
+.gl-fs-table table { font-size: 14px; }
+
+/* the element itself, pinned under the bar */
+.gl-fs-live { position: fixed !important; z-index: 501 !important; top: calc(52px + var(--safe-t)) !important; right: auto !important; bottom: auto !important; left: 0 !important; width: 100% !important; height: calc(100% - 52px - var(--safe-t)) !important; height: calc(100dvh - 52px - var(--safe-t)) !important; min-height: 0 !important; max-width: none !important; max-height: none !important; margin: 0 !important; border-radius: 0 !important; transform: none !important; grid-area: auto !important; overscroll-behavior: contain; }
+.gl-fs-stage > .gl-fs-live { position: absolute !important; top: 0 !important; height: 100% !important; }
+/* in the view, the finger turns, drags and pinches ; the page never moves */
+.gl-fs-live canvas, .gl-fs-live svg, .gl-fs-live .gl-scene-stage, .gl-fs-live.gl-scene-stage, .gl-fs-live .ob-map { touch-action: none !important; }
+.gl-fs-clip { overflow: hidden !important; }
+.gl-fs-clip > :not(.gl-fs-zoomable):not(.gl-fs-btn) { position: relative; z-index: 1; background: var(--bg); }
+.gl-fs-zoomable { touch-action: none !important; }
+
+/* a lesson diagram: the drawing takes the height, its controls stay under it and scroll if needed */
+.gl-fs-live.dg { display: flex !important; flex-direction: column; gap: 12px; padding: 12px calc(12px + var(--safe-r)) calc(12px + var(--safe-b)) calc(12px + var(--safe-l)); overflow-y: auto; }
+.gl-fs-live.dg > .dg-figure { flex: 1 1 auto; min-height: 0; max-width: none !important; display: grid; grid-template-rows: minmax(0, 1fr); }
+.gl-fs-live.dg .dg-svg { width: 100% !important; height: 100% !important; max-height: none !important; }
+.gl-fs-live.dg > .dg-controls, .gl-fs-live.dg > :not(.dg-figure) { flex: none; }
+/* the home Earth: in the view it is the open frame (bigger image, the hint button hidden) */
+.gl-fs-live.hm-frame .hm-still-phone { display: none; }
+.gl-fs-live.hm-frame .hm-touch { display: none; }

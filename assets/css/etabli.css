@@ -246,3 +246,8 @@
   .et-fe select, .et-in input, .et-in select { height: var(--tap); font-size: 16px; }
   .et-nextprev a, .et-meta a.link { display: inline-flex; align-items: center; min-height: var(--tap); }
 }
+
+/* pass « téléphone » (10/12/2026): the passport on screen keeps 12 px text (the printed A5 keeps its own sizes) */
+@media screen and (max-width: 767px), screen and (pointer: coarse) {
+  .pp-box, .pp-box .data, .pp-stamp, .pp-line, .pp-foot { font-size: 12px; }
+}

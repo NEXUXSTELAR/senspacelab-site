@@ -175,3 +175,9 @@ button.vl-key:hover, .vl-key button:hover { background: var(--surface-2); color:
   .p-src { font-size: 9pt; overflow-wrap: anywhere; }
   .p-foot { margin-top: 10pt; font-size: 8.5pt; color: #333; border-top: .75pt solid #888; padding-top: 4pt; }
 }
+
+/* pass « téléphone » (10/12/2026): the commands of the class mode and the challenge names are 44 px targets */
+@media (max-width: 767px), (pointer: coarse) {
+  .vl-key { height: var(--tap); }
+  .vl-d-t { display: inline-block; padding-block: 12px; }
+}

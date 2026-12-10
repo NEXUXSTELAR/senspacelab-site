@@ -657,3 +657,12 @@ html.projector .ins-app .ins-rail .ins-fold[data-group="sims"] { display: none; 
 @media (max-width: 767px), (pointer: coarse) {
   .ins-app .ins-challenges .ch .dot, .ch .dot { font-size: 12px; }
 }
+
+/* pass « téléphone » (10/12/2026): no text under 12 px, every target 44 px where the finger is the pointer */
+@media (max-width: 767px), (pointer: coarse) {
+  .ins-read dd small { font-size: 12px; }
+  .ins-app .ins-sims .ins-sim { min-height: var(--tap); }
+}
+/* a simulation embedded in a page that scrolls (decouvrir.html, ?embed=1): it fills most of a phone screen, so a
+ * vertical swipe on it must scroll the page (scroll chains out of the frame) ; horizontal drags still turn the scene */
+html.embed .ins-cv, html.embed .ins-3d canvas, html.embed .gl-scene-stage { touch-action: pan-y !important; }

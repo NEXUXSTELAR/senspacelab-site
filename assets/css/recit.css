@@ -308,3 +308,6 @@ html.r1a-projector .r1a-chapter { min-height: calc(100vh - 56px); }
 .r1a-after { margin-top: clamp(20px, 4vh, 32px); }
 .r1a-cube { margin-top: 0; }
 .r1a-stagewrap .r1a-caption { margin-bottom: 0 !important; }
+
+/* pass « téléphone » (10/12/2026): source links never under 12 px */
+@media (max-width: 767px), (pointer: coarse) { .r1a-src { font-size: max(12px, 0.82em); } }

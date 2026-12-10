@@ -664,7 +664,11 @@
     stage.className = 'gl-scene-stage'; stage.tabIndex = 0;
     stage.setAttribute('role', 'img');
     stage.setAttribute('aria-label', opts.label + (opts.mode === 'object' ? '. Flèches : faire tourner la maquette' : '. Flèches : faire tourner la Terre') + (opts.zoom ? ' ; + et − : rapprocher ou éloigner.' : '.'));
-    stage.style.touchAction = opts.touch || (el.closest('.gl-app') ? 'none' : 'pan-y');
+    // the finger and the page (DESIGN.md §12) : a scene that is the whole canvas of a workspace takes every gesture ;
+    // a scene in something that scrolls (the home page, a lesson, a sheet) lets vertical swipes scroll it (pan-y) and
+    // turns on horizontal ones. In the full-screen view (GLFullscreen) the scene takes every gesture again.
+    const scrollsAround = () => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { if (/(auto|scroll)/.test(getComputedStyle(a).overflowY)) return true; } return false; };
+    stage.style.touchAction = opts.touch || (el.closest('.gl-app') && !scrollsAround() ? 'none' : 'pan-y');
     el.insertBefore(stage, still ? still.nextSibling : el.firstChild);
     const layer = document.createElement('div'); layer.className = 'gl-scene-labels';
     el.insertBefore(layer, stage.nextSibling);
@@ -933,12 +937,13 @@
     const local = e => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     stage.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
-      const p = local(e); down = { x: p.x, y: p.y, t: performance.now(), moved: false, id: e.pointerId }; lastMove = { x: p.x, y: p.y, t: down.t, vx: 0, vy: 0 };
+      const p = local(e); down = { x: p.x, y: p.y, t: performance.now(), moved: false, id: e.pointerId, touch: e.pointerType === 'touch' }; lastMove = { x: p.x, y: p.y, t: down.t, vx: 0, vy: 0 };
       if (v.cam) v.cam.stop();
     });
     stage.addEventListener('pointermove', e => {
       const p = local(e);
       if (down && e.pointerId === down.id) {
+        if (!down.moved && down.touch && Math.hypot(p.x - down.x, p.y - down.y) > 4 && Math.abs(p.y - down.y) > Math.abs(p.x - down.x) && getComputedStyle(stage).touchAction === 'pan-y') { down = null; return; } // a vertical swipe: the page scrolls, the Earth does not twitch
         if (!down.moved && Math.hypot(p.x - down.x, p.y - down.y) > 4) { down.moved = true; try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } stage.style.cursor = 'grabbing'; }
         if (down.moved && v.cam) {
           const now = performance.now(), dtm = Math.max(1, now - lastMove.t);

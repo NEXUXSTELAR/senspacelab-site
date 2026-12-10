@@ -302,3 +302,6 @@ html[data-motion="reduced"] .mx-app > .gl-rail, html[data-motion="reduced"] .mx-
   .mx-sb { gap: 4px; }
   .mx-sb .gl-sb-btn { padding: 0 6px; }
 }
+
+/* pass « téléphone » (10/12/2026): the « Image générée par IA » label of a card at 12 px */
+@media (max-width: 767px), (pointer: coarse) { .mx-card-img figcaption { font-size: 12px; line-height: 16px; } }

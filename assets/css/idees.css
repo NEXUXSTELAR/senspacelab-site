@@ -117,3 +117,6 @@
   .id-app .gl-toolbar { gap: 2px; padding: 0 4px; }
   .id-app .gl-toolbar .btn { padding: 0 10px; }
 }
+
+/* pass « téléphone » (10/12/2026): « Retirer la carte » 44 px tall for the finger */
+@media (pointer: coarse) { .id-x { height: var(--tap); width: var(--tap); } }

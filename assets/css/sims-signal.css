@@ -91,3 +91,9 @@ html.expert .dc-form.expert-only { display: grid; }
 @media (max-width: 1023px) {
   .ins-app [data-sim-prev], .ins-app [data-sim-next], .ins-app .gl-toolbar .gl-tool-sep, .ins-app .gl-toolbar [data-projector] { display: none; }
 }
+
+/* pass « téléphone » (10/12/2026): the weights of the bits at 12 px, the other simulations 44 px tall for the finger */
+@media (max-width: 767px), (pointer: coarse) {
+  .dc-bit small { font-size: 12px; }
+  .ins-sims .ins-sim { min-height: var(--tap); }
+}

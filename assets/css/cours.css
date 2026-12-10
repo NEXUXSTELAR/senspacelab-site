@@ -223,7 +223,9 @@ a.cs-card:hover, a.cs-card:focus-visible { border-color: var(--tint); background
 
 /* ================================================================== diagrams (js/ui/diagram/) */
 .dg-figure { margin: 0; display: grid; gap: 10px; }
-.dg-svg { display: block; width: 100%; height: auto; max-height: 50vh; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); touch-action: none; }
+.dg-svg { display: block; width: 100%; height: auto; max-height: 50vh; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); touch-action: pan-y pinch-zoom; }
+/* phone (pass « téléphone ») : a swipe on the drawing scrolls the lesson ; only what you drag holds the finger */
+.dg-grab { touch-action: none; }
 .is-compact .dg-svg, .ls-moment-scene .dg-svg { border: 0; background: transparent; max-height: min(320px, var(--ls-fig-h, 320px)); }
 .dg-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 18px; }
 .dg-control { display: grid; gap: 4px; min-width: min(220px, 100%); flex: 1 1 240px; max-width: 420px; }
@@ -510,4 +512,35 @@ a.cs-card:hover, a.cs-card:focus-visible { border-color: var(--tint); background
 /* integration v8 (docs/demandes/v8-shell.md n° 5): no text under 12 px on a phone or a touch screen */
 @media (max-width: 767px), (pointer: coarse) {
   .cs-chip-id, .ls-plan-state { font-size: 12px; }
+}
+
+/* ================================================================== the printable sheets (?vue=fiches) on a phone or a tablet (pass « téléphone », 10/12/2026)
+ * The old v3 layout (pages-apprendre.css) gave its grid a « 1fr » column: its minimum is the widest figure or formula,
+ * so the whole sheet came out 640 px wide on a 390 px screen and was cut on the right. One column that never grows
+ * wider than the screen; the summary becomes a plain list; formulas, tables and long lines wrap or scroll in their box. */
+@media (max-width: 1020px) {
+  .cs-view[data-view="fiches"] .cours-app { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 16px; }
+  .cs-view[data-view="fiches"] .cours-app > *, .cs-view[data-view="fiches"] .lesson, .cs-view[data-view="fiches"] .prose { min-width: 0; }
+  .cs-view[data-view="fiches"] .toc ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); overflow: visible; }
+  .cs-view[data-view="fiches"] .toc a { white-space: normal; }
+  .cs-view[data-view="fiches"] .prose figure svg, .cs-view[data-view="fiches"] .prose img, .cs-view[data-view="fiches"] video { max-width: 100%; height: auto; }
+  .cs-view[data-view="fiches"] .eq { max-width: 100%; overflow-x: auto; padding: 14px 12px; font-size: 19px; }
+  .cs-view[data-view="fiches"] table { display: block; max-width: 100%; overflow-x: auto; }
+  .cs-view[data-view="fiches"] .prose, .cs-view[data-view="fiches"] .lesson-foot { overflow-wrap: anywhere; }
+}
+@media (max-width: 767px) {
+  .cs-view[data-view="fiches"] .lesson-head h2 { font-size: 26px; line-height: 32px; }
+  .cs-view[data-view="fiches"] .prose { font-size: 16px; line-height: 26px; }
+  .cs-view[data-view="fiches"] .ex, .cs-view[data-view="fiches"] .further { padding: 14px 14px; font-size: 16px; }
+  .cs-view[data-view="fiches"] .example-sn { padding: 12px 14px; font-size: 16px; }
+  .cs-view[data-view="fiches"] .try-first { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+  .cs-view[data-view="fiches"] .try-first .thumb { width: 72px; height: 50px; }
+  .cs-view[data-view="fiches"] .try-first b { font-size: 16px; }
+  .cs-view[data-view="fiches"] .try-first small { font-size: 14px; }
+}
+/* fingers: the links of the sheets and « Voir la correction » are 44 px tall; credits and small print at 12 px at least */
+@media (max-width: 767px), (pointer: coarse) {
+  .cs-view[data-view="fiches"] .ex summary { min-height: 44px; }
+  .cs-view[data-view="fiches"] .lesson-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .cs-view[data-view="fiches"] .photo-real small, .cs-view[data-view="fiches"] figcaption small, .cs-view[data-view="fiches"] .prose small { font-size: 12px; }
 }

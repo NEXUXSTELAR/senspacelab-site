@@ -415,3 +415,9 @@
   .ob-app .gl-seg > button { padding: 0 4px; }
   .ob-app .gl-toolbar > .gl-seg + .gl-seg, .ob-app .gl-toolbar > .gl-tool-sep + .gl-seg { margin-left: 2px; }
 }
+
+/* pass « téléphone » (10/12/2026): the layer chip on the map keeps its size and gets a 44 px finger zone */
+@media (pointer: coarse) {
+  .ob-hud > summary { position: relative; }
+  .ob-hud > summary::after { content: ''; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; }
+}

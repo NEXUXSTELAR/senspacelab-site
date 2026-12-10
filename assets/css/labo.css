@@ -96,3 +96,9 @@
   .lb-seg > button { height: var(--tap, 44px); flex: none; }
   .lb-search { height: var(--tap, 44px); }
 }
+
+/* pass « téléphone » (10/12/2026): the search field of the bench is 44 px tall, its text 16 px (no zoom on focus) */
+@media (max-width: 767px), (pointer: coarse) {
+  .lb-search { height: var(--tap); }
+  .lb-search input { align-self: stretch; font-size: 16px; }
+}

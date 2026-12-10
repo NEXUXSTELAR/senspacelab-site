@@ -208,3 +208,6 @@
   .pf-card-toggle { padding-left: 8px; }
 }
 @media (pointer: coarse) and (max-width: 767px) { .pf-app .gl-toolbar .btn { min-width: var(--tap); justify-content: center; } }
+
+/* pass « téléphone » (10/12/2026): the time ruler of the session at 12 px */
+@media (max-width: 767px), (pointer: coarse) { .pf-cote-t { font-size: 12px; } }

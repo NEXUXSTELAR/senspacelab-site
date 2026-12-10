@@ -291,6 +291,7 @@
     openSheet(id, o);
   }
   function openSheet(id, o = {}) {
+    if (W.GLFullscreen && W.GLFullscreen.isOpen()) W.GLFullscreen.close({ now: true }); // a mission picked on the full-screen globe: show its sheet
     const m = byId(id); if (!m) return;
     const prev = st.open;
     if (sheet) { try { sheet.destroy(); } catch (e) { /* */ } sheet = null; }
