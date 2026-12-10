@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/sat.js : generic parametric CubeSat (1U, 3U, 6U) built in code for three.js r158.
+/* SenSpaceLab v7 — scene3d/sat.js : generic parametric CubeSat (1U, 3U, 6U) built in code for three.js r158.
  * Lot A, agent A2. Plan docs/11_refonte_v7.md §9.1, §9.2 A12 ; contract docs/v7/contrats.md §8.1 (setSatellite).
  *
  * ALWAYS a generic model: the internal layout of GaindéSat-1A (or of any real satellite) is not public.
@@ -64,7 +64,7 @@
     camera: ['Caméra', 'Un objectif et un capteur d’image tournés vers la Terre.'],
   });
 
-  // Generic orders of magnitude (grams, watts while active). Hypotheses written by GaindéLab, never measured values.
+  // Generic orders of magnitude (grams, watts while active). Hypotheses written by SenSpaceLab, never measured values.
   const MASS_G = Object.freeze({
     '1U': { frame: 100, panels: 160, wings: 0, eps: 80, battery: 110, obc: 60, adcs: 70, radio: 85, antennas: 90, camera: 110 },
     '3U': { frame: 290, panels: 330, wings: 340, eps: 90, battery: 300, obc: 60, adcs: 650, radio: 90, antennas: 100, camera: 900 },

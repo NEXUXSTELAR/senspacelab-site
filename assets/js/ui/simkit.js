@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the instrument kit shared by every simulation page (lot G). Plan §5.3, contrats §6.3.
+/* SenSpaceLab v7 — the instrument kit shared by every simulation page (lot G). Plan §5.3, contrats §6.3.
  * Classic script (window.GLSim) and CommonJS (tests/unit/sim-params.test.js): the catalogue and the address
  * parameters are pure, the rest only runs in a browser.
  *
@@ -12,7 +12,7 @@
  *   GLSim.seg(container, onChange)             -> { set(v), value }   segmented buttons (aria-pressed), .gl-seg or .seg
  *   GLSim.challenges(simId, list, el)          -> { complete(id), isDone(id), render() }   the three défis (GLProgress)
  *   GLSim.fitCanvas(canvas, onResize)          -> { ctx, size }   canvas sized to its CSS box with the device pixel ratio
- *   GLSim.setExpert(on)                        mode expert (html.expert, key gaindelab.expert)
+ *   GLSim.setExpert(on)                        mode expert (html.expert, key senspacelab.expert)
  * v7:
  *   GLSim.mount({ play, primary, reset, step, speed, send, view, status })  -> controller (keys, buttons, palette, status bar)
  *   GLSim.params(spec | file)                  -> { values, rejected }   bounded address parameters (PARAMS[file] by default)
@@ -20,6 +20,8 @@
  *   GLSim.colors()                             night palette read from the CSS tokens, for canvas and WebGL drawing
  *   GLSim.status(main, end?)                   status bar text (Plex Mono)
  *   GLSim.setProjector(on), GLSim.CATALOG, GLSim.THEMES, GLSim.progressId(file), GLSim.PARAMS
+ *   GLSim.grabRadius(pointerEvent, mousePx) -> px   hit radius of a dragged object, 32 px at least for a finger (v8)
+ *   GLSim.sheet('peek' | 'half' | 'full')         phone sheet of the inspector (v8; tap / swipe on its head do the same)
  */
 (function (root, factory) {
   const api = factory(root);
@@ -102,7 +104,7 @@
   const svg = (id, s = 16) => `<svg width="${s}" height="${s}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
   /* ---- expert mode (v6 key kept) */
-  const EXP = 'gaindelab.expert';
+  const EXP = 'senspacelab.expert';
   function setExpert(on) {
     html.classList.toggle('expert', on);
     try { localStorage.setItem(EXP, on ? '1' : '0'); } catch (e) { /* private mode */ }
@@ -121,6 +123,52 @@
     root.dispatchEvent(new Event('resize'));
   }
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-projector]')) setProjector(!html.classList.contains('projector')); });
+
+  /* ---- phone sheet (pass v8): the shell (GLInspector) now makes « Réglages » open / close the sheet, puts aria-expanded on it
+   *  and gives the grip its finger zone, tap and swipe (integration v8). Here only the current défi joins the sheet head:
+   *  a tap cycles the detents, a swipe up / down moves one detent. Same media query as sim.css §6; landscape phones show
+   *  the inspector beside the scene, where GLInspector keeps its desktop behaviour. */
+  const sheetMq = root.matchMedia ? root.matchMedia('(max-width: 1023px) and (orientation: portrait), (max-width: 1023px) and (min-height: 541px)') : null;
+  const sheetMode = () => !!(sheetMq && sheetMq.matches && app());
+  const sheetNow = () => { const a = app(); return !a ? 'peek' : a.dataset.inspector === 'hidden' ? 'hidden' : (a.dataset.sheet || 'peek'); };
+  function setSheet(d) {
+    const a = app(); if (!a) return;
+    if (root.GLInspector && root.GLInspector.moveSheet) root.GLInspector.moveSheet(d, a); else { delete a.dataset.inspector; a.dataset.sheet = d; }
+  }
+  const SHEET_HEAD = '[data-ch-now]';
+  let swallowClick = false, swipe = null;
+  root.addEventListener('click', e => {
+    if (!sheetMode() || !e.target.closest) return;
+    const t = e.target.closest(SHEET_HEAD);
+    if (!t || !t.closest('.ins-app') || e.target.closest('a, button, input, select, summary')) return;
+    if (swallowClick) { swallowClick = false; return; }
+    const c = sheetNow();
+    setSheet(c === 'half' ? 'full' : c === 'full' ? 'peek' : 'half');
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!sheetMode() || !e.target.closest || !e.target.closest(SHEET_HEAD) || !e.target.closest('.ins-app')) return;
+    swipe = { id: e.pointerId, y: e.clientY };
+  });
+  document.addEventListener('pointerup', e => {
+    if (!swipe || swipe.id !== e.pointerId) return;
+    const dy = e.clientY - swipe.y; swipe = null;
+    if (Math.abs(dy) < 24) return; // a tap: the click does it
+    swallowClick = true; setTimeout(() => { swallowClick = false; }, 400);
+    const c = sheetNow();
+    setSheet(dy < 0 ? (c === 'half' || c === 'full' ? 'full' : 'half') : (c === 'full' ? 'half' : 'peek'));
+  });
+  document.addEventListener('pointercancel', () => { swipe = null; });
+  if (sheetMq && root.GLInspector) { const f = () => root.GLInspector.syncExpanded && root.GLInspector.syncExpanded(); if (sheetMq.addEventListener) sheetMq.addEventListener('change', f); }
+
+  /* ---- a scene note cut to one line opens with a tap as well as on hover (no information behind hover only) */
+  document.addEventListener('click', e => {
+    const n = e.target.closest && e.target.closest('.ins-scene-note');
+    $$('.ins-scene-note.is-open').forEach(x => { if (x !== n) x.classList.remove('is-open'); });
+    if (n) n.classList.toggle('is-open');
+  });
+
+  /** Grab radius around a draggable object of a scene: larger for a finger than for a mouse (pass v8). */
+  const grabRadius = (e, mouse) => (e && e.pointerType && e.pointerType !== 'mouse' ? Math.max(mouse, 32) : mouse);
 
   /* ---- colours of the night scene, read from tokens.css (never copy hex values into a drawing) */
   function colors() {
@@ -363,5 +411,5 @@
     if (nextA && nextL) nextA.href = nextL.href;
   })();
 
-  return Object.assign(pure, { range, seg, challenges, fitCanvas, setExpert, setProjector, mount, params, colors, status, paintList });
+  return Object.assign(pure, { range, seg, challenges, fitCanvas, setExpert, setProjector, mount, params, colors, status, paintList, grabRadius, sheet: setSheet });
 });

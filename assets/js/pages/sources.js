@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Sources page (sources.html). Owner: lot C (C3).
+/* SenSpaceLab v7 — Sources page (sources.html). Owner: lot C (C3).
  * The page is generated from the shared registry window.GL_SOURCES (src/assets/data/sources.js) so that every
  * #s-<id> anchor exists in the static HTML (links.spec.js, offline, no JS needed to read it):
  *   node src/assets/js/pages/sources.js --write     regenerates src/pages/sources.html
@@ -65,12 +65,12 @@ ${g.items.map(s => item(s, al[s.id])).join('\n')}
 </div>
 </details>
 </section>`).join('\n');
-    return `<!--page title="Sources" description="Le registre des sources de GaindéLab : pour chaque fait, date ou chiffre, l’éditeur, la date, l’adresse, le jour où la page a été ouverte et ce qu’elle justifie." nav="sources" body="page" css="sources" js="data/sources.js,js/pages/sources.js"-->
+    return `<!--page title="Sources" description="Le registre des sources de SenSpaceLab : pour chaque fait, date ou chiffre, l’éditeur, la date, l’adresse, le jour où la page a été ouverte et ce qu’elle justifie." nav="sources" body="page" css="sources" js="data/sources.js,js/pages/sources.js"-->
 <!-- Generated from src/assets/data/sources.js by: node src/assets/js/pages/sources.js --write (do not edit by hand) -->
 <div class="src-page">
 <header class="src-head">
 <h1 class="ed-title">Sources</h1>
-<p class="src-lead">Chaque date, chiffre ou nom cité sur GaindéLab renvoie à l’une de ces ${all.length} sources. Pour chacune : l’éditeur, la date de publication, l’adresse, le jour où la page a été ouverte et ce qu’elle justifie sur le site.</p>
+<p class="src-lead">Chaque date, chiffre ou nom cité sur SenSpaceLab renvoie à l’une de ces ${all.length} sources. Pour chacune : l’éditeur, la date de publication, l’adresse, le jour où la page a été ouverte et ce qu’elle justifie sur le site.</p>
 <p class="src-facts"><span>Registre vérifié le ${frDate(R.checked)}</span><span>${nOpen} pages ouvertes et lues</span><span>${all.length - nOpen} non rouvertes ou internes, signalées</span><a href="donnees.html#sources">Télécharger le registre (CSV, JSON)</a></p>
 </header>
 <div class="src-tools" role="search" aria-label="Filtrer les sources">

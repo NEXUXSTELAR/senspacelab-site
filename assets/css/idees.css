@@ -1,4 +1,4 @@
-/* GaindéLab v7 — idees.html : Tableau d'idées (lot F, agent F4). Tokens: docs/11_refonte_v7.md §2. */
+/* SenSpaceLab v7 — idees.html : Tableau d'idées (lot F, agent F4). Tokens: docs/11_refonte_v7.md §2. */
 .gl-app.id-app { --insp: 0px; grid-template-areas: "toolbar toolbar toolbar" "rail canvas canvas" "rail timeline timeline" "status status status"; }
 .id-h1 { margin: 6px 8px 10px; }
 .id-field { display: grid; gap: 4px; padding: 0 8px 12px; font-size: var(--t-small); color: var(--ink-2); }
@@ -91,3 +91,29 @@
 /* « Pas de temps réel » stays on one line; the hint is cut by an ellipsis when the rail is narrow */
 .id-notice > summary b { flex: none; white-space: nowrap; font-weight: 600; color: var(--ink); }
 .id-notice > summary .gl-fold-hint { flex: 1 1 0; }
+
+/* ---------------------------------------------------------------- v8 phone pass (editorial)
+ * Touch screens: toolbar buttons 44 px, fields at 16 px (no zoom on focus). On a card the vote, category and remove
+ * buttons keep a compact look but their touch zone reaches 44 px (a transparent extension, ::after), so the cards
+ * keep their size and their place on the board. */
+@media (max-width: 767px), (pointer: coarse) {
+  .gl-app.id-app { --toolbar-h: 52px; }
+  .id-app .gl-toolbar .gl-icon-btn { width: 44px; height: 44px; }
+  .id-app .gl-toolbar .btn-sm { min-height: 44px; min-width: 44px; }
+  .id-field .gl-input { height: 44px; font-size: 16px; }
+  .id-text { font-size: 16px; line-height: 22px; }
+  .id-app .gl-crumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  .id-rank-item { min-height: 44px; align-items: center; }
+  .id-fold > summary, .id-keys-fold > summary { min-height: 44px; }
+  .id-card-head { padding: 4px 4px 4px 6px; }
+  .id-cat { min-height: 44px; padding: 4px 8px; font-size: 16px; line-height: 20px; }
+  .id-x { position: relative; width: 36px; height: 32px; }
+  .id-x::after { content: ''; position: absolute; inset: -6px -4px; }
+  .id-card-foot { gap: 6px; padding: 4px 6px 6px 10px; }
+  .id-vote { position: relative; min-width: 44px; height: 32px; font-size: 13px; }
+  .id-vote::after { content: ''; position: absolute; inset: -6px -3px; }
+}
+@media (max-width: 600px) {
+  .id-app .gl-toolbar { gap: 2px; padding: 0 4px; }
+  .id-app .gl-toolbar .btn { padding: 0 10px; }
+}

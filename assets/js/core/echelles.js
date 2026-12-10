@@ -1,4 +1,4 @@
-/* GaindéLab — pure engine for the "Les échelles" simulation: the Earth shrunk to a 22 cm football,
+/* SenSpaceLab — pure engine for the "Les échelles" simulation: the Earth shrunk to a 22 cm football,
  * and where the ISS, a geostationary satellite and the Moon land at that scale.
  * Builds on GLPhysics (physics.js). No DOM. UMD: window.GLEchelles in the browser, module.exports in Node.
  * Tests: tests/unit/echelles.test.js

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Enseignants (enseignants.html): editorial page, sober and practical, vouvoiement.
+/* SenSpaceLab v7 — Enseignants (enseignants.html): editorial page, sober and practical, vouvoiement.
  * Neutral space (trait --ink). Tables instead of cards; one dimension-line sequence for the class mode;
  * the eleven A4 sheets (#fiche-…) print one per page in black and white. Tokens only.
  */
@@ -130,6 +130,7 @@
 .errors { list-style: none; padding: 0 !important; display: grid; gap: 4px; }
 .errors li { padding-left: 16px; position: relative; color: var(--ink-2); }
 .errors li::before { content: '×'; position: absolute; left: 0; color: var(--ko); font-weight: 600; }
+.fiche-foot .fiche-indep { flex-basis: 100%; }
 .fiche-foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--ink-3); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .print-url { display: none; }
 @media (max-width: 767px) { .fiche-body, .timeline-3, .fiche-head { grid-template-columns: 1fr; } .timeline-3 li, .timeline-3 li + li { padding: 8px 0; border-left: 0; } .timeline-3 li + li { border-top: 1px solid var(--line); } }
@@ -160,3 +161,29 @@
   html.print-one .fiche:not(.is-printing) { display: none !important; }
 }
 @media print { details.en-fiche-fold::details-content { content-visibility: visible !important; display: contents; } }
+
+/* ---------------------------------------------------------------- v8 phone pass (editorial): thumb-sized targets,
+ * the programme table stacks into one block per row (the column names are said again in each block). */
+@media (max-width: 767px), (pointer: coarse) {
+  .en-toc { gap: 6px; }
+  .en-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; }
+  .en .btn-sm { min-height: 44px; padding: 0 14px; font-size: var(--t-dense); }
+  .en-table:not(.en-tools) td a, .fiche-meta a, .fiche-head .sub a { display: inline-flex; align-items: center; min-height: 44px; }
+  .fiche-head .sub a { min-height: 40px; }
+  .en-tools tbody th a, .en-facts dd a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 767px) {
+  .en-toc { flex-wrap: wrap; }
+  .en-tools td:last-child .btn { width: 100%; justify-content: space-between; }
+  .en-table:not(.en-tools) thead { display: none; }
+  .en-table:not(.en-tools), .en-table:not(.en-tools) tbody { display: block; }
+  .en-table:not(.en-tools) tr { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 10px; padding: 12px 14px 6px; border-top: 1px solid var(--line); }
+  .en-table:not(.en-tools) tr:first-child { border-top: 0; }
+  .en-table:not(.en-tools) td { padding: 0; border: 0; }
+  .en-table:not(.en-tools) td.en-code { grid-row: 1 / span 3; padding-top: 1px; }
+  .en-table:not(.en-tools) td:nth-child(2) { color: var(--ink); margin-bottom: 4px; }
+  .en-table:not(.en-tools) td:nth-child(3)::before { content: 'Simulation\00a0: '; color: var(--ink-3); }
+  .en-table:not(.en-tools) td:nth-child(4)::before { content: 'Cours\00a0: '; color: var(--ink-3); }
+  .qa td:first-child { width: auto; }
+  .fiche { padding: 16px; }
+}

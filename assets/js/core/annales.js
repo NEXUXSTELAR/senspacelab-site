@@ -1,4 +1,4 @@
-/* GaindéLab — worked solutions of the two "satellite" exercises of the Senegalese Bac 2026 (first group).
+/* SenSpaceLab — worked solutions of the two "satellite" exercises of the Senegalese Bac 2026 (first group).
  * Pure functions, no DOM. Classic <script> (window.GLAnnales) and CommonJS (tests/unit/annales.test.js).
  *
  * Sources (texts read in full on 3/12/2026, Office du Bac):
@@ -6,8 +6,8 @@
  *    https://officedubac.sn/wp-content/uploads/2026/06/SCIENCES-PHYSIQUES-S2-1ER-GR-26.pdf
  *  - Bac STIDD 2026, sciences physiques, exercise 3 (GAINDESAT-1A, h = 500 km)
  *    https://officedubac.sn/wp-content/uploads/2026/06/SCIENCES-PHYSIQUES-1er-gr-2026_STIDD.pdf
- * The data below are the values given in each statement (SI units), NOT GaindéLab's WGS-84 constants:
- * a student must find the answers expected with the exam's own data. These are GaindéLab's corrections, not official ones.
+ * The data below are the values given in each statement (SI units), NOT SenSpaceLab's WGS-84 constants:
+ * a student must find the answers expected with the exam's own data. These are SenSpaceLab's corrections, not official ones.
  */
 (function (root, factory) {
   const api = factory();

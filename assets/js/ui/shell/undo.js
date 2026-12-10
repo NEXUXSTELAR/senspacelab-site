@@ -1,4 +1,4 @@
-/* GaindéLab — undo / redo stacks (GLUndo). docs/v7/contrats.md §4.
+/* SenSpaceLab — undo / redo stacks (GLUndo). docs/v7/contrats.md §4.
  * 100 levels; continuous gestures (a slider being dragged) are merged into one step when they share a `key`
  * and follow each other within 400 ms. We do, then offer to undo: never "Êtes-vous sûr ?".
  * Classic <script> (window.GLUndo) and CommonJS (tests/unit/undo via commands.test.js).

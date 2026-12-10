@@ -1,4 +1,4 @@
-/* GaindéLab v7 — studio/viewmap.js : the « Carte » view of the Atelier (agent F2). Plan: docs/11_refonte_v7.md §5.2.
+/* SenSpaceLab v7 — studio/viewmap.js : the « Carte » view of the Atelier (agent F2). Plan: docs/11_refonte_v7.md §5.2.
  * Light equirectangular map on two canvases (base layer redrawn on change, top layer for the satellite at the time):
  * land (Natural Earth 50 m through WORLD50, loaded on demand), Senegal outlined, 24 h ground track of the variant's
  * circular orbit (GLOrbitGeo.stateAt: circular, J2, spherical Earth), contact segments, station visibility circles at the

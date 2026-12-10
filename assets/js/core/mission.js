@@ -1,4 +1,4 @@
-/* GaindéLab — mission design engine (pure, no DOM). Used by missions.html and atelier.html.
+/* SenSpaceLab — mission design engine (pure, no DOM). Used by missions.html and atelier.html.
  * Classic <script> (window.GLMission, needs window.GLPhysics loaded first) and CommonJS (tests/unit/mission.test.js).
  *
  * What it computes, and on what it rests:

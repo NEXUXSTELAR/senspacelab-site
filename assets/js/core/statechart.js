@@ -1,4 +1,4 @@
-/* GaindéLab — tiny state machines "façon Rive" (pure, no DOM). docs/v7/contrats.md §5.
+/* SenSpaceLab — tiny state machines "façon Rive" (pure, no DOM). docs/v7/contrats.md §5.
  * Classic <script> (window.GLState) and CommonJS (tests/unit/statechart.test.js).
  *
  *   const m = GLState.create({

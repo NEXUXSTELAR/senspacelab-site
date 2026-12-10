@@ -1,12 +1,12 @@
-/* GaindéLab v7 — annales.html: the two "satellite" exercises of the Senegalese Bac 2026 (S2 and STIDD), replayed
+/* SenSpaceLab v7 — annales.html: the two "satellite" exercises of the Senegalese Bac 2026 (S2 and STIDD), replayed
  * question by question. The student answers (a number, or on paper for a proof), the page compares with the value
  * computed by js/core/annales.js from the statement's own data (never a typed number), then opens the simulation and
- * the lesson that prepare the question. Corrections are GaindéLab's, not official ones.
- * Needs GLAnnales, GLPhysics (and the shell: GLCommands, GLShell). Progress on this device: gaindelab.cours.annales.v1.
+ * the lesson that prepare the question. Corrections are SenSpaceLab's, not official ones.
+ * Needs GLAnnales, GLPhysics (and the shell: GLCommands, GLShell). Progress on this device: senspacelab.cours.annales.v1.
  * Pure helpers are exported for tests/unit/pages-apprendre.test.js (module.exports when loaded by Node). */
 (function (root) {
   'use strict';
-  const KEY = 'gaindelab.cours.annales.v1';
+  const KEY = 'senspacelab.cours.annales.v1';
   const NB = ' ';
   const fr = (x, d = 1) => Number(x).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   /** 7553.4 -> "7,55 × 10³" (scientific notation with French comma, digits after the comma). */
@@ -49,6 +49,7 @@
     const L = {
       C1: ['gravitation', 'C1', 'Gravitation universelle et vitesse de satellisation'],
       C2: ['kepler-geostationnaire', 'C2', 'Troisième loi de Kepler et orbite géostationnaire'],
+      C3: ['energie-orbite', 'C3', 'Énergie d’un satellite et changement d’orbite'],
       C4: ['stidd-2026', 'C4', 'L’exercice STIDD 2026, lu par un ingénieur'],
     };
     const SIM = {
@@ -83,12 +84,12 @@
             ans: s => `R<sub>T</sub> + H = (g<sub>0</sub> R<sub>T</sub>² T<sub>0</sub>²/4π²)<sup>1/3</sup>, donc H = <b>${fr(s.H / 1000, 0)}${NB}km</b>.`,
             why: () => `Pourquoi le site trouve-t-il ${fr(P.geoAltitude(), 0)}${NB}km ailleurs ? L’énoncé prend R<sub>T</sub> = ${km(d2.RT)}${NB}km et g<sub>0</sub> = ${fr(d2.g0)} ; le moteur du site prend le rayon équatorial (6${NB}378${NB}km) et GM mesuré. Les deux réponses sont justes, chacune avec ses données.`,
             sim: SIM.keplerGeo, lesson: L.C2 },
-          { n: '3.3.1', pts: '0,25', ask: 'Établir l’énergie mécanique E<sub>m</sub> en fonction de G, M<sub>T</sub>, m et r.', ans: 'E<sub>m</sub> = ½ m v² − G M<sub>T</sub> m/r, avec v² = G M<sub>T</sub>/r, donc E<sub>m</sub> = −G M<sub>T</sub> m/(2r).', sim: SIM.kepler600, lesson: L.C1 },
+          { n: '3.3.1', pts: '0,25', ask: 'Établir l’énergie mécanique E<sub>m</sub> en fonction de G, M<sub>T</sub>, m et r.', ans: 'E<sub>m</sub> = ½ m v² − G M<sub>T</sub> m/r, avec v² = G M<sub>T</sub>/r, donc E<sub>m</sub> = −G M<sub>T</sub> m/(2r).', sim: SIM.kepler600, lesson: L.C3 },
           { n: '3.3.2', pts: '0,75', ask: 'Calculer le travail des moteurs pour passer de l’orbite basse à l’orbite géostationnaire.',
             num: { get: s => s.W, unit: 'J', label: 'W', hint: 'Écris par exemple 1,2e10 ou 1,2 × 10^10.' },
-            ans: s => `W = ΔE<sub>m</sub> = (G M<sub>T</sub> m/2)(1/r<sub>1</sub> − 1/r<sub>2</sub>), avec r<sub>1</sub> = ${fr(s.r1 / 1000, 0)}${NB}km et r<sub>2</sub> = ${fr(s.r2 / 1000, 0)}${NB}km : E<sub>m1</sub> = ${sci(s.Em1)}${NB}J, E<sub>m2</sub> = ${sci(s.Em2)}${NB}J, donc <b>W = ${sci(s.W)}${NB}J</b>.`, sim: SIM.keplerGeo, lesson: L.C2 },
+            ans: s => `W = ΔE<sub>m</sub> = (G M<sub>T</sub> m/2)(1/r<sub>1</sub> − 1/r<sub>2</sub>), avec r<sub>1</sub> = ${fr(s.r1 / 1000, 0)}${NB}km et r<sub>2</sub> = ${fr(s.r2 / 1000, 0)}${NB}km : E<sub>m1</sub> = ${sci(s.Em1)}${NB}J, E<sub>m2</sub> = ${sci(s.Em2)}${NB}J, donc <b>W = ${sci(s.W)}${NB}J</b>.`, sim: SIM.keplerGeo, lesson: L.C3 },
         ],
-        notes: () => [`Avec les constantes de GaindéLab, le moteur du site donne à 600${NB}km une période de ${fr(P.period(600) / 60)}${NB}min, une vitesse de ${fr(P.circularSpeed(600), 2)}${NB}km/s et une altitude géostationnaire de ${fr(P.geoAltitude(), 0)}${NB}km. Les écarts viennent des données arrondies de l’énoncé.`],
+        notes: () => [`Avec les constantes de SenSpaceLab, le moteur du site donne à 600${NB}km une période de ${fr(P.period(600) / 60)}${NB}min, une vitesse de ${fr(P.circularSpeed(600), 2)}${NB}km/s et une altitude géostationnaire de ${fr(P.geoAltitude(), 0)}${NB}km. Les écarts viennent des données arrondies de l’énoncé.`],
         solve: () => s2,
       },
       {
@@ -127,7 +128,7 @@
         ],
         notes: () => [
           'Les messages de GaindéSat-1A étaient reçus par des stations au sol ouvertes, dont celles de radioamateurs (réseau SatNOGS).',
-          `Avec les constantes de GaindéLab, le moteur du site donne à 500${NB}km une période de ${fr(P.period(500) / 60)}${NB}min, une vitesse de ${fr(P.circularSpeed(500), 2)}${NB}km/s et une pesanteur de ${fr(P.gravityAt(500), 2)}${NB}m/s².`,
+          `Avec les constantes de SenSpaceLab, le moteur du site donne à 500${NB}km une période de ${fr(P.period(500) / 60)}${NB}min, une vitesse de ${fr(P.circularSpeed(500), 2)}${NB}km/s et une pesanteur de ${fr(P.gravityAt(500), 2)}${NB}m/s².`,
         ],
         solve: () => st,
       },
@@ -196,12 +197,12 @@
           <span class="an-unit">${q.num.unit}</span>
           <button class="btn" type="submit">Vérifier</button>
           <button class="btn btn-line" type="button" data-an-show>Voir le corrigé</button>
-          <p class="an-hint" id="an-hint">${typo(q.num.hint || 'Calcule avec les données de l’énoncé (panneau de droite).')}</p>
+          <p class="an-hint" id="an-hint">${typo(q.num.hint || 'Calcule avec les données de l’énoncé (' + (narrow() ? 'bouton i, en haut' : 'panneau de droite') + ').')}</p>
         </form>
         <p class="an-fb" id="an-fb" data-an-fb aria-live="polite"></p>`
         : `<div class="an-try an-try-paper"><p>Une question de rédaction : écris ta réponse sur ton cahier, puis compare.</p><button class="btn" type="button" data-an-show>Voir le corrigé</button></div>`}
       <section class="an-sol" data-an-sol ${shown ? '' : 'hidden'} aria-label="Corrigé">
-        <h3>Corrigé GaindéLab</h3>
+        <h3>Corrigé SenSpaceLab</h3>
         <p>${html(q.ans, s)}</p>
         ${q.why ? `<p class="an-why">${html(q.why, s)}</p>` : ''}
       </section>
@@ -212,7 +213,7 @@
       <p class="an-next"><button class="btn ${shown ? '' : 'btn-line'}" type="button" data-an-step="1">${i + 1 < x.q.length ? 'Question suivante' : 'Revenir à la première question'} <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button></p>
     </article>`;
     if (focus) { const t = $('[data-an-input]') || $('[data-an-ask]'); if (t) t.focus({ preventScroll: true }); }
-    if (window.GLShell && GLShell.status) GLShell.status('main', `${x.short} · question ${q.n} · corrigé GaindéLab, pas un corrigé officiel`);
+    if (window.GLShell && GLShell.status) GLShell.status('main', `${x.short} · question ${q.n} · corrigé SenSpaceLab, pas un corrigé officiel`);
   }
 
   function reveal() {
@@ -245,6 +246,7 @@
     else if (!state.done[k]) { state.done[k] = 'try'; save(); paintList(); }
   }
 
+  function narrow() { return !!(root.matchMedia && root.matchMedia('(max-width: 1023px)').matches); }
   function go(i, focus = true) {
     const n = exam().q.length;
     state.cur[state.exam] = (i + n) % n; save();
@@ -261,6 +263,12 @@
     else if (b.hasAttribute('data-an-prev')) go(qIndex() - 1);
     else if (b.hasAttribute('data-an-next')) go(qIndex() + 1);
   });
+  /* phone and tablet: the statement sheet peeks at the bottom; a tap on the sheet opens it half way. « i » opens it half
+   * way and lowers it again to its peek: GLInspector does it since the v8 integration. */
+  app.addEventListener('click', e => {
+    if (!narrow()) return;
+    if (e.target.closest('[data-an-insp]') && !e.target.closest('a, button, summary, [data-sheet-grip]') && (app.dataset.sheet || 'peek') === 'peek') { if (window.GLInspector && GLInspector.moveSheet) GLInspector.moveSheet('half', app); else app.dataset.sheet = 'half'; }
+  }, true);
   app.addEventListener('submit', e => { if (e.target.matches('[data-an-form]')) { e.preventDefault(); check(); } });
 
   if (window.GLCommands) {

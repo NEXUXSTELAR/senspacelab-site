@@ -1,4 +1,4 @@
-/* GaindéLab — geometry and Doppler of a satellite pass seen from one ground station.
+/* SenSpaceLab — geometry and Doppler of a satellite pass seen from one ground station.
  * Pure engine (no DOM). UMD: window.GLRadio in the browser, module.exports in Node.
  * Model: circular orbit of altitude h whose plane contains the station ("overhead pass"),
  * spherical Earth, Earth rotation ignored. Link budget itself stays in physics.js (linkBudget).

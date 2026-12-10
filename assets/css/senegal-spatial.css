@@ -1,4 +1,4 @@
-/* GaindéLab v7 — senegal-spatial.css : « Le Sénégal et l’espace » (lot E, agent E3).
+/* SenSpaceLab v7 — senegal-spatial.css : « Le Sénégal et l’espace » (lot E, agent E3).
    Editorial page: the story in Newsreader, facts and sources in Plex Sans, dates in Plex Mono.
    Head of each section on 4 columns, content on 8 (12-column grid of DESIGN §2.6). No card grid, no key-figure band. */
 
@@ -113,4 +113,23 @@
   .ss-actor { grid-template-columns: minmax(0, 1fr); }
   .ss-actor p { grid-column: 1; margin-top: 6px; }
   .ss-forms li, .ss-chrono > li { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+}
+
+/* ---------------------------------------------------------------- v8 phone pass (editorial)
+ * Under 768 px each section body folds under « Lire la section » (senegal-spatial.js); the frieze, whose labels
+ * shrink to 5 px at that width, is left out (every date is in the list under it). Thumb-sized summary, folds and
+ * source lines; links inside sentences keep their place in the text. */
+.ss-fold { grid-column: 1 / -1; margin-top: 4px; }
+.ss-fold > .gl-fold-body { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 4px; }
+.ss-fold > .gl-fold-body > * { grid-column: 1; }
+@media (max-width: 767px) {
+  .ss-frise { display: none; }
+  .ss-head { margin-bottom: 12px; }
+  .ss-section { padding-block: 28px; }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .ss-toc a { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .ss-v-hist summary { display: flex; align-items: center; min-height: 44px; }
+  .ss-srcs a, .ss-hsrc a, .ss-unknowns dd > a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ss-v h3 a { display: inline; padding-block: 12px; }
 }

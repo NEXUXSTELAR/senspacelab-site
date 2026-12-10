@@ -1,4 +1,4 @@
-/* GaindéLab — pure engine for the "Plus haut, plus lent" simulation (Kepler's third law, circular orbits).
+/* SenSpaceLab — pure engine for the "Plus haut, plus lent" simulation (Kepler's third law, circular orbits).
  * Builds on GLPhysics (physics.js). No DOM. UMD: window.GLKepler in the browser, module.exports in Node.
  * Tests: tests/unit/kepler.test.js
  */

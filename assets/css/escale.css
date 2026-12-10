@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Escale, « rendez-vous du ciel » (agent G2). Editorial page of the Simulations space: light sheet,
+/* SenSpaceLab v7 — Escale, « rendez-vous du ciel » (agent G2). Editorial page of the Simulations space: light sheet,
    thin rules, dimension lines in --ko. The only dark area is the sky drawing (night tokens). v7 tokens only. */
 
 .esc { max-width: 1040px; margin: 0 auto; padding: 24px 24px 64px; }
@@ -53,7 +53,7 @@
 
 /* table */
 .esc-table > p { margin-top: 8px; font-size: 15px; color: var(--ink-2); max-width: 80ch; }
-.esc-scroll { margin-top: 12px; overflow-x: auto; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.esc-scroll { position: relative; margin-top: 12px; overflow-x: auto; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
 .esc-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .esc-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .esc-table th, .esc-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -124,6 +124,18 @@
 .esc-circle { display: block; width: 44px; height: 44px; border: 1.2px dashed var(--ink-3); border-radius: 50%; }
 .esc-fiche-foot { margin-top: 12px; font-size: 12.5px; color: var(--ink-3); }
 
+/* pass v8: the secondary sections are folds (.gl-fold of the shell); the safety block and the city stay open at the top */
+.esc .esc-fold { margin-top: 30px; scroll-margin-top: calc(var(--bar-h) + 12px); }
+.esc .esc-fold + .esc-fold { margin-top: 0; }
+.esc-fold > summary { min-height: 52px; padding: 8px 2px; gap: 4px 14px; flex-wrap: wrap; }
+.esc-fold > summary h2 { margin: 0; flex: 0 1 auto; min-width: 0; }
+.esc-fold > summary .gl-fold-hint { flex: 1 1 160px; font-size: 14px; }
+.esc-fold > .gl-fold-body { padding: 4px 0 24px; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.esc-fold > .gl-fold-body > * + * { margin-top: 0; }
+.esc-fold > .gl-fold-body > p:first-child { margin-top: 0; }
+.esc .esc-fold .esc-fiche { margin-top: 4px; }
+.esc-fiche-title { display: none; }
+
 /* next + more */
 .esc-next p { margin-top: 8px; max-width: 75ch; }
 .esc-suite ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
@@ -142,11 +154,25 @@
   .esc-ctrl .btn { flex: 1 1 auto; }
 }
 
+/* touch screens: every control at least 44 px high (pass v8) */
+@media (pointer: coarse) {
+  .esc-city select { min-height: 44px; }
+  .esc-ctrl .btn, .esc-fiche-head .btn { min-height: 44px; }
+  .esc-slider input { height: 44px; }
+  .esc-where a { display: inline-block; padding: 10px 0; border-bottom: 0; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .esc-where { align-items: center; }
+  .esc-details summary { padding: 12px 0; }
+  .esc-suite li a { display: inline-block; padding: 10px 0; }
+}
+
 /* print: the whole page prints; "Imprimer la fiche" prints only the A4 pinhole sheet */
 @media print {
   .esc-ctrl, .esc-fig, .esc-pari .esc-opts, .no-print { display: none !important; }
   .esc-expl[hidden] { display: block !important; }
-  html.print-fiche .esc > *:not(.esc-fiche) { display: none !important; }
+  html.print-fiche .esc > *:not(.esc-fiche-fold) { display: none !important; }
+  html.print-fiche .esc-fiche-fold > summary { display: none !important; }
+  html.print-fiche .esc-fiche-fold { margin: 0; border: 0; }
+  html.print-fiche .esc-fiche-title { display: block; font: 600 16pt/1.2 var(--f-sans); }
   html.print-fiche .esc { padding: 0; max-width: none; }
   html.print-fiche .esc .esc-fiche { margin: 0; border: 0; padding: 0; }
   .esc-fiche { break-inside: avoid; }

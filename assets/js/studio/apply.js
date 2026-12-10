@@ -1,4 +1,4 @@
-/* GaindéLab v7 — address parameters of the Atelier (GLStudioApply). Contract §6.3 and §11, plan §5.2 « Entrées ».
+/* SenSpaceLab v7 — address parameters of the Atelier (GLStudioApply). Contract §6.3 and §11, plan §5.2 « Entrées ».
  * Classic <script> (window.GLStudioApply) and CommonJS (tests/unit/apply.test.js). Pure: the page passes location.search.
  *
  *   atelier.html?t=<template>                 open a template (blank, fleuve, gaindesat-1a…)

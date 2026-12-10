@@ -1,4 +1,4 @@
-/* GaindéLab — Enseignants (enseignants.html).
+/* SenSpaceLab — Enseignants (enseignants.html).
  * « Imprimer cette fiche » prints only that sheet (one A4 page); « Imprimer les onze fiches » prints them one per page
  * (Ctrl P on the page gives the same eleven sheets). The anchors #fiche-<id> (11 sheets, linked from the simulations
  * and the lessons) stay stable; a sheet reached by its anchor is marked for a moment. The palette lists the sheets.

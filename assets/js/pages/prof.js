@@ -1,9 +1,9 @@
-/* GaindéLab — Bureau du prof (prof.html), a small workspace in the v7 shell.
+/* SenSpaceLab — Bureau du prof (prof.html), a small workspace in the v7 shell.
  * Rail: the 12 ready-made 55-minute lessons (one per défi) and resources. Canvas: the lesson as a list of cards
  * (question, instrument, discussion) that the teacher reorders façon Things 3: drag the grip, Ctrl ↑ ↓ on a card,
  * or the visible buttons; a card can be left out. Undo / redo (GLUndo, Ctrl Z). Inspector: objective, programme,
  * material, plan B. Every view prints on A4 in black and white (the printed lesson follows the teacher's order).
- * Order and left-out cards are kept on this device: localStorage 'gaindelab.enseignants.plans.v1' (declared in
+ * Order and left-out cards are kept on this device: localStorage 'senspacelab.enseignants.plans.v1' (declared in
  * docs/demandes/v7-I3.md). Pure helpers (order, times) in js/core/veillee.js, tested.
  * Needs: GLPhysics, GL_DEFIS, GLEtabli + GL_ETABLI, GL_SEANCES, GLAnnales, GLVeillee.
  */
@@ -15,7 +15,7 @@
   const app = $('[data-app="prof"]');
   if (!app || !D || !S || !A || !P || !V) return;
   const NB = ' ';
-  const STORE = 'gaindelab.enseignants.plans.v1';
+  const STORE = 'senspacelab.enseignants.plans.v1';
 
   /* ---------------------------------------------------------------- helpers */
   const fr = (x, d = 1) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -88,7 +88,7 @@
   function sideHtml(d, s, forPrint) {
     const x = d.experience ? E.byId[d.experience] : null;
     const college = d.niveaux.includes('college');
-    const prog = s.programme.map(p => `<li><b>${p.classe}, ${p.matiere.toLowerCase()}</b>${NB}: ${typo(p.ref)}. ${p.cite ? `Le programme dit${NB}: «${NB}${typo(p.cite)}${NB}». ` : ''}${p.lien === 'propose' ? '<i>Lien proposé par GaindéLab, à vérifier par vos soins.</i>' : ''}<br><small>Source${NB}: ${srcLink(p.src)}</small></li>`).join('');
+    const prog = s.programme.map(p => `<li><b>${p.classe}, ${p.matiere.toLowerCase()}</b>${NB}: ${typo(p.ref)}. ${p.cite ? `Le programme dit${NB}: «${NB}${typo(p.cite)}${NB}». ` : ''}${p.lien === 'propose' ? '<i>Lien proposé par SenSpaceLab, à vérifier par vos soins.</i>' : ''}<br><small>Source${NB}: ${srcLink(p.src)}</small></li>`).join('');
     const mat = S.BASE.concat(s.materiel).map(m => `<li>${m}</li>`).join('');
     // pass S: on screen, only « Objectif » is open; the other sections fold (remembered for every lesson). Printed: all open.
     const sec = (h, body, cls = '') => {
@@ -105,7 +105,7 @@
         <li><a href="veillee.html?id=${d.id}&amp;new=1">${ICON('projector', 14)}Lancer en mode classe</a></li>
         ${x ? `<li><a href="experience.html?id=${x.id}">${ICON('flask', 14)}Expérience de l'Établi${NB}: ${typo(x.titre)}</a> <span class="pf-small">(${x.dureeTxt}, peut remplacer l'essai)</span></li>` : ''}
         <li><a href="defi.html?id=${d.id}">${ICON('target', 14)}Le défi, pour l'élève seul</a></li></ul>`),
-      sec('Sources', `<p class="pf-small">Chiffres du défi${NB}: ${d.sources.map(([l, u]) => `${l}, <span class="pf-url">${u}</span>`).join(' ; ')}. Les autres valeurs sont calculées par le site (formules testées).</p><p class="pf-small">Séance écrite par GaindéLab, pas encore relue par un inspecteur${NB}: relisez-la avant usage.</p>`),
+      sec('Sources', `<p class="pf-small">Chiffres du défi${NB}: ${d.sources.map(([l, u]) => `${l}, <span class="pf-url">${u}</span>`).join(' ; ')}. Les autres valeurs sont calculées par le site (formules testées).</p><p class="pf-small">Séance écrite par SenSpaceLab, pas encore relue par un inspecteur${NB}: relisez-la avant usage.</p>`),
     ].join('');
   }
 
@@ -237,7 +237,7 @@
           ['3.3.2', 'Calculer le travail des moteurs pour passer de l\'orbite basse à l\'orbite géostationnaire.', '0,75', `W = ΔE<sub>m</sub> = (G M<sub>T</sub> m/2)(1/r<sub>1</sub> − 1/r<sub>2</sub>), avec r<sub>1</sub> = ${fr(s2.r1 / 1000, 0)} km et r<sub>2</sub> = ${fr(s2.r2 / 1000, 0)} km : E<sub>m1</sub> = ${sci(s2.Em1, 2)} J, E<sub>m2</sub> = ${sci(s2.Em2, 2)} J, donc <b>W = ${sci(s2.W, 2)} J</b>.`, SIMS.kepler],
         ],
         notes: [
-          `Avec les constantes de GaindéLab (rayon équatorial 6 378 km, GM = 398 600 km³/s²), le moteur du site donne à 600 km une période de ${fr(P.period(600) / 60)} min et une vitesse de ${fr(P.circularSpeed(600), 2)} km/s, et une altitude géostationnaire de ${fr(P.geoAltitude(), 0)} km. Les petits écarts viennent des données arrondies de l'énoncé.`,
+          `Avec les constantes de SenSpaceLab (rayon équatorial 6 378 km, GM = 398 600 km³/s²), le moteur du site donne à 600 km une période de ${fr(P.period(600) / 60)} min et une vitesse de ${fr(P.circularSpeed(600), 2)} km/s, et une altitude géostationnaire de ${fr(P.geoAltitude(), 0)} km. Les petits écarts viennent des données arrondies de l'énoncé.`,
           'Sahel-Sat est un satellite inventé par l\'énoncé.',
         ],
       },
@@ -264,14 +264,14 @@
           'L\'énoncé dit que le satellite s\'est désintégré « au bout de trois ans environ ». En réalité, GaindéSat-1A est rentré dans l\'atmosphère en janvier 2026, environ 17 mois après son lancement (ses éléments orbitaux publiés, voir le défi « La vie de GaindéSat-1A »). La question reste un bon exercice de calcul ; signalez l\'écart aux élèves.',
           'Un tour n\'est pas un passage au-dessus du Sénégal : sur son orbite, le satellite ne survole un lieu donné que quelques fois par jour, et pas à chaque tour. La simulation « Suivre GaindéSat-1A » calcule les vrais passages au-dessus d\'une ville.',
           'Les messages de GaindéSat-1A étaient reçus directement par des stations au sol, dont des radioamateurs (base SatNOGS : https://db.satnogs.org/satellite/60529).',
-          `Avec les constantes de GaindéLab, le moteur du site donne à 500 km une période de ${fr(P.period(500) / 60)} min, une vitesse de ${fr(P.circularSpeed(500), 2)} km/s et une pesanteur de ${fr(P.gravityAt(500), 2)} m/s².`,
+          `Avec les constantes de SenSpaceLab, le moteur du site donne à 500 km une période de ${fr(P.period(500) / 60)} min, une vitesse de ${fr(P.circularSpeed(500), 2)} km/s et une pesanteur de ${fr(P.gravityAt(500), 2)} m/s².`,
         ],
       },
     ];
     return `<article class="pf-view" id="v-annales" aria-labelledby="pf-t">
       <header class="pf-head"><h2 class="pf-title" id="pf-t">Annales du Bac 2026</h2>
       <p class="pf-lead">Au premier groupe du Bac 2026, l'exercice 3 de sciences physiques portait sur un satellite en série S2 comme en série STIDD. Voici les deux sujets publiés par l'Office du Bac, question par question, avec un corrigé et la simulation qui fait voir chaque question.</p>
-      <p class="pf-warn">Les corrigés sont écrits par GaindéLab, ce ne sont pas des corrigés officiels. Les calculs utilisent les données de chaque énoncé et sont faits par le site (formules testées).</p></header>
+      <p class="pf-warn">Les corrigés sont écrits par SenSpaceLab, ce ne sont pas des corrigés officiels. Les calculs utilisent les données de chaque énoncé et sont faits par le site (formules testées).</p></header>
       ${EXAMS.map(x => `<section class="pf-ex" id="${x.id}" aria-labelledby="h-${x.id}">
         <h3 id="h-${x.id}">${typo(x.titre)}</h3>
         <p class="pf-small">${x.serie}. Sujet officiel, Office du Bac${NB}: <a href="${x.url}" rel="noopener" class="pf-url">${x.url}</a></p>
@@ -279,8 +279,8 @@
         <p class="pf-ex-data"><b>Données de l'énoncé.</b> ${x.data}</p>
         <p><a class="btn btn-sm btn-line" href="annales.html?sujet=${x.id}">Faire rejouer le sujet aux élèves, question par question</a></p>
         <div class="pf-scroll"><table class="pf-table pf-ex-t">
-          <caption class="sr-only">Questions, barème, corrigé GaindéLab et simulation</caption>
-          <thead><tr><th scope="col">N°</th><th scope="col">Ce qui est demandé</th><th scope="col">Corrigé GaindéLab</th><th scope="col">À voir dans</th></tr></thead>
+          <caption class="sr-only">Questions, barème, corrigé SenSpaceLab et simulation</caption>
+          <thead><tr><th scope="col">N°</th><th scope="col">Ce qui est demandé</th><th scope="col">Corrigé SenSpaceLab</th><th scope="col">À voir dans</th></tr></thead>
           <tbody>${x.q.map(([n, ask, pts, ans, s]) => `<tr><th scope="row" class="pf-qn">${n}<small>${pts}${NB}pt</small></th><td>${typo(ask)}</td><td>${typo(ans)}</td><td>${s}</td></tr>`).join('')}</tbody>
         </table></div>
         <h4>Remarques</h4><ul class="pf-list">${x.notes.map(n => `<li>${typo(n)}</li>`).join('')}</ul>
@@ -298,7 +298,7 @@
         <div><dt>Sans compte élève</dt><dd>Aucun compte n'est demandé et aucune donnée n'est envoyée. Le carnet de chaque élève reste dans son navigateur${NB}; il peut l'exporter pour vous le remettre (espace <a href="carnet.html">Moi</a>).</dd></div>
         <div><dt>Sans courant</dt><dd>Chaque séance a un plan B à la craie et au tableau. Imprimez les fiches à l'avance${NB}: elles sont pensées pour une imprimante noir et blanc.</dd></div>
       </dl>
-      <p class="pf-small">Avant d'utiliser une séance, relisez-la${NB}: elle a été écrite par GaindéLab et n'a pas encore été relue par un inspecteur.</p>
+      <p class="pf-small">Avant d'utiliser une séance, relisez-la${NB}: elle a été écrite par SenSpaceLab et n'a pas encore été relue par un inspecteur.</p>
     </article>`;
   }
 
@@ -466,7 +466,7 @@
       ${cote(p)}
       <ol class="pp-steps">${steps}</ol>
       <div class="pp-side">${sideHtml(d, s, true)}</div>
-      <p class="pp-foot">GaindéLab · Bureau du prof · séance ${num(d)}${saved[d.id] ? ' · ordre modifié par l\'enseignant' : ''} · fiche écrite par GaindéLab, à relire avant usage. Projet éducatif indépendant, sans lien officiel avec l'ASES ni le programme SENSAT.</p>
+      <p class="pp-foot">SenSpaceLab · Bureau du prof · séance ${num(d)}${saved[d.id] ? ' · ordre modifié par l\'enseignant' : ''} · fiche écrite par SenSpaceLab, à relire avant usage. Projet éducatif indépendant, sans lien officiel avec l'ASES ni le programme SENSAT.</p>
     </article>`;
   }
   function doPrint(htmlStr) {

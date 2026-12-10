@@ -1,4 +1,4 @@
-/* GaindéLab — "Escales": dated sky events seen from Senegal.
+/* SenSpaceLab — "Escales": dated sky events seen from Senegal.
  * Every figure here was copied from the source given next to it and checked on 2026-12-03.
  * Times are GMT, which is the legal time in Senegal (Africa/Dakar, UTC+0, no summer time).
  * Per city: c1 = first contact, max = maximum, c4 = last contact, alt = Sun altitude (deg, geometric),

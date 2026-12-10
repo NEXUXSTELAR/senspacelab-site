@@ -1,4 +1,4 @@
-/* GaindéLab — motion helpers (GLMotion). docs/DESIGN.md §2.7, contrats §5.
+/* SenSpaceLab — motion helpers (GLMotion). docs/DESIGN.md §2.7, contrats §5.
  * Durations and easings mirror tokens.css. In reduced motion we REPLACE instead of cutting:
  * any move becomes a 120 ms fade (GLMotion.animate does it for you).
  *

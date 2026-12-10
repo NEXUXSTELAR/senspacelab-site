@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/stars.js : 1 600 deterministic stars and the Sun for GLScene (lot A, agent A1).
+/* SenSpaceLab v7 — scene3d/stars.js : 1 600 deterministic stars and the Sun for GLScene (lot A, agent A1).
  * Same sky at every visit (mulberry32, seed 686): a third of the stars gather near the galactic plane (north galactic
  * pole RA 192.86°, Dec 27.13°, J2000), magnitudes follow a steep count law (many faint, few bright), colours go from
  * blue-white to orange like stellar temperatures. Not a star catalogue: a believable, still sky. The stars live in the

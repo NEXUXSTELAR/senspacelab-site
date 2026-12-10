@@ -1,4 +1,4 @@
-/* GaindéLab v7 — console of the Atelier (lot F3). docs/11_refonte_v7.md §5.2, R5 §8.5.
+/* SenSpaceLab v7 — console of the Atelier (lot F3). docs/11_refonte_v7.md §5.2, R5 §8.5.
  * Panel 'console': events of the flight (filters, search, a line seeks the chronologie) and, in Ingénieur mode, typed
  * commands: set orbit.hKm 520 · fault tx-off at 12h · goto 2027-03-21 · export csv passes · run 3d · help…
  * window.GLStudioConsole.parse(line) is pure (unit-testable); exec(line, ctx) acts through ctx.set and ctx.sim.
@@ -96,7 +96,7 @@
   const cell = x => x == null ? '' : typeof x === 'number' ? String(Math.round(x * 1000) / 1000).replace('.', ',') : /[;"\n]/.test(String(x)) ? '"' + String(x).replace(/"/g, '""') + '"' : String(x);
   const iso = t => new Date(t).toISOString().replace('.000Z', 'Z');
   function csv(sim, what, ctx) {
-    const head = '# GaindéLab, Atelier — simulation GLMissionSim, graine ' + sim.seed + ', pas de 10 s ; valeurs calculées (C), hypothèses listées dans la revue\n';
+    const head = '# SenSpaceLab, Atelier — simulation GLMissionSim, graine ' + sim.seed + ', pas de 10 s ; valeurs calculées (C), hypothèses listées dans la revue\n';
     if (what === 'passes') {
       const names = sim.names();
       return head + ['debut_utc;fin_utc;station;duree_min;elevation_max_deg;ecoute']
@@ -170,7 +170,7 @@
       case 'pause': sim.pause(); return { ok: true, text: 'Pause.' };
       case 'export': {
         sim.finishNow();
-        const name = 'gaindelab-' + p.what + '-graine' + sim.seed + '.csv', text = csv(sim, p.what, ctx);
+        const name = 'senspacelab-' + p.what + '-graine' + sim.seed + '.csv', text = csv(sim, p.what, ctx);
         F().download(name, text);
         return { ok: true, text: 'Fichier ' + name + ' (' + (text.split('\n').length - 2) + ' lignes).', file: name, csv: text };
       }

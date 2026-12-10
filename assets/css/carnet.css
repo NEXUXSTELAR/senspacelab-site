@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Moi (carnet.html), lot I. Things 3 in spirit: a quiet rail of views, one white sheet, rows that
+/* SenSpaceLab v7 — Moi (carnet.html), lot I. Things 3 in spirit: a quiet rail of views, one white sheet, rows that
  * open into cards in place. Tokens only (tokens.css); one shadow for what floats; transform and opacity only. */
 
 .mo-app { display: grid; grid-template-columns: 248px minmax(0, 1fr); height: calc(100vh - var(--bar-h)); height: calc(100dvh - var(--bar-h)); min-height: 520px; background: var(--bg); }
@@ -219,4 +219,9 @@ html[data-motion="reduced"] .mo-preview-arm { animation: none; transform: rotate
   .mo-app, .mo-main { display: block; height: auto; overflow: visible; padding: 0; background: #fff; }
   #attestations { display: block !important; max-width: none; }
   .mo-attest { border: 0; padding: 0; }
+}
+
+/* touch screens (pass v8): the views, the profile switch and the actions offer 44 px to a finger */
+@media (pointer: coarse) {
+  .mo-link, .mo-who-btn { min-height: var(--tap); }
 }

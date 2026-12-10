@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Observer, « le Sénégal vu d’en haut » (fusion of Observer, Carte and Impact v6; plan §5.5).
+/* SenSpaceLab v7 — Observer, « le Sénégal vu d’en haut » (fusion of Observer, Carte and Impact v6; plan §5.5).
  * A software space (contrats §3.1): rail = calques (Figma), canvas = map or globe, inspector = fiche, timeline = frise de
  * dates, status bar = cursor coordinates and pixel size.
  * Data (read only): GL_EO (11 real NASA GIBS layers, 1200 × 833 px over [-18.2, 12, -11, 17]), GL_IMPACT (13 sourced uses
@@ -11,7 +11,7 @@
  * Keys (GLCommands): H hide the layer · M ruler · ← → date · Espace play · Maj 1 the whole of Senegal · Échap cancel.
  * Map keyboard (focus on the map, with a measuring tool): arrows move the cross, Espace places a point, Entrée places a
  * point or closes a contour of 3 corners or more.
- * The student's measures go to localStorage 'gaindelab.carte' (.observer list, newest first), read by the Carnet. */
+ * The student's measures go to localStorage 'senspacelab.carte' (.observer list, newest first), read by the Carnet. */
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -25,6 +25,7 @@
   const reduced = () => (window.GLMotion ? GLMotion.reduced() : document.documentElement.dataset.motion === 'reduced') || document.documentElement.classList.contains('static');
   const mark = (t, o) => (window.GLMarks ? GLMarks.html(t, o) : esc(t));
   const TEST_GEO = 'tests/unit/geomesure.test.js', TEST_PHY = 'tests/unit/physics.test.js';
+  const ASSETS = (document.currentScript && document.currentScript.src || '').replace(/js\/pages\/observer\.js.*$/, '') || './assets/';
 
   // French typography on what this page writes from the data: narrow no-break space before : ; ? ! » and after «
   (function frenchSpaces(root) {
@@ -84,7 +85,7 @@
   ORDER.forEach(id => { const L = LAYERS[id]; st.vis[id] = id === 'vraie-couleur'; st.date[id] = (PAIRS[id] || [])[1] || L.dates[L.dates.length - 1]; st.op[id] = 1; st.cmpA[id] = (PAIRS[id] || [])[0] || L.dates[0]; });
 
   // pins (Épinglés), kept on this device
-  const PIN_KEY = 'gaindelab.observer.pins.v1';
+  const PIN_KEY = 'senspacelab.observer.pins.v1';
   let pins = [];
   try { pins = JSON.parse(localStorage.getItem(PIN_KEY) || '[]'); if (!Array.isArray(pins)) pins = []; } catch (e) { pins = []; }
   const savePins = () => { try { localStorage.setItem(PIN_KEY, JSON.stringify(pins)); } catch (e) { /* private mode */ } };
@@ -102,7 +103,10 @@
   /* ======================================================================== the vector calques (SVG in image pixels) */
   const px = (lon, lat) => G.toPx(lon, lat);
   let geoSvg = '';
-  const feats = (window.d3 && window.topojson && window.WORLD50) ? topojson.feature(WORLD50, WORLD50.objects.countries).features : [];
+  // the flat map draws Senegal and its five neighbours: data/eo/borders-sn.js (11 Kio, tools/borders-extract.js) instead of the
+  // whole world (vendor/world-50m.js, 756 Ko), which only the 2D globe of secours needs (loaded on demand, makeScene)
+  const TOPO = window.WORLD50 || window.GL_BORDERS_SN;
+  let feats = (window.d3 && window.topojson && TOPO) ? topojson.feature(TOPO, TOPO.objects.countries).features : [];
   const SN = feats.find(f => f.id === '686');
   if (feats.length) {
     const proj = d3.geoTransform({ point(x, y) { const p = px(x, y); this.stream.point(p[0], p[1]); } });
@@ -552,14 +556,14 @@
         fold('usage.sees', 'Ce que voit le satellite', `<p>${c.sees}</p>${L ? `<p class="ob-muted ob-small">Sur la carte : ${esc(NAME[L.id])}, ${esc(dateLabel(L.id, c.layer[1], true))}.</p>` : ''}`),
         fold('usage.who', 'Qui s’en sert', `<p>${c.who}</p>`),
         ms.length ? fold('usage.missions', 'Les missions qui y répondent', `<ul class="ob-mis">${ms.map(id => `<li><a href="missions.html?m=${id}">${esc(MIS[id].title)}</a> ${missionTag(id)}<br><small>${esc(MIS[id].what)}</small></li>`).join('')}</ul>`, { meta: ms.length }) : '',
-        // the status stays in view in the title of the fold: an idea of GaindéLab, written « Projet imaginé »
-        fold('usage.idea', `Et demain ? ${statusTag('imagined', 'Projet imaginé')}`, `<p>${c.idee}</p><p class="ob-muted ob-small">Idée de GaindéLab, pas un projet réel.</p>`),
+        // the status stays in view in the title of the fold: an idea of SenSpaceLab, written « Projet imaginé »
+        fold('usage.idea', `Et demain ? ${statusTag('imagined', 'Projet imaginé')}`, `<p>${c.idee}</p><p class="ob-muted ob-small">Idée de SenSpaceLab, pas un projet réel.</p>`),
         howMany(c),
         fold('usage.class', 'En classe', `<ul class="ob-links">${c.classe.map(([t, h]) => h ? `<li><a href="${esc(h)}">${esc(t)}</a></li>` : `<li>${esc(t)}</li>`).join('')}</ul>`, { meta: c.classe.length }),
         fold('usage.sources', 'Sources', `<p class="ob-src">${c.src.map(extLink).join(' · ')}${L ? ` · ${esc(E.credit_fr)}` : ''}</p>`, { meta: c.src.length + (L ? 1 : 0) }));
   }
   let store = {};
-  const KEY = 'gaindelab.carte';
+  const KEY = 'senspacelab.carte';
   function loadStore() { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); store = s && typeof s === 'object' ? s : {}; } catch (e) { store = {}; } return store; }
   function saveStore() { try { localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch (e) { return false; } }
   function cardEnquete(q) {
@@ -583,7 +587,7 @@
     const m = MIS[id], cs = MIS_PLACES[id] || [];
     return sec('', `<p class="ob-kicker">Mission</p><h2 class="ob-h">${esc(m.title)}</h2><p class="ob-tags">${missionTag(id)}</p><p class="ob-what">${esc(m.what)}</p>
         <p><a class="btn btn-sm btn-line" href="missions.html?m=${id}">Ouvrir la fiche de la mission <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        <p class="ob-muted ob-small ob-honest">${m.status === 'imagined' ? 'Projet imaginé par GaindéLab, sans lien avec un projet réel.' : 'GaindéLab est indépendant, sans lien officiel avec l’ASES ni SENSAT. <a href="a-propos.html">En savoir plus</a>'}</p>`) +
+        <p class="ob-muted ob-small ob-honest">${m.status === 'imagined' ? 'Projet imaginé par SenSpaceLab, sans lien avec un projet réel.' : 'SenSpaceLab est indépendant, sans lien officiel avec l’ASES ni SENSAT. <a href="a-propos.html">En savoir plus</a>'}</p>`) +
       folds(fold('mission.uses', 'Les usages auxquels elle répond', `<ul class="ob-links">${cs.map(c => `<li><button type="button" class="ob-link" data-go="usage:${c.id}">${esc(c.title)}</button> <small>${esc(c.place)}</small></li>`).join('')}</ul>`, { meta: cs.length }));
   }
   function renderCard() {
@@ -649,6 +653,7 @@
   const kmOf = (a, b) => { const [lo1, la1] = lonlat(a), [lo2, la2] = lonlat(b); return M.distanceKm(la1, lo1, la2, lo2); };
   const coord = ([x, y]) => { const [lon, lat] = G.toLonLat(x, y); return `${fr(Math.abs(lat), 2)}° ${lat >= 0 ? 'N' : 'S'}, ${fr(Math.abs(lon), 2)}° ${lon < 0 ? 'O' : 'E'}`; };
 
+  let closeR = 9;   // screen px around the first corner that closes a contour: 22 for a finger (set on pointerdown)
   function place(p) {
     p = clampImg(p);
     const t = st.tool;
@@ -659,7 +664,7 @@
     } else if (t === 'surface' || t === 'pixels') {
       if (st.closed) { st.pts = []; st.closed = false; st.result = null; }
       const f = st.pts[0];
-      if (st.pts.length >= 3 && Math.hypot(p[0] - f[0], p[1] - f[1]) < 9 / z.k) { closePoly(); return; }
+      if (st.pts.length >= 3 && Math.hypot(p[0] - f[0], p[1] - f[1]) < closeR / z.k) { closePoly(); return; }
       st.pts.push(p);
     } else if (t === 'ndvi') { st.pts = [p]; st.result = ndviAt(p); }
     drawMeasure(); renderMeasure();
@@ -780,24 +785,55 @@
   }
 
   /* ======================================================================== pointer and keyboard on the map */
-  let drag = null, downAt = null;
+  /* one finger (or the mouse) drags, two fingers pinch to zoom around their middle (pass v8: phones). A finger that
+   * wobbles less than 10 px still counts as a tap (4 px for the mouse); after a pinch, lifting the last finger places nothing. */
+  let drag = null, downAt = null, pinch = null;
+  const fingers = new Map();
+  const midDist = () => { const [a, b] = [...fingers.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)) }; };
+  function startPinch() {
+    const m = midDist(), r = box();
+    pinch = { d: m.d, k: z.k, wx: (m.x - r.left - z.x) / z.k, wy: (m.y - r.top - z.y) / z.k };
+    drag = null; mapEl.classList.remove('is-dragging');
+  }
+  function endFinger(e) {
+    fingers.delete(e.pointerId);
+    if (pinch && fingers.size < 2) { pinch = null; drag = null; z.userMoved = true; status(); }
+  }
   mapEl.addEventListener('pointerdown', e => {
     if (e.button > 1 || st.view !== 'map' || e.target.closest('.ob-zoom, .ob-handle, .ob-hud')) return;
-    downAt = { x: e.clientX, y: e.clientY };
+    if (e.pointerType === 'touch') {
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { mapEl.setPointerCapture(e.pointerId); } catch (err) { /* already released */ }
+      if (fingers.size === 2) { startPinch(); return; }
+      if (fingers.size > 2 || pinch) return;
+    }
+    downAt = { x: e.clientX, y: e.clientY, slop: e.pointerType === 'mouse' ? 4 : 10 };
+    closeR = e.pointerType === 'touch' ? 22 : 9;
     drag = { x: e.clientX - z.x, y: e.clientY - z.y, moved: false };
     mapEl.setPointerCapture(e.pointerId);
   });
+  mapEl.addEventListener('pointercancel', e => { endFinger(e); drag = null; mapEl.classList.remove('is-dragging'); });
   mapEl.addEventListener('pointermove', e => {
+    if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch) {
+      if (fingers.size < 2) return;
+      const m = midDist(), r = box(), nk = Math.max(z.min, Math.min(z.max, pinch.k * m.d / pinch.d));
+      z.k = nk; z.x = m.x - r.left - pinch.wx * nk; z.y = m.y - r.top - pinch.wy * nk; z.userMoved = true; applyZ();
+      return;
+    }
     const w = toWorld(e);
     st.hover = inImage(w) ? w : null;
     if (drag) {
-      if (!drag.moved && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 4) { drag.moved = true; mapEl.classList.add('is-dragging'); }
+      if (!drag.moved && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > downAt.slop) { drag.moved = true; mapEl.classList.add('is-dragging'); }
       if (drag.moved) { z.x = e.clientX - drag.x; z.y = e.clientY - drag.y; z.userMoved = true; applyZ(); }
     }
     if (st.tool !== 'pan') { st.cur = clampImg(w); drawMeasure(); }
     status();
   });
   mapEl.addEventListener('pointerup', e => {
+    const wasPinch = !!pinch || (fingers.size > 1);
+    endFinger(e);
+    if (wasPinch) { drag = null; return; }
     const d = drag; drag = null; mapEl.classList.remove('is-dragging');
     if (!d || d.moved) return;
     if (st.tool === 'pan') {
@@ -850,7 +886,7 @@
   }
 
   /* ======================================================================== globe -> map */
-  let scene = null, globe = null;
+  let scene = null, globe = null, worldLoad = null;
   function makeScene() {
     if (scene || globe) return;
     // lot A: GLScene keeps one WebGL renderer per page and falls back to 2D by itself
@@ -863,10 +899,19 @@
         scene = GLScene.create(host, { quality: 'auto', label: 'La Terre et le Sénégal', time: Date.now(), view: { lat: 12, lon: -5 } });
         if (scene.setEarth) scene.setEarth({ night: true, clouds: false, terminator: true, senegal: true, dakar: true });
         $('[data-ob-globe-cv]', app).hidden = true;
-        $('[data-ob-globe-cap]', app).textContent = 'La Terre éclairée par le Soleil à l’heure de ton appareil (scène commune de GaindéLab). Glisse pour la faire tourner.';
+        $('[data-ob-globe-cap]', app).textContent = 'La Terre éclairée par le Soleil à l’heure de ton appareil (scène commune de SenSpaceLab). Glisse pour la faire tourner.';
         return;
       } catch (err) { scene = null; }
     }
+    if (!window.WORLD50) {
+      if (!worldLoad) worldLoad = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = ASSETS + 'vendor/world-50m.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); })
+        .then(() => { if (window.topojson && window.WORLD50) feats = topojson.feature(WORLD50, WORLD50.objects.countries).features; }, () => { /* keeps the six countries */ })
+        .then(() => { if (!scene && !globe) { makeGlobe(); if (globe && st.view === 'globe') { globe.reset(); globe.spin(true); } } });
+      return;
+    }
+    makeGlobe();
+  }
+  function makeGlobe() {
     globe = makeGlobe2D($('[data-ob-globe-cv]', app));
     $('[data-ob-globe-cap]', app).textContent = 'Globe dessiné en 2D : projection orthographique, frontières Natural Earth au 1:50 M. Glisse pour le faire tourner.';
   }
@@ -1051,8 +1096,10 @@
 
   // first visit of the session with no target in the address: the globe turns, dives on Senegal, then the map
   let seen = true;
-  try { seen = sessionStorage.getItem('gaindelab.observer.intro') === '1'; sessionStorage.setItem('gaindelab.observer.intro', '1'); } catch (e) { seen = true; }
-  if (!explicit && !seen && !reduced()) {
+  try { seen = sessionStorage.getItem('senspacelab.observer.intro') === '1'; sessionStorage.setItem('senspacelab.observer.intro', '1'); } catch (e) { seen = true; }
+  // phones and data saver: no globe at the first visit, three.js and its textures load only when « Globe » is chosen
+  const light = (() => { try { return matchMedia('(max-width: 767px), (max-height: 500px)').matches || !!(navigator.connection && navigator.connection.saveData); } catch (e) { return false; } })();
+  if (!explicit && !seen && !reduced() && !light) {
     setView('globe', { instant: true });
     setTimeout(() => { if (st.view === 'globe') diveToMap(); }, 700);
   }

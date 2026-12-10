@@ -1,4 +1,4 @@
-/* GaindéLab v7 — parcours.html (lot H, Cours): the 8 paths plus « Juste curieux » (plan §8.2, R6 §10), each an
+/* SenSpaceLab v7 — parcours.html (lot H, Cours): the 8 paths plus « Juste curieux » (plan §8.2, R6 §10), each an
  * ordered list of lessons drawn from the catalogue below, and the personal logbook (#carnet) built on GLProgress.
  * A lesson of the V1 set opens in the lesson reader (lecon.html?l=<id or code>); the others are written « en préparation »
  * without a link. Durations are those of the programme (R6 §8). Reset asks for confirmation inside the page.
@@ -16,22 +16,24 @@
     B5: ['Un pixel, c’est combien de mètres au sol ?', 15, 'pixel-sol'], B6: ['Le NDVI : voir pousser le mil depuis l’espace', 15, 'ndvi'],
     B7: ['Vie et mort de GaindéSat-1A', 15, 'vie-1a'],
     C1: ['Gravitation universelle et vitesse de satellisation', 30, 'gravitation'], C2: ['Troisième loi de Kepler et orbite géostationnaire', 30, 'kepler-geostationnaire'],
-    C3: ['Énergie d’un satellite et changement d’orbite', 30], C4: ['L’exercice STIDD 2026, lu par un ingénieur', 35, 'stidd-2026'],
-    C5: ['Fusée : composition des vitesses et Tsiolkovski', 30, 'fusee-tsiolkovski'], C6: ['De la cellule photoélectrique au panneau solaire', 25],
-    C7: ['Circuits oscillants et réception radio', 25], C8: ['Bases deux et seize, et le vrai message de 1A', 25],
-    D1: ['Éléments orbitaux, TLE et SGP4', 45], D2: ['J2 et orbite héliosynchrone', 45, 'j2-heliosynchrone'],
+    C3: ['Énergie d’un satellite et changement d’orbite', 30, 'energie-orbite'], C4: ['L’exercice STIDD 2026, lu par un ingénieur', 35, 'stidd-2026'],
+    C5: ['Fusée : composition des vitesses et Tsiolkovski', 30, 'fusee-tsiolkovski'], C6: ['De la cellule photoélectrique au panneau solaire', 25, 'cellule-panneau'],
+    C7: ['Circuits oscillants et réception radio', 25, 'circuit-oscillant'], C8: ['Bases deux et seize, et le vrai message de 1A', 25, 'bases-message'],
+    D1: ['Éléments orbitaux, TLE et SGP4', 45, 'elements-tle-sgp4'], D2: ['J2 et orbite héliosynchrone', 45, 'j2-heliosynchrone'],
     D3: ['Géométrie de visibilité et passages', 40, 'visibilite-passages'], D4: ['Le bilan de liaison, ligne par ligne', 60, 'bilan-liaison'],
-    D5: ['Doppler et suivi d’un passage', 40], D6: ['Bilan d’énergie et angle β', 45, 'energie-beta'], D7: ['Dimensionner la batterie', 40],
-    D8: ['Télédétection quantitative', 50], D9: ['Trames réelles de GaindéSat-1A', 60], D10: ['Thermique d’un CubeSat', 45],
-    D11: ['ADCS : savoir où l’on pointe', 60], D12: ['Décroissance orbitale et activité solaire', 45, 'decroissance'],
-    D13: ['Chaîne de traitement d’une image', 45],
-    E1: ['Ingénierie système : exigences, budgets, marges, revues', 60], E2: ['GaindéSat-1A de bout en bout', 60],
-    E3: ['Segment sol : stations, réseau, capacité', 45], E4: ['Constellations et revisite', 60], E5: ['Collecte de données au sol', 45],
-    E6: ['AIS spatial et pêches', 45], E7: ['Du besoin à l’impact mesuré', 60], E8: ['Fin de vie, débris et règles', 30],
-    E9: ['Atelier de recherche : données, méthodes, sujets', 60],
+    D5: ['Doppler et suivi d’un passage', 40, 'doppler-passage'], D6: ['Bilan d’énergie et angle β', 45, 'energie-beta'], D7: ['Dimensionner la batterie', 40, 'batterie'],
+    D8: ['Télédétection quantitative', 50, 'teledetection-quantitative'], D9: ['Trames réelles de GaindéSat-1A', 60, 'trames-reelles-1a'], D10: ['Thermique d’un CubeSat', 45, 'thermique-cubesat'],
+    D11: ['ADCS : savoir où l’on pointe', 60, 'adcs-pointage'], D12: ['Décroissance orbitale et activité solaire', 45, 'decroissance'],
+    D13: ['Chaîne de traitement d’une image', 45, 'chaine-image'],
+    E1: ['Ingénierie système : exigences, budgets, marges, revues', 60, 'ingenierie-systeme'], E2: ['GaindéSat-1A de bout en bout', 60, 'gaindesat-1a-bout-en-bout'],
+    E3: ['Segment sol : stations, réseau, capacité', 45, 'segment-sol'], E4: ['Constellations et revisite', 60, 'constellations-revisite'], E5: ['Collecte de données au sol', 45, 'stocker-retransmettre'],
+    E6: ['AIS spatial et pêches', 45, 'ais-peche'], E7: ['Du besoin à l’impact mesuré', 60, 'besoin-impact'], E8: ['Fin de vie, débris et règles', 30, 'fin-de-vie'],
+    E9: ['Atelier de recherche : données, méthodes, sujets', 60, 'atelier-recherche'],
   };
-  /** Lessons written in this version (plan §8.2 V1, plus the university lessons of cours-b.js). */
-  const AVAILABLE = new Set(['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'C1', 'C2', 'C4', 'C5', 'D2', 'D3', 'D4', 'D6', 'D12']);
+  /** Lessons written in this version: all 46 (cours.js, cours-b.js, then cours-c, -d1, -d2, -e1, -e2 added on 7/12/2026). */
+  const AVAILABLE = new Set(['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7',
+    'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'D11', 'D12', 'D13',
+    'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9']);
   const ANNALES = { 'bac-s2': ['Annale : Bac S2 2026, exercice 3, question par question', 40], 'bac-stidd': ['Annale : Bac STIDD 2026, exercice 3, question par question', 40] };
   const PATHS = {
     college: 'A1,A2,A5,A6,A7,A8,A4,A3,A9', lycee: 'A1,B1,B2,B3,B4,B5,B6,B7', terminale: 'C1,C2,C3,C5,C6,C7,C8,annale:bac-s2',
@@ -119,7 +121,7 @@
     const blob = new Blob([P.export()], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `gaindelab-carnet-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `senspacelab-carnet-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     say('Carnet téléchargé : garde ce fichier pour le montrer à ton professeur.');

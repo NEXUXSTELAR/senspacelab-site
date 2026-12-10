@@ -1,4 +1,4 @@
-/* GaindéLab v7 — annales.html (lot H, Cours): the Bac 2026 exercises, question by question, in the software shell. */
+/* SenSpaceLab v7 — annales.html (lot H, Cours): the Bac 2026 exercises, question by question, in the software shell. */
 .an-app { --inspector-w: 340px; }
 .an-h1 { font-family: var(--f-serif); font-weight: 400; font-size: 22px; line-height: 28px; letter-spacing: -0.01em; padding: 8px 8px 0; }
 .an-rail-lead { padding: 0 8px 8px; font-size: var(--t-small); line-height: var(--lh-small); color: var(--ink-3); }
@@ -72,3 +72,30 @@
   .an-canvas { padding-bottom: 96px; }
 }
 @media (max-width: 600px) { .an-input { width: 140px; } .an-data { grid-template-columns: 1fr; } }
+
+/* pass v8, phones (360 × 740 to 412 × 915, and 844 × 390 sideways): the toolbar fits, the statement sheet slides behind
+ * the bottom tab bar (never over it), a tap on it opens it half way (annales.js), every control takes a finger */
+@media (max-width: 1023px) {
+  .an-app .gl-inspector .gl-insp-section:first-of-type h2 { cursor: pointer; }
+}
+@media (max-width: 767px) {
+  .an-app .gl-crumb, .an-app .gl-tool-sep, .an-score { display: none; }   /* « Cours » is in the tab bar, the count in the question head */
+  .an-app .gl-toolbar { gap: 4px; padding-inline: 4px; }
+  .an-canvas { padding: 16px 16px 96px; }
+  .an-q-ask { font-size: 22px; line-height: 29px; margin: 8px 0 16px; }
+  .an-try { padding: 12px; gap: 8px; }
+  .an-try-l { flex-basis: 100%; }
+  .an-input { flex: 1 1 120px; width: auto; }
+  .an-sol { padding: 12px 14px; }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .an-app { --toolbar-h: 48px; }
+  .an-app .gl-toolbar .gl-icon-btn { width: 44px; height: 44px; }
+  .an-app .gl-seg > button { height: 44px; }
+  .an-input { height: 44px; font-size: 16px; }
+  .an-app .btn { min-height: 44px; }
+  .an-qitem { min-height: 48px; }
+  .an-go-a { min-height: 56px; align-items: center; }
+  .an-src a { display: inline-flex; align-items: center; min-height: 44px; }
+  .an-app .gl-crumb a { display: inline-flex; align-items: center; min-height: 44px; }
+}

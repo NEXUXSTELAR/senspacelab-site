@@ -1,4 +1,4 @@
-/* GaindéLab v7 — missions/scenes/common.js : small DOM helpers shared by the mission scenes (lot E, agent E3).
+/* SenSpaceLab v7 — missions/scenes/common.js : small DOM helpers shared by the mission scenes (lot E, agent E3).
  * Needs missions/scenes.js first. Exposes GLMissionScenes.ui (internal to the scenes). */
 (function () {
   'use strict';
@@ -105,8 +105,8 @@
    * On the stage: at most one short pill (status + name), top left. Explanations, legends, counts and the method go in
    * a foldable « Données » section of the panel, beside the scene (or under it when the figure is narrow).
    * Closed by default under 760 px of window height and on a phone (width <= 600), open elsewhere ; the student's choice
-   * is kept for the session: sessionStorage gaindelab.panels.mission-scene = 'open' | 'closed' (shared by all scenes). */
-  const FOLD_KEY = 'gaindelab.panels.mission-scene';
+   * is kept for the session: sessionStorage senspacelab.panels.mission-scene = 'open' | 'closed' (shared by all scenes). */
+  const FOLD_KEY = 'senspacelab.panels.mission-scene';
   let foldSeq = 0;
   function foldDefault() {
     try { const v = sessionStorage.getItem(FOLD_KEY); if (v === 'open' || v === 'closed') return v === 'open'; } catch (e) { /* private mode */ }

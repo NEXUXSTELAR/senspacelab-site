@@ -1,4 +1,4 @@
-/* GaindéLab — the single command registry (GLCommands). docs/v7/contrats.md §4. Plan §3.3.
+/* SenSpaceLab — the single command registry (GLCommands). docs/v7/contrats.md §4. Plan §3.3.
  * It feeds the palette (Ctrl K), context menus, the status bar and the "?" shortcut sheet:
  * a shortcut that is shown is a shortcut that works (it is bound through GLKeys when registered).
  * Classic <script> (window.GLCommands) and CommonJS (tests/unit/commands.test.js): search and ranking are pure.
@@ -22,7 +22,7 @@
 })(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
   const GROUPS = ['Calcul', 'Récents', 'Aller à', 'Missions', 'Leçons', 'Simulations et outils', 'Observer', 'Données', 'Actions'];
-  const USAGE_KEY = 'gaindelab.commands.v1';
+  const USAGE_KEY = 'senspacelab.commands.v1';
   const cmds = new Map();
   const providers = [];
   const listeners = new Set();

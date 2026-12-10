@@ -1,4 +1,4 @@
-/* GaindéLab — keyboard (GLKeys). docs/v7/contrats.md §4. Plan §3.4.
+/* SenSpaceLab — keyboard (GLKeys). docs/v7/contrats.md §4. Plan §3.4.
  * Classic <script> (window.GLKeys) and CommonJS (tests/unit/keys.test.js): the matching logic is pure.
  *
  * Reading rules (AZERTY-safe):

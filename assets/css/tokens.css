@@ -1,4 +1,4 @@
-/* GaindéLab v7 — design tokens « Calcaire et nuit d'orbite ».
+/* SenSpaceLab v7 — design tokens « Calcaire et nuit d'orbite ».
  * Source of truth: docs/DESIGN.md §2 (plan docs/11_refonte_v7.md §2). Contrasts and OKLab distances are
  * recomputed by tests/unit/tokens.test.js from the hex values below: change a value, run `npm test`.
  * Fonts are self-hosted (file:// offline): Newsreader (story), IBM Plex Sans (tool), IBM Plex Mono (figures).
@@ -111,6 +111,12 @@
   /* software grid (§2.6) */
   --bar-h: 56px; --toolbar-h: 44px; --rail-w: 240px; --rail-w-folded: 56px; --inspector-w: 320px; --timeline-h: 160px; --status-h: 28px;
   --tabbar-h: 0px;  /* phone bottom bar, set below 768 px */
+  /* safe areas (notch, home indicator, gesture bar): layout.html sets viewport-fit=cover, so the shell pads itself.
+   * --dock-b is what the bottom bar really covers (bar + home indicator): use it, not --tabbar-h, to keep a fixed thing above it. */
+  --safe-t: env(safe-area-inset-top, 0px); --safe-r: env(safe-area-inset-right, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px);
+  --dock-b: calc(var(--tabbar-h) + var(--safe-b));
+  --tap: 44px;      /* minimum touch target on phones and touch screens (pass v8) */
+  --sheet-peek: 64px; /* what the inspector sheet shows of itself when folded (phone and tablet, < 1024 px) */
 
   /* ---------------------------------------------------------- motion (§2.7) */
   --dur-1: 80ms;  --dur-2: 120ms; --dur-3: 180ms; --dur-4: 240ms; --dur-5: 320ms; --dur-enter: 600ms; --dur-scene: 1200ms;
@@ -178,6 +184,15 @@
   }
 }
 @media (max-height: 560px) { :root { --timeline-h: 96px; --s-6: 24px; } }
+/* phone pass (v8): dense interface text 15/22 on phones (read at arm's length on small cheap screens); the bottom bar
+ * goes down to 48 px in landscape (a 740 × 360 phone keeps room for the page). Comes after compact mode on purpose. */
+@media (max-width: 767px) {
+  :root { --t-dense: 15px; --lh-dense: 22px; }
+}
+@media (max-width: 767px) and (max-height: 500px) { :root { --tabbar-h: 48px; } }
+/* touch screens: compact mode must not shrink the toolbar under its 44 px controls (a 360 × 740 phone is also
+ * « ≤ 760 px high »): 48 px, a 44 px control and 2 px of air (integration v8, docs/demandes/v8-cours.md n° 3) */
+@media (pointer: coarse) { :root { --toolbar-h: 48px; } }
 
 /* reduced motion: system setting, unless the user chose "Mouvement : complet" in Moi (html[data-motion="full"]).
  * We replace instead of cutting: moves become 120 ms fades (shell components read --move). */

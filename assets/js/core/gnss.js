@@ -1,4 +1,4 @@
-/* GaindéLab — 2-D satellite positioning teaching model (a flat map, distances in km).
+/* SenSpaceLab — 2-D satellite positioning teaching model (a flat map, distances in km).
  * Pure engine (no DOM). UMD: window.GLGnss in the browser, module.exports in Node.
  * Each "satellite" i sits at a known point (x, y). The receiver measures the travel time of the
  * signal and turns it into a distance d = c * dt. A receiver clock error adds the same c * err to

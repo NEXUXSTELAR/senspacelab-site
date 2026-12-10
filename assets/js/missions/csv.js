@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLMissionsCSV: CSV export of the Salle des missions (lot E, agent E1).
+/* SenSpaceLab v7 — GLMissionsCSV: CSV export of the Salle des missions (lot E, agent E1).
  *   GLMissionsCSV.toCSV(rows, columns, { sep = ';', bom = true }) -> string
  *     rows: [{ key: value | { text, sort } }] ; columns: [{ key, label }]
  *     RFC 4180 quoting (quote, separator, CR or LF inside a field) ; CRLF line ends ; UTF-8 BOM for spreadsheets.

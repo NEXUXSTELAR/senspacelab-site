@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLMissionsTable: the engineers' table of the Salle des missions (lot E, agent E1). Plan §5.1.
+/* SenSpaceLab v7 — GLMissionsTable: the engineers' table of the Salle des missions (lot E, agent E1). Plan §5.1.
  * Pure part (node --test, tests/unit/missions-view.test.js):
  *   GLMissionsTable.COLUMNS, STATUS_ORDER, LABELS
  *   GLMissionsTable.facts(mission, env) -> { id, title, status, label, cells: { alt, inc, … } }
@@ -258,7 +258,7 @@
       const rows = sortRows(ctx.rows(), sortKey, dir);
       const sel = ctx.selection();
       body.innerHTML = rows.map(r => `<tr data-mission="${esc(r.id)}" data-status="${esc(r.status)}" tabindex="-1" aria-selected="${sel.has(r.id)}"${ctx.current() === r.id ? ' class="is-current"' : ''}>
-          <td class="mx-tb-sel"><input type="checkbox" data-tb-check aria-label="Sélectionner ${esc(r.title)}"${sel.has(r.id) ? ' checked' : ''}></td>
+          <td class="mx-tb-sel"><label class="mx-tb-hit"><input type="checkbox" data-tb-check aria-label="Sélectionner ${esc(r.title)}"${sel.has(r.id) ? ' checked' : ''}></label></td>
           ${COLUMNS.map(cl => cl.key === 'title'
             ? `<th scope="row"><button type="button" class="mx-tb-open" data-open="${esc(r.id)}" title="${esc(r.title)}">${esc(r.short)}</button></th>`
             : cl.key === 'status' ? `<td><span class="status" data-status="${esc(r.status)}">${esc(r.label)}</span></td>`
@@ -273,6 +273,8 @@
       const o = e.target.closest('[data-open]'); if (o) { ctx.open(o.dataset.open, o); return; }
       if (e.target.closest('[data-tb-csv]')) { ctx.exportCSV(sortRows(ctx.rows(), sortKey, dir)); return; }
       if (e.target.closest('[data-tb-compare]')) { ctx.compare(); return; }
+      // the selection cell only selects (change event): focusing the row here re-renders it before the label can tick its box
+      if (e.target.closest('.mx-tb-hit')) return;
       const tr = e.target.closest('tr[data-mission]'); if (tr && !e.target.closest('.gl-mark')) ctx.focus(tr.dataset.mission);
     }
     function onChange(e) { const c = e.target.closest('[data-tb-check]'); if (c) ctx.toggleSelect(c.closest('tr').dataset.mission, c.checked); }

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLMissionsRegistry: the dated register of the missions, horizontal zoom (lot E, agent E1). Plan §5.1, §4.6.
+/* SenSpaceLab v7 — GLMissionsRegistry: the dated register of the missions, horizontal zoom (lot E, agent E1). Plan §5.1, §4.6.
  * Pure part (node --test):
  *   parseDate('2024-08-16' | '2026-03' | '2026' | '?') -> { t, t1, prec: 'day'|'month'|'year' } | null (unknown: never placed on a date)
  *   lanes(missions, { imaginedLane = true }) -> [{ id, title, status, events: [{ t, t1, prec, kind: 'fact'|'expected'|'unknown'|'log', label, date, src, verified }], span }]
@@ -59,7 +59,7 @@
       const byDate = new Map();
       for (const m of imagined) for (const l of (m.log || []).slice(0, 1)) { const k = l.date; if (!byDate.has(k)) byDate.set(k, []); byDate.get(k).push(m); }
       const ev = [...byDate.entries()].map(([date, ms]) => Object.assign({ kind: 'log', label: `${ms.length} fiche${ms.length > 1 ? 's' : ''} de projet imaginé rédigée${ms.length > 1 ? 's' : ''} : ${ms.map(m => m.title.split(/[,:]/)[0]).join(', ')}`, date, mission: ms[0].id, ids: ms.map(m => m.id) }, parseDate(date))).filter(e => e.t != null);
-      out.push({ id: 'gaindelab', title: 'Projets imaginés (GaindéLab)', status: 'imagined', label: 'Projet imaginé', events: ev, span: null });
+      out.push({ id: 'senspacelab', title: 'Projets imaginés (SenSpaceLab)', status: 'imagined', label: 'Projet imaginé', events: ev, span: null });
     }
     return out;
   }
@@ -116,7 +116,7 @@
       host.innerHTML = `<div class="mx-reg-axis" style="--w:${L.width}px">${L.ticks.map(t => `<span class="${t.major ? 'is-major' : ''}" style="left:${t.x.toFixed(1)}px">${t.label}</span>`).join('')}
           <i class="mx-reg-today" style="left:${L.x(today).toFixed(1)}px"><span>${esc(ctx.todayLabel || 'aujourd’hui')}</span></i></div>
         ${L.lanes.map(l => `<div class="mx-reg-lane${cur === l.id ? ' is-current' : ''}" data-lane="${esc(l.id)}" data-status="${esc(l.status)}">
-          <div class="mx-reg-name"><button type="button" data-open="${esc(l.id === 'gaindelab' ? '' : l.id)}"${l.id === 'gaindelab' ? ' disabled' : ''}>${esc(l.title)}</button><span class="status" data-status="${esc(l.status)}">${esc(l.label)}</span></div>
+          <div class="mx-reg-name"><button type="button" data-open="${esc(l.id === 'senspacelab' ? '' : l.id)}"${l.id === 'senspacelab' ? ' disabled' : ''}>${esc(l.title)}</button><span class="status" data-status="${esc(l.status)}">${esc(l.label)}</span></div>
           <div class="mx-reg-track" style="width:${L.width}px">
             ${L.ticks.filter(t => t.major).map(t => `<i class="mx-reg-grid" style="left:${t.x.toFixed(1)}px"></i>`).join('')}
             ${l.span ? `<i class="mx-reg-span" style="left:${l.span.x.toFixed(1)}px;width:${l.span.w.toFixed(1)}px" title="${esc(l.span.label)}"></i>` : ''}
@@ -135,7 +135,7 @@
         detail.innerHTML = `<b>${esc(dateLabel(ev.date))}</b> · ${esc(ev.label)}${S ? ` · source : <a href="${esc(ctx.sourceHref(ev.src))}">${esc(S.publisher || S.label)}</a>` : ''}${ev.verified ? ` · vérifié le ${esc(dateLabel(ev.verified))}` : ''}`;
         el.querySelectorAll('.mx-reg-ev[aria-pressed]').forEach(x => x.removeAttribute('aria-pressed'));
         b.setAttribute('aria-pressed', 'true');
-        if (lane.id !== 'gaindelab') ctx.focus(lane.id);
+        if (lane.id !== 'senspacelab') ctx.focus(lane.id);
       }
     }
     function zoom(f) {

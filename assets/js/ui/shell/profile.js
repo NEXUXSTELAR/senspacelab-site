@@ -1,5 +1,5 @@
-/* GaindéLab — the profile kept on this device (GLProfile). docs/v7/contrats.md §6.
- * localStorage 'gaindelab.profile.v1' = {
+/* SenSpaceLab — the profile kept on this device (GLProfile). docs/v7/contrats.md §6.
+ * localStorage 'senspacelab.profile.v1' = {
  *   v: 1, depth: 'decouverte' | 'lycee' | 'ingenieur', motion: 'system' | 'reduced' | 'full', name: '',
  *   lastVisit: ISO date of the current visit day, prevVisit: ISO date of the previous visit day (for "Depuis ta dernière visite"),
  *   resume: { title, url } (last tool page), audience: 'college' | 'lycee' | 'etudiant' | 'enseignant' | 'ingenieur' | 'curieux' | null }
@@ -7,7 +7,7 @@
  */
 (function (root) {
   'use strict';
-  const KEY = 'gaindelab.profile.v1';
+  const KEY = 'senspacelab.profile.v1';
   const DEPTHS = ['decouverte', 'lycee', 'ingenieur'];
   const MOTIONS = ['system', 'reduced', 'full'];
   const listeners = new Set();

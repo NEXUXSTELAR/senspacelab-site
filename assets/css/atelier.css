@@ -1,4 +1,4 @@
-/* GaindéLab v7 — atelier.css : the shell of the Atelier de mission (lot F1). Plan §5.2, DESIGN §2.
+/* SenSpaceLab v7 — atelier.css : the shell of the Atelier de mission (lot F1). Plan §5.2, DESIGN §2.
  * Layout from shell.css (.gl-app: toolbar 44 · rail 240 · view · inspector 320 · panels 160 · clock 28), no page scroll.
  * Views (F2) live in studio-views.css (.sv-*), panels and flight (F3) in studio-panels.css (.sp-*). Prefix here: .st-
  */
@@ -339,5 +339,42 @@ html.embed .st-app { height: 100vh; height: 100dvh; min-height: 0; }
   .st-crumb-btn { max-width: 104px; }
   .st-mode { flex: none; }
 }
+/* ------------------------------------------------------------ touch screens (pass v8, docs/journal_v8-missions.md)
+ * A finger needs 44 × 44 px (--tap). The shell enlarges its own controls; these are the Atelier's. */
+@media (pointer: coarse) {
+  .st-crumb-btn { min-height: var(--tap); }
+  .st-panel-bar { height: var(--tap); }
+  .st-panels[data-folded="true"] { height: var(--tap); }
+  .st-panel-tabs button { height: var(--tap); }
+  .st-var, .st-mod { min-height: var(--tap); }
+  .st-v-table td { height: var(--tap); }
+  .st-g-steps { gap: 0; }
+  .st-g-steps button { position: relative; width: 26px; height: 26px; margin: 0 4px; }
+  .st-g-steps button::after { content: ""; position: absolute; inset: -9px -6px; }
+  .st-panel-grip { position: relative; }
+  .st-panel-grip::after { content: ""; position: absolute; inset: -12px 0; }
+  /* .gl-sheet-grip: 44 px finger zone from shell.css (integration v8) */
+}
+@media (pointer: coarse) and (max-width: 1023px) {
+  /* the bottom panels and the inspector peek take the 44 px tab bar of the panels into account */
+  html:not(.embed) .st-app { padding-bottom: 44px; }
+}
+/* phone: the mission name keeps its room in the toolbar (it was clipped by the mode switch once the buttons grew to 44 px) */
+@media (max-width: 559px) {
+  .st-crumb { flex: 0 1 auto; min-width: 48px; overflow: hidden; }
+  .st-crumb-btn { min-width: 0; max-width: 100%; }
+  .st-crumb-btn b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .st-toolbar > .gl-tool-sep { display: none; }
+}
+/* 360 px phones: every toolbar button stays reachable (the « i » of the inspector was cut at the right edge) */
+@media (max-width: 389px) {
+  .st-toolbar { gap: 2px; padding: 0 4px; }
+  .st-mode > button { padding: 0 6px; }
+  .st-crumb { min-width: 40px; }
+  .st-crumb-btn svg { display: none; }
+}
+/* a hidden inspector leaves no empty band above the bottom bar */
+@media (max-width: 1023px) { html:not(.embed) .st-app[data-inspector="hidden"] { padding-bottom: 0; } }
+
 /* scrolling panels hold their own absolutely placed helpers (screen-reader text), never the page */
 @media (min-width: 1024px) { .st-rail, .st-inspector { position: relative; } }

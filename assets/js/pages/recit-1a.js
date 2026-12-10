@@ -1,4 +1,4 @@
-/* GaindéLab v7 — page « GaindéSat-1A, 523 jours » (gaindesat-1a.html), lot D, agent D2. Plan docs/11_refonte_v7.md §4.8.
+/* SenSpaceLab v7 — page « GaindéSat-1A, 523 jours » (gaindesat-1a.html), lot D, agent D2. Plan docs/11_refonte_v7.md §4.8.
  *
  * Editorial story (Newsreader) + technical proofs (Plex Mono, S/C/H marks). Every figure comes from:
  *   - a row of GL_MISSIONS['gaindesat-1a'] (mark S with a GL_SOURCES id, or mark C: the calc is run here by its engine),
@@ -167,30 +167,56 @@
   }
 
   /* ------------------------------------------------------------------ the Player, on one scene */
-  const exposed = W.__recit = { rows: allRows };
+  const exposed = W.__recit = { rows: allRows, scene: null, cube: null };
   const host = $('[data-player-host]');
   let scene = null, player = null;
   const has3d = W.GLScene && GLScene.supported && GLScene.supported();
+  // v8 (phone, slow connection): three.js and the Earth textures (about 1 MB) load only when the replay comes near the
+  // screen, or at « Voir le rejeu ». Until then the Player drives a queue that keeps the last call of each kind.
+  function near(el, fn, margin) {
+    if (!el) return;
+    if (!('IntersectionObserver' in W)) { fn(); return; }
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: margin || '600px 0px' });
+    io.observe(el);
+  }
+  function sceneQueue() {
+    const q = new Map(), list = [];
+    let real = null;
+    const p = { attach(s) { real = s; list.splice(0).forEach(c => { if (!c) return; const [fn, a] = c; try { s[fn](...a); } catch (e) { /* replayed */ } }); q.clear(); } };
+    ['setEarth', 'setTime', 'setOrbit', 'removeOrbit', 'setSatellite', 'setStations', 'state', 'flyTo', 'follow', 'pause', 'resume', 'dispose', 'quality'].forEach(fn => {
+      p[fn] = (...a) => {
+        if (real) return real[fn](...a);
+        // setTime, state and pause / resume are called many times: only the last one matters, in its place
+        const key = fn === 'pause' || fn === 'resume' ? 'run' : fn;
+        if (key === 'setTime' || key === 'state' || key === 'run') { if (q.has(key)) list[q.get(key)] = null; q.set(key, list.length); }
+        list.push([fn, a]);
+        return fn === 'flyTo' ? Promise.resolve({ done: false }) : p;
+      };
+    });
+    return p;
+  }
   if (host && W.GLPlayer) {
-    let sceneEl = null;
-    if (has3d) {
-      sceneEl = doc.createElement('div'); sceneEl.className = 'r1a-scene';
-      host.appendChild(sceneEl);
+    const proxy = has3d ? sceneQueue() : null;
+    player = GLPlayer.mount(host, { density: 'full', mission: M.id, scene: proxy || undefined, rate: 60 });
+    exposed.player = player;
+    const makeScene = () => {
+      if (scene || !proxy) return;
+      const sh = $('.gl-player-scene', player.el); if (!sh) return;
+      const sceneEl = doc.createElement('div'); sceneEl.className = 'r1a-scene';
+      sh.appendChild(sceneEl); // the scene lives in the Player's stage
       try {
         // the Player names the orbit itself (label and title, Z1): no wrapper around setOrbit any more
         scene = GLScene.create(sceneEl, { quality: 'auto', still: 'img/scenes/gaindesat-1a.webp', label: 'La Terre et GaindéSat-1A, rejeu de ses TLE publiés' });
-      } catch (e) { scene = null; sceneEl.remove(); sceneEl = null; }
-    }
-    player = GLPlayer.mount(host, { density: 'full', mission: M.id, scene: scene || undefined, rate: 60 });
-    if (sceneEl) {
-      const sh = $('.gl-player-scene', player.el);
-      if (sh) sh.appendChild(sceneEl); // the scene lives in the Player's stage
-    }
-    if (scene) {
+      } catch (e) { scene = null; sceneEl.remove(); return; }
+      proxy.attach(scene);
       scene.setSatellite(M.id, { size: '1U', wings: 0, generic: true });
       scene.flyTo('earth', { ms: 0 });
+      exposed.scene = scene;
+    };
+    if (proxy) {
+      near(host, makeScene);
+      $$('[data-go-replay]').forEach(a => a.addEventListener('click', makeScene));
     }
-    exposed.player = player; exposed.scene = scene;
 
     // what the scene shows (named states, contract §8.1) and how it is framed
     const caption = $('[data-caption]');
@@ -203,16 +229,16 @@
     };
     $$('[data-show]').forEach(b => b.addEventListener('click', () => {
       $$('[data-show]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      if (scene) scene.state(b.dataset.show);
+      makeScene(); if (scene) scene.state(b.dataset.show);
       if (caption) caption.textContent = (extra[b.dataset.show] ? extra[b.dataset.show] + ' ' : '') + BASECAP;
     }));
     $$('[data-frame]').forEach(b => b.addEventListener('click', () => {
       $$('[data-frame]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      if (!scene) return;
+      makeScene(); if (!scene) return;
       if (b.dataset.frame === 'follow') scene.flyTo({ orbit: M.id }, { ms: 1200, above: 0.9 });
       else { if (scene.follow) scene.follow(null); scene.flyTo('earth', { ms: 1200 }); }
     }));
-    if (!scene) $$('[data-show], [data-frame]').forEach(b => { b.disabled = true; });
+    if (!has3d) $$('[data-show], [data-frame]').forEach(b => { b.disabled = true; });
 
     // the simulation door opens at the date of the Player
     const simLink = $('[data-sim-link]'), simDate = $('[data-sim-date]');
@@ -230,7 +256,9 @@
   const cubeHost = $('[data-cube-host]'), partsEl = $('[data-parts]'), partText = $('[data-part-text]'), openBtn = $('[data-cube-open]');
   const SM = W.GLSatModel;
   let cube = null, open = false;
-  if (cubeHost && has3d && SM) {
+  // v8: the model is built when the chapter comes near the screen (it shares the Player's renderer)
+  function makeCube() {
+    if (cube || !cubeHost) return;
     const el = doc.createElement('div'); el.className = 'r1a-cube-scene';
     cubeHost.insertBefore(el, cubeHost.firstChild);
     try {
@@ -238,14 +266,16 @@
       // (GLScene.info().contexts === 1 with the Player's Earth)
       cube = GLScene.create(el, { mode: 'object', size: '1U', wings: 0, explode: 0, env: 'studio', pad: 1.08, quality: 'auto', label: 'Maquette générique d’un CubeSat 1U, vue éclatée' });
       cube.on('pick', p => { if (p && p.kind === 'part') showPart(p.id); });
-    } catch (e) { cube = null; el.remove(); }
+    } catch (e) { cube = null; el.remove(); return; }
+    exposed.cube = cube;
+    if (open) { cube.satellite().setExplode(1); }
   }
-  if (cubeHost && !cube) {   // no WebGL: a real photo of a 1U structure, never a drawing passed off as GaindéSat-1A
+  if (cubeHost && has3d && SM) { near(cubeHost, makeCube); if (partsEl) partsEl.addEventListener('click', makeCube, true); if (openBtn) openBtn.addEventListener('click', makeCube, true); }
+  if (cubeHost && !(has3d && SM)) {   // no WebGL: a real photo of a 1U structure, never a drawing passed off as GaindéSat-1A
     cubeHost.classList.add('is-photo');
     cubeHost.insertAdjacentHTML('afterbegin', `<img class="r1a-cube-photo" src="${url('assets/img/photos/cubesat-1u-main-640.jpg')}" width="1600" height="1067" alt="Une main tient la structure métallique d’un CubeSat 1U sans ses panneaux extérieurs : cartes électroniques empilées et deux batteries." loading="lazy"><p class="r1a-cube-credit">Structure d’un CubeSat 1U (pas GaindéSat-1A). Svobodat / Wikimedia Commons, CC BY-SA 3.0</p>`);
     if (openBtn) openBtn.hidden = true;
   }
-  exposed.cube = cube;
   const SECTIONS = SM ? SM.SECTIONS : [];
   const PART_TEXT = SM ? SM.PART_TEXT : {};
   function showPart(id) {

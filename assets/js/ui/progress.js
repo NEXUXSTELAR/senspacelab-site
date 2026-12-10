@@ -1,10 +1,10 @@
-/* GaindéLab — local progress (no account, nothing leaves the browser).
+/* SenSpaceLab — local progress (no account, nothing leaves the browser).
  * Points reward *succeeded challenges*, never time spent (lesson from Khan Academy / Duolingo).
- * Storage: localStorage 'gaindelab.v1' = { done: { 'sim:challenge': isoDate }, xp: number }
+ * Storage: localStorage 'senspacelab.v1' = { done: { 'sim:challenge': isoDate }, xp: number }
  */
 (function (root) {
   'use strict';
-  const KEY = 'gaindelab.v1';
+  const KEY = 'senspacelab.v1';
   const listeners = new Set();
   function read() {
     try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object' && s.done) return s; } catch (e) { /* private mode */ }

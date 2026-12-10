@@ -329,7 +329,7 @@
   /* ------------------------------------------------------------ drag the satellite along its orbit */
   let drag = false, hover = false;
   const ptr = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  const nearSat = p => state.satXY && Math.hypot(p[0] - state.satXY[0], p[1] - state.satXY[1]) < 28;
+  const nearSat = (p, e) => state.satXY && Math.hypot(p[0] - state.satXY[0], p[1] - state.satXY[1]) < (e && S.grabRadius ? S.grabRadius(e, 28) : 28);
   function elFromPointer(p) {
     const L = layout();
     let lam = Math.atan2(p[0] - L.cx, L.cy - p[1]) * 180 / Math.PI; // central angle, sign = side
@@ -339,7 +339,7 @@
     return Math.round(R.elevationFromCentralAngle(Math.abs(lam), state.h) * 10) / 10;
   }
   cv.addEventListener('pointerdown', e => {
-    const p = ptr(e); if (!nearSat(p)) return;
+    const p = ptr(e); if (!nearSat(p, e)) return;
     drag = true; cv.setPointerCapture(e.pointerId); stopPass(); cv.style.cursor = 'grabbing'; e.preventDefault();
   });
   cv.addEventListener('pointermove', e => {

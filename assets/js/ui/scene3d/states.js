@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/states.js : named scene states "façon Rive" on GLState (lot A, agent A1). Contract §8.1 scene.state().
+/* SenSpaceLab v7 — scene3d/states.js : named scene states "façon Rive" on GLState (lot A, agent A1). Contract §8.1 scene.state().
  *
  * A state is a set of numeric parameters that the scene blends toward in 240 ms (standard easing), interruptible:
  * a new state starts from the values currently on screen, never from the previous target. Reduced motion: jump.

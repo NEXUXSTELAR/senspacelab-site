@@ -1,4 +1,4 @@
-/* GaindéLab v7 — missions/scenes.js : GLMissionScenes, the mission scenes (lot E, agent E3).
+/* SenSpaceLab v7 — missions/scenes.js : GLMissionScenes, the mission scenes (lot E, agent E3).
  * Contract (docs/v7/contrats-vague2.md, frozen):
  *   GLMissionScenes.has(sceneId) -> bool          // 'faut-il-un-satellite', 'trou-de-la-nuit', 'ndox-net'
  *   GLMissionScenes.mount(el, sceneId, { mission, density: 'card'|'full' }) -> { destroy() }

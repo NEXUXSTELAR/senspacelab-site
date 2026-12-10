@@ -1,4 +1,4 @@
-/* GaindéLab v7 — lessons, second half (lot H, agent H2). Classic script: adds its lessons to window.GL_COURS
+/* SenSpaceLab v7 — lessons, second half (lot H, agent H2). Classic script: adds its lessons to window.GL_COURS
  * (contract docs/v7/contrats.md §12, schema of docs/v7/R6_cours_enrichis.md §9.2, moment of plan §8.1).
  * V1 lessons of plan §8.2 after the first ten: B2 B3 B4 B5 B6 B7 C1 C2 C4 C5 ; then university and engineer lessons
  * built only on tested engines: D2 D3 D4 D6 D12.

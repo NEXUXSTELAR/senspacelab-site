@@ -1,4 +1,4 @@
-/* GaindéLab — measuring on georeferenced satellite snapshots (La Carte, enquêtes).
+/* SenSpaceLab — measuring on georeferenced satellite snapshots (La Carte, enquêtes).
  * No DOM. Classic <script> (window.GLMesure, file:// friendly) and CommonJS for the Node tests
  * (tests/unit/geomesure.test.js) and for tools/carte-extract.js, which builds data/enquetes-pixels.js.
  *

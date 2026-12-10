@@ -1,4 +1,4 @@
-/* GaindéLab v7 — studio/viewlink.js : the « Liaison » view of the Atelier (agent F2).
+/* SenSpaceLab v7 — studio/viewlink.js : the « Liaison » view of the Atelier (agent F2).
  * Contract: docs/v7/contrats-vague2.md « Atelier » (GLStudio.registerView, ctx). Plan: docs/11_refonte_v7.md §5.2.
  * Downlink budget line by line (GLLink.budget, Wertz et al., SMAD 2011 ; SunuGround § 19 hypotheses), drawn as a
  * waterfall on one dB axis. Rows that are choices of the mission file can be pulled along the axis (pointer or ←/→):

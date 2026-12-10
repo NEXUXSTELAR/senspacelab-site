@@ -1,4 +1,4 @@
-/* GaindéLab v7 — variants side by side (lot F3). docs/11_refonte_v7.md §5.2 « Analyses », R5 §8.7.
+/* SenSpaceLab v7 — variants side by side (lot F3). docs/11_refonte_v7.md §5.2 « Analyses », R5 §8.7.
  * Action 'compare' (Ctrl D): up to 4 variants of the open file (A to D), each flown one day with the same seed
  * (GLMissionSim), indicators side by side, the best value of each row named in words, and « qu’est-ce qui diffère ? »
  * (GLStudioModel.diff when present, otherwise a diff of the leaves). window.GLStudioCompare: { leafDiff, rows, open }.

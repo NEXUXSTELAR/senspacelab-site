@@ -1,4 +1,4 @@
-/* GaindéLab v7 — lessons, first half (lot H, agent H1). Classic script: defines window.GL_COURS
+/* SenSpaceLab v7 — lessons, first half (lot H, agent H1). Classic script: defines window.GL_COURS
  * (contract docs/v7/contrats.md §12, schema docs/v7/R6_cours_enrichis.md §9.2, format docs/journal_v7-H1.md).
  * data/cours-b.js (agent H2) is loaded after this file and pushes its lessons into GL_COURS.cours.
  *
@@ -429,7 +429,7 @@
       moment: { date: '2025-08-23', texte: 'Une station de radioamateurs du réseau ouvert SatNOGS capte un message de GaindéSat-1A. À l’écran, une longue suite de chiffres et de lettres.', question: 'Que dit le satellite ?', src: ['satnogs'], scene: { widget: 'frameInspector', params: { index: 135 } } },
       ecrans: [
         { type: 'manip', widget: 'frameInspector', params: { index: 0 }, titre: 'La vraie trame, octet par octet',
-          consigne: 'Passe sur les octets. Cherche le nom du satellite, écrit en lettres quelque part dans la trame.',
+          consigne: 'Touche les octets (ou passe dessus avec la souris). Cherche le nom du satellite, écrit en lettres quelque part dans la trame.',
           but: { quand: { char: 'G' }, texte: 'Une lettre ! Regarde les octets voisins.' } },
         { type: 'pari', q: 'Pour écrire la lettre G, l’ordinateur du satellite range…', ok: 1,
           options: [['un petit dessin de la lettre.', 'Un dessin prendrait bien plus de place : un seul octet suffit.'], ['un nombre, que tout le monde fait correspondre à G grâce au code ASCII.', ''], ['rien : les lettres ne passent pas par radio.', 'Le nom GAINDESAT est bien dans la trame : cherche-le.']] },

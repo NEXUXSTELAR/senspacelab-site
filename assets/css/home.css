@@ -1,4 +1,4 @@
-/* GaindéLab v7 — home page (lot D, agent D1). Plan §4.1 to §4.7, design system §2. Light page, night only inside
+/* SenSpaceLab v7 — home page (lot D, agent D1). Plan §4.1 to §4.7, design system §2. Light page, night only inside
  * the scene frames, sand only for the impact section. No gradients, no shadows, no uppercase. */
 
 .hm { --hm-max: 1440px; }
@@ -259,9 +259,11 @@
   .hm-frame { order: 0; margin: 20px calc(-1 * var(--margin-page)) 0; height: 260px; }
   /* opened (after the touch): the frame fills the screen between the bar and the tab bar ; the Player docks its
      telemetry under the scene (container <= 520 px), so the whole Earth stays above the panel */
-  .hm-frame.is-open { height: calc(100vh - var(--bar-h) - var(--tabbar-h, 56px)); height: calc(100svh - var(--bar-h) - var(--tabbar-h, 56px)); min-height: 560px; max-height: 760px; }
+  .hm-frame.is-open { height: calc(100vh - var(--bar-h) - var(--safe-t) - var(--dock-b, 56px)); height: calc(100svh - var(--bar-h) - var(--safe-t) - var(--dock-b, 56px)); min-height: 560px; max-height: 760px; }
   .hm-hero-text { display: contents; }
-  .hm-cat { order: -4; } .hm-h1 { order: -3; } .hm-lead { order: -2; } .hm-frame { order: -1; }
+  /* v8 phone: the three doors (the main action) come before the strip of the Earth, so they sit on the first screen */
+  .hm-cat { order: -4; } .hm-h1 { order: -3; } .hm-lead { order: -2; } .hm-doors { order: -1; } .hm-frame { order: 0; } .hm-whoami { order: 1; } .hm-status { order: 2; }
+  .hm-doors { margin-top: 18px; }
   .hm-still { display: none; } .hm-still-phone { display: block; } .hm-frame-note { display: none; }
   .hm-frame.is-open .hm-still-phone { display: none; }
   .hm-door { grid-template-columns: minmax(0, 1fr) 18px; min-height: 56px; padding: 6px 4px; row-gap: 0; }
@@ -306,3 +308,33 @@
   .hm-climb-act { order: 4; }
 }
 @media (max-width: 767px) { .hm-g-axis { margin-left: 18px; margin-right: 18px; } }
+/* v8: the « contenu à jour » label of the register turns to the left of its line near the right edge (it pushed a
+   360 px phone 6 px wider than the screen) */
+.hm-g-now.is-end b { left: auto; right: 6px; }
+
+/* ------------------------------------------------------------------ v8 phone pass (7/12/2026)
+ * Touch screens: every control of the page is at least 44 px high (WCAG 2.5.5) ; the desktop sizes do not change. */
+@media (pointer: coarse) {
+  .hm-who { gap: 0 14px; }
+  .hm-who button { min-height: 44px; padding: 0 2px; }
+  .hm-touch { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  .hm .btn-sm, .hm .btn { min-height: 44px; }
+  .hm .gl-seg button { min-height: 44px; }
+  .hm .gl-fold > summary { min-height: 44px; }
+  .hm input[type="range"] { height: 44px; }
+  .hm-steps a, .hm-climb-act a, .hm-reg-foot a, .hm-cube-side a.link { display: inline-flex; align-items: center; min-height: 44px; }
+  /* the numbered dots on the CubeSat keep their 26 px look ; the finger hits a 44 px square around them */
+  .hm-dot::after { content: ""; position: absolute; inset: -9px; }
+  .hm-g-imagined a, .hm-g-row { min-height: 44px; }
+  .hm-toc button, .hm-stops button { min-height: 44px; }
+}
+/* a phone held sideways (short window): the strip of the Earth fits under the bar */
+@media (max-height: 500px) and (max-width: 1023px) {
+  .hm-frame { height: calc(100svh - var(--bar-h) - 24px); min-height: 300px; }
+}
+/* the door's name keeps its square on the same line between 768 and 1023 px */
+@media (min-width: 768px) and (max-width: 1023px) { .hm-door { grid-template-columns: 150px minmax(0, 1fr) auto 18px; } }
+/* integration v8 (docs/demandes/v8-shell.md n° 5): no text under 12 px on a phone or a touch screen */
+@media (max-width: 767px), (pointer: coarse) {
+  .hm-climb-scale, .hm-climb-cap { font-size: 12px; }
+}

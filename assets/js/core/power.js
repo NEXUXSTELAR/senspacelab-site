@@ -1,4 +1,4 @@
-/* GaindéLab — power engine of the mission studio (window.GLPower). Pure, no DOM, no random numbers.
+/* SenSpaceLab — power engine of the mission studio (window.GLPower). Pure, no DOM, no random numbers.
  * Classic <script> (needs GLPhysics, GLMission, GLEnergie loaded first) and CommonJS (tests/unit/power.test.js).
  *
  * What it computes, and on what it rests:

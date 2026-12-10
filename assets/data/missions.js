@@ -1,4 +1,4 @@
-/* GaindéLab v7 — window.GL_MISSIONS (lot C, agent C1). Classic script, file:// friendly; CommonJS for node --test.
+/* SenSpaceLab v7 — window.GL_MISSIONS (lot C, agent C1). Classic script, file:// friendly; CommonJS for node --test.
  * Schema: docs/11_refonte_v7.md §6.2, frozen in docs/v7/contrats.md §9.1. Rules: tests/unit/missions-data.test.js.
  *
  * This file holds the 8 agency and infrastructure sheets (public information only, no official link with the ASES
@@ -187,7 +187,7 @@
       },
       budgets: {
         title: 'Les budgets',
-        story: 'Aucun budget de GaindéSat-1A n’est publié : ni puissance produite et consommée, ni bilan de liaison, ni volume de données, ni répartition de la masse. GaindéLab n’en invente pas. Les hypothèses avec lesquelles l’Atelier rejoue la mission sont rangées à part, chacune marquée H, et l’Atelier les recalcule devant toi.',
+        story: 'Aucun budget de GaindéSat-1A n’est publié : ni puissance produite et consommée, ni bilan de liaison, ni volume de données, ni répartition de la masse. SenSpaceLab n’en invente pas. Les hypothèses avec lesquelles l’Atelier rejoue la mission sont rangées à part, chacune marquée H, et l’Atelier les recalcule devant toi.',
         power: { unpublished: true },
         uplink: { unpublished: true },
         downlink: { unpublished: true },
@@ -386,7 +386,7 @@
       },
       budgets: {
         title: 'Les budgets',
-        story: 'Aucun budget de 1B n’est publié. GaindéLab n’en affiche aucun. Les valeurs d’un « jumeau de 1A » joué dans l’Atelier sont toutes des hypothèses, marquées H.',
+        story: 'Aucun budget de 1B n’est publié. SenSpaceLab n’en affiche aucun. Les valeurs d’un « jumeau de 1A » joué dans l’Atelier sont toutes des hypothèses, marquées H.',
         power: { unpublished: true }, uplink: { unpublished: true }, downlink: { unpublished: true }, data: { unpublished: true }, mass: { unpublished: true },
         rows: [
           NP('b1-b-puissance', 'Bilan d’énergie'),
@@ -462,7 +462,7 @@
 
   /* =================================================================== GaindéSat-1C et 1D */
   // Shared shape of the eight steps for sheets where almost nothing technical is published.
-  const npBudgets = (p, story) => ({ title: 'Les budgets', story: story + ' GaindéLab n’en invente aucun : chaque ligne du Dossier dit « non publié ».', power: { unpublished: true }, uplink: { unpublished: true }, downlink: { unpublished: true }, data: { unpublished: true }, mass: { unpublished: true },
+  const npBudgets = (p, story) => ({ title: 'Les budgets', story: story + ' SenSpaceLab n’en invente aucun : chaque ligne du Dossier dit « non publié ».', power: { unpublished: true }, uplink: { unpublished: true }, downlink: { unpublished: true }, data: { unpublished: true }, mass: { unpublished: true },
     rows: [NP(p + '-b-puissance', 'Bilan d’énergie'), NP(p + '-b-liaison', 'Bilan de liaison'), NP(p + '-b-donnees', 'Budget de données'), NP(p + '-b-masse', 'Budget de masse')] });
 
   add({
@@ -622,7 +622,7 @@
       },
       orbitGround: {
         title: 'L’orbite et le sol',
-        story: 'Aucune orbite n’est publiée, et le globe n’en dessine pas. Pour comprendre les choix qu’une telle constellation impose, GaindéLab propose un espace des choix calculé : pour un nombre de satellites et une largeur de fauchée donnés, le moteur donne l’ordre de grandeur de la revisite au-dessus du Sénégal. Ce calcul ne prétend pas décrire leur conception.',
+        story: 'Aucune orbite n’est publiée, et le globe n’en dessine pas. Pour comprendre les choix qu’une telle constellation impose, SenSpaceLab propose un espace des choix calculé : pour un nombre de satellites et une largeur de fauchée donnés, le moteur donne l’ordre de grandeur de la revisite au-dessus du Sénégal. Ce calcul ne prétend pas décrire leur conception.',
         constellation: [], stations: [],
         rows: [NP('cs-orbite', 'Orbite'), NP('cs-lanceur', 'Lanceur et date'), NP('cs-sol', 'Segment sol')],
       },
@@ -898,7 +898,7 @@
     checked: CHECKED,
     sources: 'GL_SOURCES',
     labels: LABELS,
-    notice: 'GaindéLab est un projet indépendant, sans lien officiel avec l’ASES ni avec le programme SENSAT. Les fiches de l’agence ne reprennent que des informations publiques, datées et sourcées.',
+    notice: 'SenSpaceLab est un projet indépendant, sans lien officiel avec l’ASES ni avec le programme SENSAT. Les fiches de l’agence ne reprennent que des informations publiques, datées et sourcées.',
     missions,
   };
   root.GL_MISSIONS = GL_MISSIONS;

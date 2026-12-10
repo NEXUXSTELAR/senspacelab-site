@@ -1,4 +1,4 @@
-/* GaindéLab v7 — panels and analyses of the Atelier (lot F3): chronologie, console, Journal de bord, revue A4,
+/* SenSpaceLab v7 — panels and analyses of the Atelier (lot F3): chronologie, console, Journal de bord, revue A4,
  * variants side by side, sweep. Tokens of tokens.css only; tool in sans-serif, numbers in Plex Mono (DESIGN.md §2). */
 
 /* ------------------------------------------------------------ common */
@@ -155,7 +155,9 @@
   html.sp-review-open .rv-doc { display: block; }
   /* sections flow over as many sheets as needed (a 14-day logbook is long); each section starts a new sheet */
   html.sp-review-open .rv-page { width: auto; height: auto; min-height: 0; padding: 0; border: 0; margin: 0; break-after: page; }
-  html.sp-review-open .rv-foot { position: static; margin-top: 8mm; }
+  html.sp-review-open .rv-foot { position: static; margin-top: 4mm; }
+  /* pass v8: the third sheet (logbook, figures, independence note) ran 26 px over A4 after the shell's v8 changes */
+  html.sp-review-open .rv-table th, html.sp-review-open .rv-table td { padding-block: 0.9mm; }
   html.sp-review-open .rv-page:last-child { break-after: auto; }
 }
 

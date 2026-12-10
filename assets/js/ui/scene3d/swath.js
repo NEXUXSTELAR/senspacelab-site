@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/swath.js : what a satellite sees, for GLScene (lot A, agent A1).
+/* SenSpaceLab v7 — scene3d/swath.js : what a satellite sees, for GLScene (lot A, agent A1).
  *   footprint(ctx, color)  visibility circle at a minimum elevation (central angle λ = acos(R cos e / (R + h)) − e),
  *                          drawn on the ground with a light cone from the satellite to the circle;
  *   ribbon(ctx, color)     swath: a band of the given width (km) along the ground track, the part already swept;

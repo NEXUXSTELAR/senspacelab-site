@@ -1,4 +1,4 @@
-/* GaindéLab — damped springs (pure, no DOM, deterministic). docs/DESIGN.md §2.7.
+/* SenSpaceLab — damped springs (pure, no DOM, deterministic). docs/DESIGN.md §2.7.
  * Classic <script> (window.GLSpring) and CommonJS (tests/unit/spring.test.js).
  *
  * Two presets only:

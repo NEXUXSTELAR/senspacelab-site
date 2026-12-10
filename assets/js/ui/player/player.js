@@ -1,4 +1,4 @@
-/* GaindéLab — GLPlayer: the mission Player (plan v7 §9.1, §9.2 A8 and A14; contract §8.4).
+/* SenSpaceLab — GLPlayer: the mission Player (plan v7 §9.1, §9.2 A8 and A14; contract §8.4).
  * Scene (GLScene, lot A) + replayed telemetry (GLTelemetry) + tracks (GLTracks) + log + play bar, on ONE clock
  * (GLReplayClock): the Sun, the rotation of the Earth and the satellite read the same instant (jury J2 T3).
  *
@@ -13,10 +13,10 @@
  * line, the mission dates and the other lines (1B) live in the "Données" panel (aside.gl-player-hud), laid NEXT TO the
  * scene when the frame is wide enough (data-layout="side"), else UNDER it (data-layout="under"), never on the planet.
  * Folded by default when the window is under 760 px high or on a phone (<= 600 px wide); the reader's choice is kept
- * for the session (sessionStorage gaindelab.panels.player). Option data: 'auto'|'open'|'closed' ; p.data(open?) -> bool.
+ * for the session (sessionStorage senspacelab.panels.player). Option data: 'auto'|'open'|'closed' ; p.data(open?) -> bool.
  * An announced mission (nothing to replay) opens its "orbite non publiée" card by default.
  * Tracks and log (full, sim) fold the same way behind the "Pistes" button of the bar: option deck: 'auto'|'open'|'closed',
- * p.deck(open?) -> bool, sessionStorage gaindelab.panels.player.deck.
+ * p.deck(open?) -> bool, sessionStorage senspacelab.panels.player.deck.
  *
  * Keyboard (when the Player has the focus): Space play/pause, J backward, K pause, L forward (pressed again: faster),
  * "," / "." previous / next event. Every key has its visible button.
@@ -81,7 +81,7 @@
 
   /* ---------------------------------------------------------- registry of commands (palette, panel "?") */
   let active = null, commandsDone = false, uid = 0;
-  const DATA_KEY = 'gaindelab.panels.player';
+  const DATA_KEY = 'senspacelab.panels.player';
   function registerCommands() {
     if (commandsDone || !root.GLCommands) return; commandsDone = true;
     const C = root.GLCommands, when = () => !!active;

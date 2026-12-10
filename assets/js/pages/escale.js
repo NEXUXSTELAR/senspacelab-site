@@ -1,4 +1,4 @@
-/* GaindéLab — Escale page (escale.html?id=…): a dated sky event seen from Senegal.
+/* SenSpaceLab — Escale page (escale.html?id=…): a dated sky event seen from Senegal.
  * Data: window.GL_ESCALES (data/escales.js). Computation: window.GLEclipse (js/core/eclipse.js, unit-tested).
  * Renders: city picker, countdown, facts, a simplified sky drawing with a time slider, the city table with
  * sources, the bet "why not every month", the pinhole sheet (printable on its own).
@@ -34,7 +34,7 @@
     return { ...v, t: { c1, max, c4 }, pts, sunset, setsBefore: sunset < c4, obsc: E.obscuration(v.mag, v.k) };
   });
   const byCity = Object.fromEntries(CITIES.map(c => [c.id, c]));
-  let city = byCity[params.get('ville')] || byCity[store.get('gaindelab.escale.ville')] || byCity[EV.villeParDefaut] || CITIES[0];
+  let city = byCity[params.get('ville')] || byCity[store.get('senspacelab.escale.ville')] || byCity[EV.villeParDefaut] || CITIES[0];
 
   const [Y, M, D] = EV.date.split('-').map(Number);
   const utcAt = min => Date.UTC(Y, M - 1, D, 0, 0, 0) + Math.round(min * 60000);
@@ -42,7 +42,7 @@
   /* ---------------------------------------------------------- city picker */
   const sel = $('[data-city]');
   sel.innerHTML = CITIES.map(c => `<option value="${c.id}">${esc(c.nom)}</option>`).join('');
-  sel.addEventListener('change', () => { city = byCity[sel.value]; store.set('gaindelab.escale.ville', city.id); renderCity(); });
+  sel.addEventListener('change', () => { city = byCity[sel.value]; store.set('senspacelab.escale.ville', city.id); renderCity(); });
 
   /* ---------------------------------------------------------- countdown */
   const plural = (n, one, many) => `${n}${NB}${n > 1 ? many : one}`;
@@ -260,6 +260,18 @@
   $('[data-pin-1m]').textContent = fr(pin(1), 1) + ' mm';
   $('[data-pin-rule]').textContent = fr(pin(1), 1) + NB + 'mm pour chaque mètre';
   $('[data-pin-tab] tbody').innerHTML = [0.3, 0.5, 1, 1.5, 2].map(m => `<tr><td>${m < 1 ? fr(m * 100) + NB + 'cm' : fr(m, m % 1 ? 1 : 0) + NB + 'm'}</td><td>${fr(pin(m), 1)}${NB}mm</td></tr>`).join('');
+  /* folded sections (.gl-fold): opened without being remembered as the reader's choice (shell.js, data-fold-silent) */
+  const openSilent = d => { if (d && !d.open) { d.dataset.foldSilent = '1'; d.open = true; return true; } return false; };
+  const sten = root.querySelector('#stenope');
+  const toSten = () => { if (location.hash === '#stenope' && openSilent(sten)) requestAnimationFrame(() => sten.scrollIntoView({ block: 'start' })); };
+  root.querySelectorAll('a[href="#stenope"]').forEach(a => a.addEventListener('click', () => openSilent(sten)));
+  window.addEventListener('hashchange', toSten);
+  toSten();
+  window.addEventListener('load', toSten);
+  // printing: every folded section prints open, then goes back to how the reader left it
+  let printed = [];
+  window.addEventListener('beforeprint', () => { printed = [...root.querySelectorAll('details.gl-fold')].filter(openSilent); });
+  window.addEventListener('afterprint', () => { printed.forEach(d => { d.dataset.foldSilent = '1'; d.open = false; }); printed = []; });
   $('[data-print]').addEventListener('click', () => {
     const h = document.documentElement;
     h.classList.add('print-fiche');

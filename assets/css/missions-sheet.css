@@ -1,4 +1,4 @@
-/* GaindéLab v7 — mission sheet (GLMissionSheet) and comparison (GLMissionCompare). Lot E, agent E2 ; reworked by S3
+/* SenSpaceLab v7 — mission sheet (GLMissionSheet) and comparison (GLMissionCompare). Lot E, agent E2 ; reworked by S3
  * (docs/v7/simplification-S.md): one scroll, a compact sticky header with the 8 steps as tabs, ONE step at a time
  * (answer and key figure first, then the visual, details folded in .gl-fold), mission-wide details folded below.
  * Tokens only; no gradient in the interface; sand only for the impact step; radius 0 for scenes and images. */
@@ -30,7 +30,7 @@
 .ms-steps a:hover { color: var(--ink); background: var(--surface-2); }
 .ms-steps a[aria-current="step"] { color: var(--ink); font-weight: 600; }
 .ms-steps a[aria-current="step"]::after { transform: scaleX(1); }
-.ms-steps .ms-step-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line-strong); font-size: 11px; line-height: 1; }
+.ms-steps .ms-step-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line-strong); font-size: 12px; line-height: 1; }
 .ms-steps a[aria-current="step"] .ms-step-n { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .ms-step-n { font-family: var(--f-mono); font-size: 12px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
@@ -276,6 +276,23 @@
   .ms-dtable td[data-label]::before { content: attr(data-label) " : "; color: var(--ink-3); font-family: var(--f-sans); font-size: 12px; }
   .ms-dtable td:empty { display: none; }
   .ms-clip { white-space: normal; }
+}
+/* a sheet 761 to 960 px wide (tablet, narrow window): the header of 1A (three actions) no longer fits on one line and
+   pushed copy and close out of view (journal Z2). Same order as on a phone, the name on its own line. */
+@container sheet (min-width: 761px) and (max-width: 960px) {
+  .ms-top { flex-wrap: wrap; row-gap: 6px; }
+  .ms-top > .status { order: 1; }
+  .ms-top > .ms-spacer { order: 2; }
+  .ms-top > [data-copy-link], .ms-top > [data-close] { order: 3; }
+  .ms-top > .ms-name { order: 4; flex-basis: 100%; white-space: normal; }
+  .ms-top > .ms-reading, .ms-top > .btn { order: 5; }
+}
+/* touch screens (pass v8): steps, removal of a compared mission, actions of the header at 44 px */
+@media (pointer: coarse) {
+  .ms-steps a { min-height: var(--tap); min-width: var(--tap); justify-content: center; }
+  .ms-cmp-x { width: var(--tap); height: var(--tap); margin: -11px -11px -11px -5px; }
+  .ms-top .btn { min-height: var(--tap); }   /* integration v8: same height as the 44 px segments beside it */
+  .ms-stepnav .btn, .ms-stepnav a { min-height: var(--tap); }
 }
 @media (max-width: 640px) { .ms-compare { padding: 12px 16px 32px; } .ms-cmp .ms-cmp-corner { width: 130px; min-width: 130px; } .ms-cmp tbody th { width: 130px; min-width: 130px; } .ms-cmp { min-width: calc(130px + var(--n) * 180px); } }
 /* compact height (≤ 760 px): tighter header and step */

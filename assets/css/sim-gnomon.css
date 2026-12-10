@@ -1,4 +1,4 @@
-/* GaindéLab v7 — « Le gnomon » (agent G2). Light field-survey drawing in the canvas (« Croquis »), and « La Terre »:
+/* SenSpaceLab v7 — « Le gnomon » (agent G2). Light field-survey drawing in the canvas (« Croquis »), and « La Terre »:
  * the shared GLScene (night surface) over the canvas, or the flat drawing of the same instant on the canvas itself.
  * Common instrument parts: sims-signal.css (.ins-*). */
 .gn-scene { background: var(--surface); }
@@ -18,4 +18,9 @@ output[data-gn-lat] { font-family: var(--f-mono); font-size: 13px; }
 }
 .gn-globe-note { right: auto; padding: 8px 10px; background: var(--night-2); border: 1px solid var(--night-line); border-radius: var(--r); }
 @media (max-width: 1023px) { .gn-globe-note { right: 12px; } }
-@media (max-width: 1023px) { .gn-scene .ins-cv { height: calc(100% - 68px); } }
+/* phone pass (v8-sims): in a short scene (landscape phone, embedded défi) the drawing keeps 440 px and the scene scrolls
+ * (the canvas lets vertical swipes through: touch-action pan-y) instead of piling the three views on top of each other */
+@media (max-height: 540px) and (max-width: 1023px) {
+  .gn-app[data-view="2d"] .gn-scene, .gn-app:not([data-view]) .gn-scene { overflow-y: auto; overscroll-behavior: contain; }
+  .gn-scene .ins-cv { bottom: auto; height: max(100%, 440px); }
+}

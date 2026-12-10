@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the shell of the Atelier de mission (window.GLStudio). Lot F1.
+/* SenSpaceLab v7 — the shell of the Atelier de mission (window.GLStudio). Lot F1.
  * Contract: docs/v7/contrats-vague2.md « Atelier » (registerView / registerPanel / registerAction and the ctx given to
  * every view, panel and action), docs/v7/contrats.md §6 (storage, address) and §11 (GLStudioModel). Plan §5.2.
  *
@@ -11,7 +11,7 @@
  *   events: 'change' (state) · 'variant' · 'mode' ('guide'|'ingenieur') · 'select' (path) · 'sim' (frame) · 'doc' (doc opened)
  *   state = { doc, variant, evaluation, mode, sim }
  * The shell skips what is missing: a view that is not registered is not offered, an absent action greys its button.
- * It is the only writer of gaindelab.open.v1 (GLOpenMission.set) and of gaindelab.studio.v2, and it empties the inbox.
+ * It is the only writer of senspacelab.open.v1 (GLOpenMission.set) and of senspacelab.studio.v2, and it empties the inbox.
  */
 (function (root) {
   'use strict';
@@ -21,7 +21,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const views = new Map(), panels = new Map(), actions = new Map(), listeners = {};
   const VIEW_ORDER = ['plan', '3d', 'carte', 'liaison'];
-  const PREF = 'gaindelab.atelier.prefs';   // sessionStorage: view, panel, mode of this tab
+  const PREF = 'senspacelab.atelier.prefs';   // sessionStorage: view, panel, mode of this tab
   let started = false, app = null;
   let store = null, doc = null, vk = 'A', hist = null, evaluation = null, prevEval = null, lastChange = null, mode = 'ingenieur';
   let firstComputed = 0;   // time of the first full evaluation of the page (also prepares the code of the engines)
@@ -62,13 +62,13 @@
   }
   function runAction(id) { const a = actions.get(id); if (a && doc) { try { a.run(ctx); } catch (e) { toast({ title: 'Action impossible', body: e.message, state: 'error' }); } } }
 
-  /* ------------------------------------------------------------ storage (gaindelab.studio.v2) */
+  /* ------------------------------------------------------------ storage (senspacelab.studio.v2) */
   const readJSON = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   function loadStore() {
     let s = readJSON(S().KEY);
     if (!s || typeof s !== 'object' || typeof s.docs !== 'object' || !s.docs) s = { v: 2, current: null, docs: {} };
     if (!s.migratedV1) {
-      const v1 = readJSON(S().V1_KEY);   // gaindelab.atelier.v1 is read, never erased
+      const v1 = readJSON(S().V1_KEY);   // senspacelab.atelier.v1 is read, never erased
       if (v1 && v1.projects) {
         for (const d of S().migrateV1(v1, { now: Date.now() })) if (!s.docs[d.id]) s.docs[d.id] = d;
         if (!s.current && v1.current && s.docs[v1.current]) s.current = v1.current;
@@ -234,6 +234,16 @@
     pref('mode', m);
     emit('mode', m);
     renderAll();
+    phoneSheet();
+  }
+  /* phone or narrow window (pass v8): the guided scene lives in the inspector sheet, so Guidé opens it in full (the
+   * question, its choices and « Suivant » on the first screen) ; in a phone held sideways (≤ 500 px high) the Ingénieur mode keeps
+   * the room for the view, the inspector waits behind its toolbar button. */
+  function phoneSheet() {
+    const I = root.GLInspector; if (!I || !app || embed || !root.matchMedia || !matchMedia('(max-width: 1023px)').matches) return;
+    if (mode === 'guide') { I.inspector('shown', app); I.sheet('full', app); }
+    else if (matchMedia('(max-height: 500px)').matches) I.inspector('hidden', app);
+    else if (app.dataset.sheet === 'full') I.sheet('peek', app);
   }
 
   /* ------------------------------------------------------------ views and panels */
@@ -479,7 +489,7 @@
   const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mission';
   function exportJSON() {
     const blob = new Blob([S().toJSON(doc)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = slug(doc.name) + '.gaindelab.json';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = slug(doc.name) + '.senspacelab.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     toast({ title: 'Fichier de mission téléchargé', body: a.download, state: 'success' });
   }
@@ -827,7 +837,7 @@
     if (params.inbox && doc) select('need');
     if (params.from && !embed) paintFrom(params.from);
     paintToolbar(); paintPanelTabs();
-    if (doc) { showView(pickView(params.vue)); showPanel(panels.has(panelId) ? panelId : 'verifs', { keepFold: true }); renderAll(); }
+    if (doc) { showView(pickView(params.vue)); showPanel(panels.has(panelId) ? panelId : 'verifs', { keepFold: true }); renderAll(); phoneSheet(); }
     else { app.dataset.empty = 'true'; renderAll(); showPanel('verifs', { keepFold: true }); openGallery(); }
     if (exercise) {
       paintExercise();

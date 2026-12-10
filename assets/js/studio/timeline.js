@@ -1,4 +1,4 @@
-/* GaindéLab v7 — « Faire voler » and the chronologie of the Atelier (lot F3). docs/11_refonte_v7.md §5.2, R5 §6 and §8.5.
+/* SenSpaceLab v7 — « Faire voler » and the chronologie of the Atelier (lot F3). docs/11_refonte_v7.md §5.2, R5 §6 and §8.5.
  * window.GLStudioFlight: one flight controller per Atelier context, posed as ctx.sim (contrats-vague2.md, Atelier):
  *   ctx.sim = { running, t, frame, play(), pause(), seek(t), scale, … }
  * - Vol scale: GLMissionSim at a 10 s step, 1 to 14 days, computed in slices of about 12 ms (no worker in file://),

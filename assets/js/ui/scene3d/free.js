@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/free.js : free paths and free objects of GLScene (finition P1, 4/12/2026).
+/* SenSpaceLab v7 — scene3d/free.js : free paths and free objects of GLScene (finition P1, 4/12/2026).
  * Loaded on demand by core.js the first time a page calls one of these (classic script, works over file://):
  *
  *   scene.setPath(id, pointsKm, { color, tone, width, dash: 'solid'|'dashed'|'dotted', dashed, status, opacity, closed,

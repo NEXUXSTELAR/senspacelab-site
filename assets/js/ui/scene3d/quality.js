@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/quality.js : adaptive quality for GLScene (lot A, agent A1). Plan §9.1.
+/* SenSpaceLab v7 — scene3d/quality.js : adaptive quality for GLScene (lot A, agent A1). Plan §9.1.
  *
  * Levels (a step is a set of settings, cheapest last):
  *   0 high   pixel ratio ≤ 1.5, Earth 128 segments, clouds, 60 i/s
@@ -6,10 +6,11 @@
  *   2        pixel ratio 1
  *   3 low    30 i/s (and Earth 64 segments when chosen from the start)
  *   4        too slow even so: the caller switches to the 2D fallback (fallback2d.js)
- * 'auto' starts at 0 on a capable device and at 3 on a small or weak one, then steps down when a frame takes more than
+ * 'auto' starts at 0 on a capable device, at 1 on a phone (v8: no cloud layer, its 470 KiB texture is never loaded) and
+ * at 3 on a small or weak one, then steps down when a frame takes more than
  * 20 ms three times within 40 frames (frames right after a pause are ignored). 'low' and 'high' are fixed.
  *
- *   const q = GLScene3D.quality.create('auto'|'low'|'high', { dpr, width, mobile, memory })
+ *   const q = GLScene3D.quality.create('auto'|'low'|'high', { dpr, width, mobile, phone, memory })
  *   q.settings -> { level, pr, segments, clouds, fps } ; q.sample(dtMs) -> true when the level changed ; q.set(mode)
  */
 (function (root, factory) {
@@ -36,7 +37,7 @@
   function create(mode = 'auto', env = {}) {
     let m = mode, level = 0, startLevel = 0, strikes = [], frames = 0, grace = 10;
     function init() {
-      startLevel = level = m === 'low' ? 3 : m === 'high' ? 0 : (weakDevice(env) ? 3 : 0);
+      startLevel = level = m === 'low' ? 3 : m === 'high' ? 0 : (weakDevice(env) ? 3 : env.phone ? 1 : 0);
       strikes = []; frames = 0; grace = 10;
     }
     init();

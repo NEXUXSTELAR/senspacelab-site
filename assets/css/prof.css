@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Bureau du prof (prof.html): a small workspace in the shell (rail / canvas / inspector).
+/* SenSpaceLab v7 — Bureau du prof (prof.html): a small workspace in the shell (rail / canvas / inspector).
  * The lesson is a list of cards façon Things 3 (question, instrument, discussion), reordered by drag or Ctrl ↑ ↓.
  * A dimension line (ligne de cote) measures the minutes. Tokens only; neutral space (Enseignants). Prints A4 in black and white.
  */
@@ -190,3 +190,21 @@
   .pf-notion { font-size: var(--t-dense); line-height: var(--lh-dense); }
   .pf-rail-lead { display: none; }
 }
+
+/* touch screens (pass v8): 44 px for every control of a card and of the side panel. On a phone the grip gives way:
+ * Monter / Descendre do the same thing with one tap, and the title keeps room to be read. */
+@media (pointer: coarse) {
+  .pf-grip { width: var(--tap); height: var(--tap); }
+  .pf-card-tools .gl-icon-btn, .pf-keep { width: var(--tap); height: var(--tap); }
+  .pf-keep input { width: 20px; height: 20px; }
+  .pf-card-toggle { min-height: var(--tap); }
+  .pf-side > .gl-fold > summary { min-height: var(--tap); }
+  .pf-app .gl-crumb a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .pf-card-head { gap: 4px 2px; padding: 4px 4px 4px 4px; }
+}
+@media (pointer: coarse) and (max-width: 767px) {
+  .pf-grip { display: none; }
+  .pf-card-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .pf-card-toggle { padding-left: 8px; }
+}
+@media (pointer: coarse) and (max-width: 767px) { .pf-app .gl-toolbar .btn { min-width: var(--tap); justify-content: center; } }

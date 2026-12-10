@@ -1,4 +1,4 @@
-/* GaindéLab — S / C / H marks on values (GLMarks). docs/DESIGN.md §2.3, contrats §7.
+/* SenSpaceLab — S / C / H marks on values (GLMarks). docs/DESIGN.md §2.3, contrats §7.
  * Every displayed number carries a mark: S sourced (URL, date opened), C computed (engine function, inputs, test),
  * H hypothesis. Lycée and Ingénieur depths show the mark in superscript; Découverte shows a dotted underline
  * and the same information on hover or touch.

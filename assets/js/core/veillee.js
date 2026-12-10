@@ -1,4 +1,4 @@
-/* GaindéLab — class mode (veillee.html, Peer Instruction) and lesson plans (prof.html): pure logic, no DOM.
+/* SenSpaceLab — class mode (veillee.html, Peer Instruction) and lesson plans (prof.html): pure logic, no DOM.
  * Vote tallies, percentages, histogram geometry, countdown timer, step machine, session storage format,
  * AZERTY-safe reading of the class keys (digits by e.code), and the order of the cards of a lesson plan.
  * Classic <script> (window.GLVeillee) and CommonJS for tests/unit/veillee.test.js.
@@ -14,7 +14,7 @@
   const STEPS = Object.freeze(['question', 'vote1', 'debat', 'vote2', 'revelation', 'histogramme', 'pourquoi']);
   const MAX_HANDS = 300;          // more than any class; guards against typos (e.g. 4000)
   const DEBATE_MS = 2 * 60 * 1000; // pair discussion, Mazur's Peer Instruction
-  const STORE_KEY = 'gaindelab.veillee';
+  const STORE_KEY = 'senspacelab.veillee';
   const HISTORY_MAX = 60;
 
   /** Page URL for an embedded simulation: adds embed=1 to the query, before any #fragment. */

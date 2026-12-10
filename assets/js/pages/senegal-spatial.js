@@ -1,4 +1,4 @@
-/* GaindéLab v7 — senegal-spatial.js : « Le Sénégal et l’espace » (lot E, agent E3).
+/* SenSpaceLab v7 — senegal-spatial.js : « Le Sénégal et l’espace » (lot E, agent E3).
  * Builds the « Réel et annoncé » list from GL_VEILLE (contract §9.3: status label, dates, source, verified) and the
  * small frieze above the chronology from the dated rows of the page. No number is computed here; every date and
  * every line comes with its source id from GL_SOURCES. An announcement without a date is written « ? ». */
@@ -82,6 +82,57 @@
     host.appendChild(cap);
   }
 
+  /* v8 phone pass: on a phone the page was 11 500 px long. Under 768 px of width the body of each section (everything
+   * after its title and intro) folds under « Lire la section », closed; the summary at the top and any link to an
+   * anchor open the section they point to. Back on a wide screen the folds are taken away again. Not remembered. */
+  const COUNT = { besoins: ['.ss-needs > div', 'besoins'], acteurs: ['.ss-actor', 'acteurs'], missions: ['.ss-v', 'lignes'],
+    formations: ['.ss-forms > li', 'formations'], chronologie: ['.ss-chrono > li', 'dates'], inconnu: ['.ss-unknowns > div', 'questions'] };
+  const phone = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+  function fold(on) {
+    document.querySelectorAll('.ss-section').forEach(sec => {
+      const grid = sec.querySelector(':scope > .ss-grid');
+      if (!grid) return;
+      const done = grid.querySelector(':scope > .ss-fold');
+      if (on && !done) {
+        const body = [...grid.children].filter(el => !el.classList.contains('ss-head'));
+        if (!body.length) return;
+        const c = COUNT[sec.id], n = c ? sec.querySelectorAll(c[0]).length : 0;
+        const d = document.createElement('details');
+        d.className = 'gl-fold is-boxed ss-fold';
+        d.innerHTML = `<summary>Lire la section${n ? ` <span class="gl-fold-hint">${n} ${c[1]}</span>` : ''}</summary>`;
+        const inner = document.createElement('div');
+        inner.className = 'gl-fold-body';
+        body.forEach(el => inner.appendChild(el));
+        d.appendChild(inner);
+        grid.appendChild(d);
+      } else if (!on && done) {
+        const inner = done.querySelector(':scope > .gl-fold-body');
+        [...inner.children].forEach(el => grid.appendChild(el));
+        done.remove();
+      }
+    });
+  }
+  function openTarget(hash) {
+    if (!hash || hash.length < 2) return;
+    let t = null;
+    try { t = document.querySelector(decodeURIComponent(hash)); } catch (e) { return; }
+    if (!t) return;
+    const sec = t.closest('.ss-section'), d = sec && sec.querySelector('.ss-fold');
+    if (d && !d.open) d.open = true;
+    if (d && t !== sec) requestAnimationFrame(() => t.scrollIntoView());
+  }
   renderVeille();
   renderFrise();
+  if (phone) {
+    fold(phone.matches);
+    const onChange = () => fold(phone.matches);
+    if (phone.addEventListener) phone.addEventListener('change', onChange); else if (phone.addListener) phone.addListener(onChange);
+    openTarget(location.hash);
+    window.addEventListener('hashchange', () => openTarget(location.hash));
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a) openTarget(a.getAttribute('href'));
+    });
+  }
+
 })();

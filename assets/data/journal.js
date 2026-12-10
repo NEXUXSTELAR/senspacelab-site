@@ -1,4 +1,4 @@
-/* GaindéLab v7 — public log of the site (window.GL_JOURNAL), contract docs/v7/contrats.md §9.4. Owner: lot C (C3).
+/* SenSpaceLab v7 — public log of the site (window.GL_JOURNAL), contract docs/v7/contrats.md §9.4. Owner: lot C (C3).
  * Newest first. One neutral sentence per entry. « Depuis ta dernière visite » = entries with date > GLProfile.get('prevVisit').
  * kind: 'mission' | 'source' | 'lecon' | 'outil' | 'correction' | 'donnees'. Material: docs/journal_*.md, rewritten for the public.
  */

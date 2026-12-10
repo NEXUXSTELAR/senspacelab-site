@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the instrument bench (labo.html, plan §5.3). Regular editorial grid, light UI; night only inside the
+/* SenSpaceLab v7 — the instrument bench (labo.html, plan §5.3). Regular editorial grid, light UI; night only inside the
  * thumbnail frames. Tokens only (tokens.css); no gradient, no blur, no shadow except --shadow-float. */
 .lb-page { width: min(var(--wrap, 1280px), calc(100% - 2 * var(--margin-page, 24px))); margin-inline: auto; padding-block: var(--s-8, 40px) var(--s-9, 64px); }
 .lb-head { display: grid; gap: 8px; max-width: 44em; }
@@ -68,3 +68,31 @@
   .lb-foot { margin-top: 40px; }
 }
 @media (max-width: 599px) { .lb-page { padding-top: 20px; } .lb-tools { margin-top: 16px; } }
+
+/* phone pass (v8-sims): the first instruments are on the first screen; filters are one row each, 44 px targets, swiped
+ * sideways; a card is a row (thumbnail left, text right), so four or five instruments show at once. */
+@media (max-width: 599px) {
+  .lb-page { padding-top: 16px; }
+  .lb-head { gap: 4px; }
+  .lb-head .ed-lead { font-size: 16px; line-height: 24px; }
+  .lb-tools { margin-top: 12px; padding-block: 8px; gap: 8px; }
+  .lb-search { height: var(--tap, 44px); }
+  .lb-search kbd { display: none; }
+  .lb-seg { flex: 1 1 100%; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .lb-seg::-webkit-scrollbar { display: none; }
+  .lb-seg > button { height: var(--tap, 44px); flex: none; }
+  .lb-count { margin-top: 8px; }
+  .lb-grid { gap: 16px; margin-top: 8px; }
+  .lb-link { grid-template-columns: 128px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .lb-body { gap: 4px; }
+  .lb-see { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .lb-tags .tag { height: 22px; font-size: 12px; }
+}
+@media (max-width: 1023px) and (max-height: 540px) and (orientation: landscape) {
+  .lb-page { padding-top: 16px; }
+  .lb-head .ed-lead { font-size: 16px; line-height: 24px; }
+  .lb-tools { margin-top: 12px; padding-block: 6px; }
+  .lb-seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .lb-seg > button { height: var(--tap, 44px); flex: none; }
+  .lb-search { height: var(--tap, 44px); }
+}

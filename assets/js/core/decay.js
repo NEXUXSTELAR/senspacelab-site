@@ -1,4 +1,4 @@
-/* GaindéLab — orbital decay of GaindéSat-1A read from its published TLEs (pure, testable).
+/* SenSpaceLab — orbital decay of GaindéSat-1A read from its published TLEs (pure, testable).
  * No DOM. Classic <script> (window.GLDecay, file:// friendly) and CommonJS for node --test (tests/unit/decay.test.js).
  *
  *   meanAltitude(n)                 mean altitude (km) from the mean motion n (rev/day), Kepler's third law

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLMissionSteps: the 8 steps of a mission sheet in the Récit reading (lot E, agent E2 ; S3).
+/* SenSpaceLab v7 — GLMissionSteps: the 8 steps of a mission sheet in the Récit reading (lot E, agent E2 ; S3).
  * Plan docs/11_refonte_v7.md §6.3. Every number shown comes from a row of GLMissionDossier (S sourced, C computed
  * at load time by its engine, H hypothesis, R reconstitution, NP never a number), rendered with its mark (GLMarks).
  *   GLMissionSteps.parts(ctx, stepKey)  -> { lede, key, rest, inline, media, folds[] } of one step (S3: one step at a time)

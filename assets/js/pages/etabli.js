@@ -1,6 +1,6 @@
-/* GaindéLab — L’Établi: the list of experiments (etabli.html) and one experiment sheet (experience.html?id=…).
+/* SenSpaceLab — L’Établi: the list of experiments (etabli.html) and one experiment sheet (experience.html?id=…).
  * Needs: js/core/physics.js, data/defis.js, js/core/etabli.js, data/etabli.js.
- * Student measures are stored on this device only, localStorage 'gaindelab.etabli':
+ * Student measures are stored on this device only, localStorage 'senspacelab.etabli':
  *   { [experimentId]: { v: { field: value }, t: ISO date, r: short result text } }
  */
 (function () {
@@ -97,7 +97,7 @@
     return;
   }
   const idx = D.list.indexOf(x);
-  document.title = `${x.titre.replace(/&nbsp;/g, ' ')} · L’Établi · GaindéLab`;
+  document.title = `${x.titre.replace(/&nbsp;/g, ' ')} · L’Établi · SenSpaceLab`;
   const villeOpts = D.villes.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
   const field = f => {
     const fid = `f-${f.id}`, unit = f.unit ? `<span class="et-unit">${f.unit}</span>` : '';
@@ -152,7 +152,7 @@
     ${idx > 0 ? `<a href="experience.html?id=${D.list[idx - 1].id}">Planche ${num(idx - 1)}${NB}: ${D.list[idx - 1].titre}</a>` : '<span></span>'}
     ${idx < D.list.length - 1 ? `<a href="experience.html?id=${D.list[idx + 1].id}">Planche ${num(idx + 1)}${NB}: ${D.list[idx + 1].titre}</a>` : ''}
   </nav>
-  <p class="et-printfoot">GaindéLab · L’Établi · planche ${num(idx)} · fiche imprimée, défi sur l’écran${NB}: defi.html?id=${x.defi}</p>`;
+  <p class="et-printfoot">SenSpaceLab · L’Établi · planche ${num(idx)} · fiche imprimée, défi sur l’écran${NB}: defi.html?id=${x.defi}. Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p>`;
 
   $('[data-et-print]').addEventListener('click', () => printWith('print-sheet', '@page { size: A4 portrait; margin: 12mm; }'));
 

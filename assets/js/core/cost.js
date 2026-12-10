@@ -1,4 +1,4 @@
-/* GaindéLab — cost in order of magnitude, without invented prices (window.GLCost). Pure, no DOM, no random numbers.
+/* SenSpaceLab — cost in order of magnitude, without invented prices (window.GLCost). Pure, no DOM, no random numbers.
  * Classic <script> and CommonJS (tests/unit/cost.test.js).
  *
  * Rules: a line has a price only if the user typed it or a source gives it; otherwise it is "à chiffrer" and every total

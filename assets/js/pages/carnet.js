@@ -1,8 +1,8 @@
-/* GaindéLab v7 — Moi (carnet.html), lot I. Plan §5.8, contrats §6.
+/* SenSpaceLab v7 — Moi (carnet.html), lot I. Plan §5.8, contrats §6.
  * Views (Things 3): Aujourd'hui · À revoir · Mes défis · Mes missions · Mes mesures · Attestations · Archive · Réglages.
- * Reads: GLCarnet (gaindelab.carnet[.<prénom>], gaindelab.profil), GL_DEFIS, GLProfile, GLOpenMission,
- *        gaindelab.studio.v2 and gaindelab.atelier.v1 (Atelier, read only), gaindelab.v1 (GLProgress, read only),
- *        gaindelab.etabli and gaindelab.carte (measures, read only).
+ * Reads: GLCarnet (senspacelab.carnet[.<prénom>], senspacelab.profil), GL_DEFIS, GLProfile, GLOpenMission,
+ *        senspacelab.studio.v2 and senspacelab.atelier.v1 (Atelier, read only), senspacelab.v1 (GLProgress, read only),
+ *        senspacelab.etabli and senspacelab.carte (measures, read only).
  * Writes: the carnet (GLCarnet), the profile name / depth / motion (GLProfile). Nothing is ever deleted without « Annuler ».
  * Keys: 1 to 8 views (physical keys, AZERTY-safe) · J K or arrows move · Entrée opens a row · E pins · Échap closes.
  */
@@ -67,10 +67,10 @@
     const out = [], seen = new Set();
     const push = m => { if (!m || !m.id || seen.has(String(m.id))) return; seen.add(String(m.id)); out.push(m); };
     const open = window.GLOpenMission ? GLOpenMission.get() : null;
-    const v2 = readJSON('gaindelab.studio.v2');
+    const v2 = readJSON('senspacelab.studio.v2');
     const docs = v2 && typeof v2 === 'object' ? (Array.isArray(v2) ? v2 : Array.isArray(v2.missions) ? v2.missions : Array.isArray(v2.docs) ? v2.docs : Object.values(v2.missions || v2.docs || v2.projects || {})) : [];
     docs.filter(d => d && typeof d === 'object' && d.id).forEach(d => push({ id: String(d.id), name: d.name || 'Mission sans nom', kind: d.kind || 'student', label: d.label, updated: iso(d.updated || d.created), href: 'atelier.html?m=' + encodeURIComponent(d.id) }));
-    const v1 = readJSON('gaindelab.atelier.v1');
+    const v1 = readJSON('senspacelab.atelier.v1');
     if (v1 && v1.projects && typeof v1.projects === 'object') Object.keys(v1.projects).forEach(id => { const p = v1.projects[id] || {}; push({ id, name: p.name || p.title || 'Mission sans nom', kind: 'student', updated: iso(p.updated || p.created), href: 'atelier.html?m=' + encodeURIComponent(id), v1: true }); });
     if (open && !seen.has(open.id)) out.unshift({ id: open.id, name: open.name, kind: open.kind, updated: iso(open.updated), href: open.href || 'atelier.html' });
     out.forEach(m => { m.open = !!(open && open.id === m.id); if (m.open) { m.variant = open.variant; m.verdictLabel = open.verdictLabel; } });
@@ -78,22 +78,33 @@
   }
   const SIMS = { canon: ['Canon de Newton', 'canon-newton'], kepler: ['Kepler', 'kepler'], signal: ['Signal', 'signal'], fusee: ['Fusée', 'fusee'], energie: ['Énergie', 'energie'], gps: ['GPS', 'gps'], decodeur: ['Décodeur', 'decodeur'], gaindesat: ['GaindéSat-1A', 'gaindesat'], echelles: ['Échelles', 'echelles'], gnomon: ['Gnomon', 'gnomon'], 'vie-1a': ['La vie de GaindéSat-1A', 'vie-1a'] };
   function measures() {
-    const out = { etabli: [], carte: [], observer: [], sims: [] };
-    const et = readJSON('gaindelab.etabli'), E = window.GL_ETABLI;
+    const out = { etabli: [], carte: [], observer: [], sims: [], tp: [] };
+    const et = readJSON('senspacelab.etabli'), E = window.GL_ETABLI;
     if (et && typeof et === 'object') Object.keys(et).forEach(id => { const m = et[id] || {}; out.etabli.push({ id, title: (E && E.byId[id] && strip(E.byId[id].titre)) || id, r: m.r || '', t: iso(m.t), href: 'experience.html?id=' + encodeURIComponent(id) }); });
-    const ca = readJSON('gaindelab.carte'), Q = window.GL_ENQUETES;
+    const ca = readJSON('senspacelab.carte'), Q = window.GL_ENQUETES;
     const enq = ca && ca.enquetes && typeof ca.enquetes === 'object' ? ca.enquetes : {};
     Object.keys(enq).forEach(id => { const m = enq[id] || {}; const n = (m.mesures || []).length; if (!n && !m.resume) return; const last = (m.mesures || []).reduce((a, x) => Math.max(a, x.t || 0), 0); out.carte.push({ id, title: (Q && Q.byId && Q.byId[id] && strip(Q.byId[id].titre)) || id, r: m.resume || '', n, t: last || null, href: 'enquete.html?id=' + encodeURIComponent(id) }); });
-    /* Observer (lot I1) keeps its measures in gaindelab.carte.observer: [{ t, tool, layer, date, text, … }], newest first */
+    /* Observer (lot I1) keeps its measures in senspacelab.carte.observer: [{ t, tool, layer, date, text, … }], newest first */
     const TOOL = { regle: 'Règle', surface: 'Surface', pixels: 'Pixels comptés', ndvi: 'NDVI' };
     (ca && Array.isArray(ca.observer) ? ca.observer : []).forEach((m, i) => {
       if (!m || typeof m !== 'object' || !m.text) return;
       const q = [m.layer ? 'couche=' + encodeURIComponent(m.layer) : '', m.date ? 'date=' + encodeURIComponent(m.date) : ''].filter(Boolean).join('&');
       out.observer.push({ id: 'obs' + i, title: TOOL[m.tool] || 'Mesure', r: String(m.text), layer: m.layer || '', date: m.date || '', t: typeof m.t === 'number' ? m.t : iso(m.t), href: 'observer.html' + (q ? '?' + q : '') });
     });
-    const pr = readJSON('gaindelab.v1');
+    const pr = readJSON('senspacelab.v1');
     if (pr && pr.done) Object.keys(pr.done).forEach(k => { const [sim, ch] = k.split(':'); const s = SIMS[sim]; out.sims.push({ id: k, title: s ? s[0] : sim, ch, t: iso(pr.done[k]), href: s ? 'sims/' + s[1] + '.html' : null }); });
-    ['etabli', 'carte', 'observer', 'sims'].forEach(k => out[k].sort((a, b) => (b.t || 0) - (a.t || 0)));
+    /* TP guidés (ui/tp.js): senspacelab.tp.v1 { runs: { 'tp:niv': run } }, titles and score from data/tps.js + core/tp.js */
+    const TP = window.GLTP, TD = window.GL_TPS;
+    if (TP && TD) {
+      let st = null; try { st = TP.parseStore(localStorage.getItem(TP.KEY)); } catch (e) { st = null; }
+      if (st) Object.keys(st.runs).forEach(k => {
+        const r = st.runs[k], v = TD.variant(r.tp, r.niv), s = TP.statusOf(r);
+        if (!v || s === 'nouveau') return;
+        const L = TP.LEVELS.find(l => l.id === r.niv), sc = TP.score(v, r);
+        out.tp.push({ id: k, title: TD.fr(v.tp.titre), niv: L ? L.label : r.niv, done: s === 'termine', n: r.rows.length, note: sc.note20, step: r.step + 1, steps: v.steps.length, t: iso(r.finished || r.updated), href: 'sims/' + v.tp.sim + '.html?tp=' + r.tp + '&niv=' + r.niv });
+      });
+    }
+    ['etabli', 'carte', 'observer', 'sims', 'tp'].forEach(k => out[k].sort((a, b) => (b.t || 0) - (a.t || 0)));
     return out;
   }
 
@@ -215,22 +226,26 @@
     if (m.carte.length) html += group('Sur les images satellite', m.carte.length, m.carte.map(x => linkRow(x.href, `${ICON('map')}<span class="mo-row-t">${esc(x.title)}<small>${esc(x.r)}${x.n ? ` · ${x.n} mesure${x.n > 1 ? 's' : ''}` : ''}</small></span>`, x.t ? rel(x.t) : '')).join(''));
     if (m.observer.length) html += group('Dans Observer', m.observer.length, m.observer.map(x => linkRow(x.href, `${ICON('map')}<span class="mo-row-t">${esc(x.r)}<small>${esc(x.title)}${x.date ? ' · image du ' + esc(x.date.split('-').reverse().join('/')) : ''}</small></span>`, x.t ? rel(x.t) : '')).join(''));
     if (m.sims.length) html += group('Défis réussis dans les simulations', m.sims.length, m.sims.map(x => (x.href ? linkRow : (a, b, c) => plainRow(b, c))(x.href, `${ICON('check')}<span class="mo-row-t">${esc(x.title)}<small>défi « ${esc(x.ch)} »</small></span>`, x.t ? rel(x.t) : '')).join(''));
+    if (m.tp.length) html += group('TP guidés', m.tp.length, m.tp.map(x => linkRow(x.href, `${ICON('flask')}<span class="mo-row-t">${esc(x.title)}<small>${esc(x.niv)} · ${x.done ? 'terminé' : `en cours, étape ${x.step} sur ${x.steps}`} · ${x.n} mesure${x.n > 1 ? 's' : ''}${x.done && x.note != null ? ` · ${String(Math.round(x.note * 10) / 10).replace('.', ',')} / 20` : ''}</small></span>`, x.t ? rel(x.t) : '')).join(''));
     $('[data-mesures]').innerHTML = html || empty('Aucune mesure pour l’instant. À l’Établi, un bâton, une bouteille ou une ficelle suffisent pour mesurer pour de vrai.', 'etabli.html', 'Choisir une expérience');
-    return m.etabli.length + m.carte.length + m.observer.length + m.sims.length;
+    return m.etabli.length + m.carte.length + m.observer.length + m.sims.length + m.tp.length;
   }
+  const brandMark = () => { const m = document.querySelector('.gl-brand .brand-mark'); return m ? m.outerHTML : ''; };
   function renderAttest() {
     const name = C.profil || (window.GLProfile && GLProfile.get('name')) || '';
     const rows = [];
     allIds().forEach(id => { const e = C.get(id) || {}, s = C.etat(id), t = titleOf(id) + (/^cours:/.test(id) ? ' (leçon)' : ''); if (s === 'couleur') rows.push([t, 'Maîtrisé', e.couleur]); else if (s === 'encre') rows.push([t, 'Compris', e.encre]); });
-    const sims = measures().sims;
+    const ms = measures(), sims = ms.sims;
     sims.forEach(x => rows.push([x.title + ' (simulation)', 'Défi réussi', x.t]));
+    ms.tp.filter(x => x.done).forEach(x => rows.push([`${x.title} (TP guidé, ${x.niv})`, 'TP terminé' + (x.note != null ? ` · ${String(Math.round(x.note * 10) / 10).replace('.', ',')} / 20` : ''), x.t]));
     rows.sort((a, b) => (a[2] || 0) - (b[2] || 0));
     $('[data-attest]').innerHTML = rows.length ? `<article class="mo-attest">
+      <p class="gl-print-brand">${brandMark()}<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span></p>
       <h3>Attestation de parcours</h3>
       <p class="mo-attest-who">${name ? `Carnet de <b>${esc(name)}</b>` : 'Carnet partagé de cet appareil'}, au ${dayFull(Date.now())}.</p>
       <table><thead><tr><th scope="col">Défi</th><th scope="col">État</th><th scope="col">Date</th></tr></thead>
       <tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2] ? new Date(r[2]).toLocaleDateString('fr-FR') : '?'}</td></tr>`).join('')}</tbody></table>
-      <p class="mo-attest-foot">Établie sur cet appareil par GaindéLab, à partir du carnet. « Compris » : la boucle du défi est finie et la question « pourquoi » réussie. « Maîtrisé » : une question sur une situation nouvelle réussie au moins trois jours plus tard. GaindéLab est un projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT ; cette page n’a pas de valeur officielle.</p>
+      <p class="mo-attest-foot">Établie sur cet appareil par SenSpaceLab, à partir du carnet. « Compris » : la boucle du défi est finie et la question « pourquoi » réussie. « Maîtrisé » : une question sur une situation nouvelle réussie au moins trois jours plus tard. SenSpaceLab est un projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT ; cette page n’a pas de valeur officielle.</p>
     </article><div class="mo-attest-actions"><button class="btn btn-sm" type="button" data-print>${ICON('print')}Imprimer</button></div>`
       : empty('Rien à attester pour l’instant. Un défi compris, ou un défi de simulation réussi, apparaîtra ici avec sa date.', 'cours.html', 'Aller aux cours');
     return rows.length;
@@ -294,7 +309,7 @@
     if (changed && !opts.silent) { sec.classList.remove('is-entering'); void sec.offsetWidth; sec.classList.add('is-entering'); }
     const main = $('[data-main]'); if (changed && main.scrollTop) main.scrollTop = 0;
     const link = $(`[data-go="${view}"]`); if (link && link.scrollIntoView && innerWidth < 1024) link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    document.title = (view === 'aujourdhui' ? 'Moi' : TITLES[view] + ' · Moi') + ' · GaindéLab';
+    document.title = (view === 'aujourdhui' ? 'Moi' : TITLES[view] + ' · Moi') + ' · SenSpaceLab';
     if (opts.focus) { const h = $('h2', sec); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     if (opts.anchor) { const el = document.getElementById(opts.anchor); if (el && el !== sec) el.scrollIntoView({ block: 'start' }); }
   }
@@ -406,12 +421,12 @@
 
   /* ------------------------------------------------------------------ export, import, erase (do, then offer to undo) */
   /* Every key the site keeps for the learner: the single list is GLMigrate.USER_KEYS (js/ui/migrate.js, lot Z4).
-   * Moi handles the carnets itself (GLCarnet) and keeps the settings (gaindelab.profile.v1) when erasing; the other keys
+   * Moi handles the carnets itself (GLCarnet) and keeps the settings (senspacelab.profile.v1) when erasing; the other keys
    * are exported in the file (`device`), restored at import only where this device has nothing, and erased by « Effacer tout ». */
-  const KEEP = k => k === 'gaindelab.profile.v1' || k === 'gaindelab.profil' || k === 'gaindelab.carnet' || k.startsWith('gaindelab.carnet.');
-  const FALLBACK = ['gaindelab.v1', 'gaindelab.etabli', 'gaindelab.carte', 'gaindelab.cours.v1', 'gaindelab.cours.annales.v1', 'gaindelab.enseignants.plans.v1',
-    'gaindelab.veillee', 'gaindelab.observer.pins.v1', 'gaindelab.atelier.ideas.v1', 'gaindelab.studio.v2', 'gaindelab.atelier.v1', 'gaindelab.open.v1',
-    'gaindelab.missions.pins.v1', 'gaindelab.missions.filter.v1', 'gaindelab.escale.ville'];
+  const KEEP = k => k === 'senspacelab.profile.v1' || k === 'senspacelab.profil' || k === 'senspacelab.carnet' || k.startsWith('senspacelab.carnet.');
+  const FALLBACK = ['senspacelab.v1', 'senspacelab.etabli', 'senspacelab.carte', 'senspacelab.cours.v1', 'senspacelab.cours.annales.v1', 'senspacelab.enseignants.plans.v1',
+    'senspacelab.veillee', 'senspacelab.observer.pins.v1', 'senspacelab.atelier.ideas.v1', 'senspacelab.studio.v2', 'senspacelab.atelier.v1', 'senspacelab.open.v1',
+    'senspacelab.missions.pins.v1', 'senspacelab.missions.filter.v1', 'senspacelab.escale.ville'];
   const M = window.GLMigrate;
   const declared = () => (M && Array.isArray(M.USER_KEYS) ? M.USER_KEYS.filter(u => !u.prefix).map(u => u.key) : FALLBACK).filter(k => !KEEP(k));
   function deviceKeys() {
@@ -422,10 +437,10 @@
   function deviceData() { const o = {}; deviceKeys().forEach(k => { const v = localStorage.getItem(k); if (v != null) o[k] = readJSON(k) != null ? readJSON(k) : v; }); return o; }
   function deviceExtra() {
     const p = window.GLProfile ? GLProfile.get() : {};
-    return { profile: { name: p.name || '', depth: p.depth, motion: p.motion }, progress: readJSON('gaindelab.v1'), etabli: readJSON('gaindelab.etabli'), carte: readJSON('gaindelab.carte'), missions: missions().map(m => ({ id: m.id, name: m.name, kind: m.kind })), device: deviceData() };
+    return { profile: { name: p.name || '', depth: p.depth, motion: p.motion }, progress: readJSON('senspacelab.v1'), etabli: readJSON('senspacelab.etabli'), carte: readJSON('senspacelab.carte'), missions: missions().map(m => ({ id: m.id, name: m.name, kind: m.kind })), device: deviceData() };
   }
   /** Raw values of the device keys and of every carnet, for « Annuler ». */
-  function snapshotDevice() { const s = {}; deviceKeys().concat(C.profils().map(p => 'gaindelab.carnet' + (p ? '.' + p : ''))).forEach(k => { s[k] = localStorage.getItem(k); }); return { profil: C.profil, keys: s }; }
+  function snapshotDevice() { const s = {}; deviceKeys().concat(C.profils().map(p => 'senspacelab.carnet' + (p ? '.' + p : ''))).forEach(k => { s[k] = localStorage.getItem(k); }); return { profil: C.profil, keys: s }; }
   function restoreDevice(snap) {
     Object.keys(snap.keys).forEach(k => { const v = snap.keys[k]; try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* full */ } });
     C.setProfil(snap.profil); renderAll();
@@ -435,15 +450,15 @@
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `moi-${(C.profil || 'carnet').normalize('NFD').replace(/[^\w-]+/g, '').toLowerCase() || 'carnet'}-${new Date().toISOString().slice(0, 10)}.gaindelab.json`;
+    a.download = `moi-${(C.profil || 'carnet').normalize('NFD').replace(/[^\w-]+/g, '').toLowerCase() || 'carnet'}-${new Date().toISOString().slice(0, 10)}.senspacelab.json`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     if (window.GLToast) GLToast.show({ title: 'Fichier enregistré', body: a.download, state: 'success' });
   });
-  function snapshotAll() { const s = {}; C.profils().forEach(p => { s[p] = localStorage.getItem('gaindelab.carnet' + (p ? '.' + p : '')); }); return { profil: C.profil, carnets: s }; }
+  function snapshotAll() { const s = {}; C.profils().forEach(p => { s[p] = localStorage.getItem('senspacelab.carnet' + (p ? '.' + p : '')); }); return { profil: C.profil, carnets: s }; }
   function restoreAll(snap) {
-    C.profils().forEach(p => { if (!(p in snap.carnets)) localStorage.removeItem('gaindelab.carnet' + (p ? '.' + p : '')); });
-    Object.keys(snap.carnets).forEach(p => { const v = snap.carnets[p]; const k = 'gaindelab.carnet' + (p ? '.' + p : ''); if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
+    C.profils().forEach(p => { if (!(p in snap.carnets)) localStorage.removeItem('senspacelab.carnet' + (p ? '.' + p : '')); });
+    Object.keys(snap.carnets).forEach(p => { const v = snap.carnets[p]; const k = 'senspacelab.carnet' + (p ? '.' + p : ''); if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
     C.setProfil(snap.profil); renderAll();
   }
   $('[data-import-file]').addEventListener('change', e => {
@@ -455,8 +470,9 @@
       e.target.value = '';
       let added = 0;
       if (r) { try { const f = JSON.parse(String(rd.result)); const dv = f && f.device && typeof f.device === 'object' ? f.device : {};
-        Object.keys(dv).forEach(k => { if (!deviceKeyOk(k) || localStorage.getItem(k) != null || dv[k] == null) return; localStorage.setItem(k, typeof dv[k] === 'string' ? dv[k] : JSON.stringify(dv[k])); added++; }); } catch (err) { /* carnets only */ } }
-      if (!r) { if (window.GLToast) GLToast.show({ title: 'Ce fichier n’est pas un fichier de Moi', body: 'On attend un fichier .gaindelab.json enregistré ici.', state: 'error' }); return; }
+        Object.keys(dv).forEach(k0 => { const k = k0.replace(/^gaindelab\./, 'senspacelab.'), v0 = dv[k0];   /* legacy name: files saved before 7/12/2026 */
+          if (!deviceKeyOk(k) || localStorage.getItem(k) != null || v0 == null) return; localStorage.setItem(k, typeof v0 === 'string' ? v0 : JSON.stringify(v0)); added++; }); } catch (err) { /* carnets only */ } }
+      if (!r) { if (window.GLToast) GLToast.show({ title: 'Ce fichier n’est pas un fichier de Moi', body: 'On attend un fichier .senspacelab.json enregistré ici.', state: 'error' }); return; }
       renderAll();
       if (window.GLToast) GLToast.show({ title: `Fichier importé : ${r.carnets} carnet${r.carnets > 1 ? 's' : ''}`, body: 'Rien n’est perdu : on a gardé ce qui était le plus avancé.' + (added ? ` Données ajoutées : ${added}.` : ''), state: 'success', undo: () => { restoreDevice(dsnap); restoreAll(snap); } });
     };
@@ -511,11 +527,11 @@
     GLCommands.register({ id: 'moi.next', title: 'Ligne suivante', group: 'Actions', shortcut: 'j', keywords: 'moi bas', run: () => move(1) });
     GLCommands.register({ id: 'moi.prev', title: 'Ligne précédente', group: 'Actions', shortcut: 'k', keywords: 'moi haut', run: () => move(-1) });
     GLCommands.register({ id: 'moi.pin', title: 'Épingler le défi choisi', group: 'Actions', shortcut: 'e', keywords: 'moi épingler garder archive', when: () => !!focusedDefi(), run: () => pinDefi(focusedDefi()) });
-    GLCommands.register({ id: 'moi.export', title: 'Moi : enregistrer le fichier .gaindelab.json', group: 'Actions', keywords: 'export sauvegarde carnet fichier', run: () => $('[data-export-file]').click() });
+    GLCommands.register({ id: 'moi.export', title: 'Moi : enregistrer le fichier .senspacelab.json', group: 'Actions', keywords: 'export sauvegarde carnet fichier', run: () => $('[data-export-file]').click() });
   }
 
   C.on(() => { if (!document.hidden) { renderWho(); } });
-  window.addEventListener('storage', e => { if (e.key && /^gaindelab\.(carnet|profil|v1|etabli|carte|studio|atelier|open|cours)/.test(e.key)) renderAll(); });
+  window.addEventListener('storage', e => { if (e.key && /^senspacelab\.(carnet|profil|v1|etabli|carte|studio|atelier|open|cours)/.test(e.key)) renderAll(); });
   renderAll();
   fromHash();
 })();

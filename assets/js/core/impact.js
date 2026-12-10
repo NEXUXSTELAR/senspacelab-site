@@ -1,4 +1,4 @@
-/* GaindéLab — impact chain and indicators of the mission studio (window.GLImpact). Pure, no DOM, no random numbers.
+/* SenSpaceLab — impact chain and indicators of the mission studio (window.GLImpact). Pure, no DOM, no random numbers.
  * Classic <script> and CommonJS (tests/unit/impact.test.js).
  *
  * Logic chain output -> outcome -> impact (logical framework / results chain, OECD-DAC "Glossary of key terms in

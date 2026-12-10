@@ -1,4 +1,4 @@
-/* GaindéLab v7 — outils.html?o=<id> : five stand-alone calculation tools of the Atelier (lot F, agent F4).
+/* SenSpaceLab v7 — outils.html?o=<id> : five stand-alone calculation tools of the Atelier (lot F, agent F4).
  * Plan docs/11_refonte_v7.md §5.2 « Outils autonomes » ; contracts docs/v7/contrats.md §4, §6.2, §6.3, §10.
  * Every number shown comes from a tested engine (GLLifetime, GLOrbitGeo, GLMission, GLLink) and carries the C mark
  * (function, arguments, test, domain). Nothing is typed by hand. Classic script, works over file://.

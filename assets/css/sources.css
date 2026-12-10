@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Sources page (sources.html), generated from GL_SOURCES. Owner: lot C (C3). Tokens: tokens.css. */
+/* SenSpaceLab v7 — Sources page (sources.html), generated from GL_SOURCES. Owner: lot C (C3). Tokens: tokens.css. */
 .src-page { width: min(1200px, calc(100% - 2 * var(--margin-page))); margin-inline: auto; padding-block: var(--s-7) var(--s-8); }
 .src-head { max-width: 760px; margin-left: calc(240px + var(--s-7)); }
 .src-head .ed-title { margin: 0; }
@@ -79,3 +79,21 @@
 
 /* pass S: compact header under 760 px of height */
 @media (max-height: 760px) { .src-page { padding-top: var(--s-5); } .src-lead { margin-top: var(--s-3); } .src-facts { margin-top: var(--s-3); } .src-tools { margin-top: var(--s-4); padding-block: var(--s-2); } }
+
+/* ---------------------------------------------------------------- v8 phone pass (editorial): fields at 16 px (no zoom on
+ * focus), thumb-sized filters and links, the « # » link always visible on a touch screen (no hover there). */
+@media (max-width: 767px), (pointer: coarse) {
+  .src-search .gl-input, .src-select .gl-select { height: 44px; font-size: 16px; }
+  .src-tools .gl-seg > button { height: 44px; padding: 0 12px; }
+  .src-tools .gl-seg { padding: 2px; }
+  .src-anchor { width: 44px; height: 44px; margin: -10px -10px -10px 0; opacity: 1; }
+  .src-foot { row-gap: 0; }
+  .src-foot a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; }
+  .src-fold > summary { min-height: 56px; }
+  .src-facts a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 767px) {
+  .src-tools .gl-seg { display: flex; flex-wrap: nowrap; width: 100%; overflow-x: auto; }
+  .src-tools .gl-seg > button { flex: 1 0 auto; justify-content: center; }
+  .src-result { order: 4; margin-left: 0; }
+}

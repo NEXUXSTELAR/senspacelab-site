@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Actualités (actualites.html), lot I. Raycast: a dense list, the detail on the right.
+/* SenSpaceLab v7 — Actualités (actualites.html), lot I. Raycast: a dense list, the detail on the right.
  * Neutral space (trait --ink). Status labels come from shell.css (.status[data-status]). Tokens only. */
 
 .ac-app { --insp: 360px; }
@@ -161,4 +161,33 @@
   .ac-rail { padding-top: 10px; }
   .ac-rail-lead { display: none; }
   .ac-rail-foot { padding-top: 10px; gap: 4px; }
+}
+
+/* ---------------------------------------------------------------- v8 phone pass (editorial)
+ * Touch screens: thumb-sized tabs, buttons, filters and options; the filter field is 16 px (no zoom on focus).
+ * Under 641 px the four tabs are icons only (each keeps its name for screen readers; the open view says its title
+ * just under the bar) and the filter shrinks to its magnifier, opening over the tabs while it is used or filled. */
+@media (max-width: 767px), (pointer: coarse) {
+  .gl-app.ac-app { --toolbar-h: 52px; }
+  .ac-app .gl-toolbar .gl-icon-btn { width: 44px; height: 44px; }
+  .ac-tabs > a { height: 44px; min-width: 44px; padding: 0 12px; justify-content: center; }
+  .ac-filter .gl-input { height: 44px; font-size: 16px; }
+  .ac-facets .gl-rail-item { min-height: 44px; }
+  .ac-opt { min-height: 48px; }
+  .ac-rail-foot .ac-foot-fold > summary { min-height: 44px; }
+  .ac-rail-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ac-insp-act .btn, .ac-links .btn { min-height: 44px; }
+  .ac-since button, .link-like { min-height: 44px; }
+  .ac-srcs li > a:first-child, .ac-ext { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .ac-app .gl-toolbar { position: relative; gap: 4px; padding: 0 6px; }
+  .ac-tabs > a { width: 44px; padding: 0; justify-content: center; }
+  .ac-tabs > a span, .ac-tabs > [aria-current="true"] span { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ac-filter .gl-input { width: 44px; padding-right: 0; color: transparent; cursor: pointer; }
+  .ac-filter .gl-input::placeholder { color: transparent; }
+  .ac-filter:focus-within, .ac-filter:has(.gl-input:not(:placeholder-shown)) { position: absolute; z-index: 3; left: 52px; right: 54px; top: 50%; transform: translateY(-50%); }
+  .ac-filter:focus-within .gl-input, .ac-filter:has(.gl-input:not(:placeholder-shown)) .gl-input { width: 100%; padding-left: 38px; color: var(--ink); cursor: text; }
+  .ac-filter:focus-within .gl-input::placeholder { color: var(--ink-3); }
+  .ac-filter svg { left: 14px; z-index: 1; }
 }

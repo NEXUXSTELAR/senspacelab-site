@@ -1,4 +1,4 @@
-/* GaindéLab — computations behind the hands-on experiments of L'Établi (etabli.html, experience.html).
+/* SenSpaceLab — computations behind the hands-on experiments of L'Établi (etabli.html, experience.html).
  * Every number the pages compare with a student's measure comes from here (tests: tests/unit/etabli.test.js).
  * Classic <script> after js/core/physics.js (browser), or CommonJS (Node tests). No DOM.
  *

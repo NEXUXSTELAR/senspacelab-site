@@ -1,4 +1,4 @@
-/* GaindéLab — attitude determination and control sizing of the mission studio (window.GLAdcs). Pure, no DOM,
+/* SenSpaceLab — attitude determination and control sizing of the mission studio (window.GLAdcs). Pure, no DOM,
  * no random numbers. Classic <script> (needs GLPhysics loaded first) and CommonJS (tests/unit/adcs.test.js).
  *
  * Worst-case disturbance torques and sizing, as in Wertz, Everett, Puschell, "Space Mission Engineering: The New SMAD"

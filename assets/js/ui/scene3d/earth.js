@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/earth.js : the Earth of GLScene (lot A, agent A1). Contract §8.1 setEarth.
+/* SenSpaceLab v7 — scene3d/earth.js : the Earth of GLScene (lot A, agent A1). Contract §8.1 setEarth.
  *
  * One shader, physically motivated (not physically exact):
  *   day      Blue Marble (NASA) lit by the Sun; the terminator is the computed day/night line (core gives sunDir from

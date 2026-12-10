@@ -1,4 +1,4 @@
-/* GaindéLab v7 — page « GaindéSat-1A, 523 jours » (gaindesat-1a.html), lot D, agent D2.
+/* SenSpaceLab v7 — page « GaindéSat-1A, 523 jours » (gaindesat-1a.html), lot D, agent D2.
  * Story in Newsreader, proofs in Plex Mono with S/C/H marks. Light chapters, scenes in night frames with a square edge,
  * sand only for the impact. No gradient, no shadow, no uppercase. */
 
@@ -29,7 +29,7 @@
 .r1a-card-foot a { color: var(--accent); }
 
 /* ------------------------------------------------------------------ vertical table of contents (right edge) */
-.r1a-toc { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 20; font: 400 12px/16px var(--f-mono); }
+.r1a-toc { position: fixed; right: calc(20px + var(--safe-r)); top: 50%; transform: translateY(-50%); z-index: 20; font: 400 12px/16px var(--f-mono); }
 .r1a-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; justify-items: end; }
 .r1a-toc a { display: block; padding: 5px 10px 5px 12px; border-right: 2px solid var(--line); color: var(--ink-3); text-decoration: none; font-variant-numeric: tabular-nums; transition: color var(--dur-2) var(--ease-standard), border-color var(--dur-2) var(--ease-standard); }
 .r1a-toc a:hover { color: var(--ink); border-right-color: var(--ink-3); }
@@ -274,6 +274,35 @@ html.r1a-projector .r1a-chapter { min-height: calc(100vh - 56px); }
   .r1a-folds, .r1a-proof { grid-column: 1; }
   .r1a-player { height: 800px; }
   .r1a-cube-stage { height: 360px; }
+}
+/* ------------------------------------------------------------------ v8 phone pass (7/12/2026)
+ * Touch screens: controls at least 44 px. Phone: the scene bar is one row that scrolls sideways, and the whole
+ * Player (scene + play bar) fits between the sticky chapters and the tab bar after « Voir le rejeu ». */
+@media (pointer: coarse) {
+  .r1a-seg button { min-height: 44px; }
+  .r1a-toc a { min-height: 44px; display: flex; align-items: center; }
+  .r1a .btn { min-height: 44px; }
+  .r1a-actions .link { display: inline-flex; align-items: center; min-height: 44px; }
+  .r1a .gl-fold > summary { min-height: 44px; }
+  .r1a-bet-row input[type="range"] { height: 44px; }
+  .r1a-crumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  .r1a-crumb { margin-bottom: 8px; }
+}
+@media (max-width: 767px) {
+  .r1a-toc { padding-block: 0; }
+  .r1a-scenebar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .r1a-scenebar::-webkit-scrollbar { display: none; }
+  .r1a-seg { flex: none; overflow: visible; max-width: none; }
+  .r1a .r1a-stagewrap[id] { scroll-margin-top: 52px; }
+  .r1a-player { height: calc(100vh - var(--bar-h) - var(--tabbar-h, 56px) - 128px); height: calc(100svh - var(--bar-h) - var(--tabbar-h, 56px) - 128px); min-height: 440px; }
+}
+/* a phone held sideways: the Player fills the window under the bar */
+@media (max-height: 500px) and (max-width: 1023px) {
+  /* the chapters stop being sticky (they would eat a third of the height) ; « Voir le rejeu » lands on the Player
+     itself, the scene bar just above it stays one swipe away */
+  .r1a-toc { position: static; }
+  .r1a-player { height: calc(100svh - var(--bar-h) - 4px); min-height: 280px; }
+  .r1a .r1a-stagewrap[id] { scroll-margin-top: -66px; }
 }
 .r1a-photo { grid-row: 3 / span 3; }
 .r1a-after { margin-top: clamp(20px, 4vh, 32px); }

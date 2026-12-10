@@ -1,4 +1,4 @@
-/* GaindéLab v6 — the défi loop (pari, essai, compare, pourquoi, chez nous). "Relevé de terrain": light, ink lines,
+/* SenSpaceLab v6 — the défi loop (pari, essai, compare, pourquoi, chez nous). "Relevé de terrain": light, ink lines,
    the learner's bet in pencil grey, reality in ink, the action colour is laterite. */
 
 .df { --frame-h: calc(100vh - var(--header-h) - 150px); max-width: 1240px; margin: 0 auto; padding: 18px 24px 40px; }
@@ -122,3 +122,10 @@
 .df-list li a { flex: 1; padding: 10px 8px; margin: 0 -8px; border-radius: var(--r-sm); transition: background var(--dur-2) var(--ease-standard); }
 .df-list li a:hover { background: var(--surface-2); }
 .df-list li a:hover b { color: var(--ink); text-decoration: none; }
+
+/* touch screens (pass v8): each step of the stepper is a 44 × 44 px target, even when only its number shows */
+@media (pointer: coarse) {
+  .df-steps button { height: var(--tap); min-width: var(--tap); justify-content: center; }
+  .df-steps b { width: 24px; height: 24px; font-size: 12.5px; }
+  .df-where a { display: inline-flex; align-items: center; min-height: var(--tap); }
+}

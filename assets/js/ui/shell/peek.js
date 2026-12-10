@@ -1,4 +1,4 @@
-/* GaindéLab — quick look (GLPeek), opened with Space on a focused [data-peek] element. docs/v7/contrats.md §4.
+/* SenSpaceLab — quick look (GLPeek), opened with Space on a focused [data-peek] element. docs/v7/contrats.md §4.
  *   <a href="missions.html?m=fleuve" data-peek data-peek-title="FLEUVE" data-peek-template="tpl-fleuve">…</a>
  *   (the <template id="tpl-fleuve"> holds the preview; without a template the element's data-peek text is shown)
  *   GLPeek.open({ title, body: Node | string (text), href, actions: [{ label, href | run }] }) ; GLPeek.close() ; GLPeek.isOpen()

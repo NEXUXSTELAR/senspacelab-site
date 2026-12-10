@@ -1,10 +1,10 @@
-/* GaindéLab — the open mission (GLOpenMission), shown as a pill in the fixed bar. docs/v7/contrats.md §6.
+/* SenSpaceLab — the open mission (GLOpenMission), shown as a pill in the fixed bar. docs/v7/contrats.md §6.
  * Written by the Atelier (owner of the mission), read everywhere. Other pages SEND values to it (Ctrl E), they never edit it.
  *
- * localStorage 'gaindelab.open.v1' = { v: 1, rev: <int, +1 on each write>, id: 'fleuve', name: 'FLEUVE', variant: 'B',
+ * localStorage 'senspacelab.open.v1' = { v: 1, rev: <int, +1 on each write>, id: 'fleuve', name: 'FLEUVE', variant: 'B',
  *   verdict: 'ok' | 'warn' | 'ko' | null, verdictLabel: '11 tenues, 1 limite', kind: 'imagined' | 'reconstruction' | 'announced' | 'student',
  *   href: 'atelier.html?m=fleuve&v=B', updated: ISO }
- * localStorage 'gaindelab.open.inbox.v1' = [{ id: <uuid-like>, field: 'orbit.hKm', value: 600, unit: 'km', label: 'Altitude 600 km',
+ * localStorage 'senspacelab.open.inbox.v1' = [{ id: <uuid-like>, field: 'orbit.hKm', value: 600, unit: 'km', label: 'Altitude 600 km',
  *   from: 'sims/kepler.html', lesson: 'B2' | null, why: '…' | null, date: ISO }]   (consumed and emptied by the Atelier)
  *
  *   GLOpenMission.get() -> summary | null ; .set(summary) (Atelier only) ; .clear() ; .on(fn) (fires on 'storage' too)
@@ -15,7 +15,7 @@
  */
 (function (root) {
   'use strict';
-  const KEY = 'gaindelab.open.v1', INBOX = 'gaindelab.open.inbox.v1';
+  const KEY = 'senspacelab.open.v1', INBOX = 'senspacelab.open.inbox.v1';
   const listeners = new Set(), extra = [];
   const VERDICT = { ok: '✓', warn: '⚠', ko: '✗' };
   const VERDICT_SR = { ok: 'tient', warn: 'limite', ko: 'ne tient pas' };

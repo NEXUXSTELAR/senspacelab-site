@@ -1,4 +1,4 @@
-/* GaindéLab — the Carnet (GLCarnet): what the learner has understood, kept on this device only (no account).
+/* SenSpaceLab — the Carnet (GLCarnet): what the learner has understood, kept on this device only (no account).
  * v6 format kept as it is (docs/v7/contrats.md §6.1): v6 pages and v7 pages read the same keys.
  *
  * Three states per défi, no points:
@@ -9,13 +9,13 @@
  * Several first names can share one phone: each profile has its own carnet.
  *
  * Storage (unchanged since v6):
- *   'gaindelab.profil'            current first name ('' = the shared carnet)
- *   'gaindelab.carnet[.<name>]'   { defis: { <id>: { etape, pari, pariOk, debut, encre, rappels: [{ t, ok }], couleur } } }
+ *   'senspacelab.profil'            current first name ('' = the shared carnet)
+ *   'senspacelab.carnet[.<name>]'   { defis: { <id>: { etape, pari, pariOk, debut, encre, rappels: [{ t, ok }], couleur } } }
  * v7 adds ONE optional field per entry, ignored by v6 code: pin: true (kept out of the automatic archive).
  *
  * v7 API (on top of the v6 one, which is unchanged):
  *   lastActivity(id) · pin(id, on?) · pinned(id) · archived(ids, { days }) · schedule(ids) · snapshot() · restore(snap)
- *   exportFile(extra?) -> { format: 'gaindelab.moi/1', … } · importFile(obj) -> { carnets, defis } | null (merges, never loses)
+ *   exportFile(extra?) -> { format: 'senspacelab.moi/1', … } · importFile(obj) -> { carnets, defis } | null (merges, never loses)
  *   importer(code) merges too (v6 replaced the carnet: v7 keeps whatever is more advanced, so nothing is lost).
  *   effacer() returns a snapshot for « Annuler ».
  * UMD: window.GLCarnet in the browser; module.exports = factory(store, now) for the node tests.
@@ -28,11 +28,12 @@
   const DAY = 86400000;
   const STEPS = [1, 3, 7, 21, 60];
   const ARCHIVE_DAYS = 30;
-  const FORMAT = 'gaindelab.moi/1';
-  const PROFIL_KEY = 'gaindelab.profil';
+  const FORMAT = 'senspacelab.moi/1';
+  const LEGACY_FORMAT = 'gaindelab.moi/1';   // legacy name: files saved before 7/12/2026 still import
+  const PROFIL_KEY = 'senspacelab.profil';
   const safe = f => { try { return f(); } catch (e) { return null; } };
   const profil = () => safe(() => store.getItem(PROFIL_KEY)) || '';
-  const key = p => 'gaindelab.carnet' + (p ? '.' + p : '');
+  const key = p => 'senspacelab.carnet' + (p ? '.' + p : '');
   const cleanName = name => String(name || '').trim().slice(0, 30).replace(/[^\p{L}\p{N} '-]/gu, '');
   const valid = s => s && typeof s === 'object' && s.defis && typeof s.defis === 'object';
   function read(p = profil()) {
@@ -73,7 +74,7 @@
     get profil() { return profil(); },
     profils() {
       const out = new Set(['']);
-      safe(() => { for (let i = 0; i < store.length; i++) { const k = store.key(i); if (k && k.startsWith('gaindelab.carnet.')) out.add(k.slice(17)); } });
+      safe(() => { for (let i = 0; i < store.length; i++) { const k = store.key(i); if (k && k.startsWith('senspacelab.carnet.')) out.add(k.slice(19)); } });
       return [...out];
     },
     setProfil(name) {
@@ -150,16 +151,16 @@
       if (!valid(s)) return false;
       mergeState(state, s); save(); return true;
     },
-    /** The whole Moi space as a file (.gaindelab.json): every carnet on the device, plus `extra` (profile, measures…). */
+    /** The whole Moi space as a file (.senspacelab.json): every carnet on the device, plus `extra` (profile, measures…). */
     exportFile(extra = {}) {
       const carnets = {};
       api.profils().forEach(p => { carnets[p] = p === profil() ? clone(state) : read(p); });
       return Object.assign({ format: FORMAT, exported: new Date(now()).toISOString(), profil: profil(), carnets }, extra);
     },
-    /** Read a .gaindelab.json file (object or text). Every carnet is merged into the one of the same name. */
+    /** Read a .senspacelab.json file (object or text). Every carnet is merged into the one of the same name. */
     importFile(obj) {
       const f = typeof obj === 'string' ? safe(() => JSON.parse(obj)) : obj;
-      if (!f || f.format !== FORMAT || !f.carnets || typeof f.carnets !== 'object') return null;
+      if (!f || (f.format !== FORMAT && f.format !== LEGACY_FORMAT) || !f.carnets || typeof f.carnets !== 'object') return null;
       let carnets = 0, defis = 0;
       Object.keys(f.carnets).forEach(p => {
         const name = p ? cleanName(p) : ''; const src = f.carnets[p];

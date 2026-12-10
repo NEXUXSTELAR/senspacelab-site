@@ -1,4 +1,4 @@
-/* GaindéLab — GaindéSat-1A tracking helpers (pure, testable).
+/* SenSpaceLab — GaindéSat-1A tracking helpers (pure, testable).
  * Works on top of satellite.js (SGP4) and a "satrec for this date" function, so the caller decides
  * which TLE is used (GLOrbit.satrecFor: always the TLE closest to the displayed date).
  *   parseTle(l1, l2)                       orbital elements read from the two lines (+ period, semi-major axis)

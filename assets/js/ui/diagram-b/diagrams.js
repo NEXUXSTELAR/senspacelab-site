@@ -1,4 +1,4 @@
-/* GaindéLab v7 — diagrams of the second half of the lessons (lot H, agent H2), on the GLDiagram API of
+/* SenSpaceLab v7 — diagrams of the second half of the lessons (lot H, agent H2), on the GLDiagram API of
  * js/ui/diagram/core.js (H1): register(name, factory(ctx, params) -> { state, set, reveal, dispose }).
  * Every number comes from an engine call (GLPhysics, GLMission, through GLDiagramB) and carries the mark C.
  *   quarterWave   B4  : a whip antenna you lengthen until it matches λ/4

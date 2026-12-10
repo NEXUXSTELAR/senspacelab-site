@@ -1,4 +1,4 @@
-/* GaindéLab — GLTracks: the four tracks of the mission Player (plan v7 §5.1: jour/nuit, contacts, altitude, événements).
+/* SenSpaceLab — GLTracks: the four tracks of the mission Player (plan v7 §5.1: jour/nuit, contacts, altitude, événements).
  * Two time scales, each written on its track: "Jour / nuit" and "Contact" show a window of a few hours around the
  * play head (linear physical time); "Altitude" and "Événements" show the whole mission. Every value comes from
  * GLTelemetry (SGP4 on the published TLE, or the design orbit marked H). Nothing is invented: an empty track says so.

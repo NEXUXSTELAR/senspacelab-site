@@ -1,4 +1,4 @@
-/* GaindéLab — GLReplayClock: the single clock of every replay (plan v7 §4.1, §9.1 A14; contract §8.2).
+/* SenSpaceLab — GLReplayClock: the single clock of every replay (plan v7 §4.1, §9.1 A14; contract §8.2).
  * Pure engine: no DOM, no Math.random. Classic <script> (window.GLReplayClock) and CommonJS (tests/unit/replayclock.test.js).
  *
  * One clock drives the Sun, the rotation of the Earth and the satellite (jury J2 T3): the scene and the telemetry

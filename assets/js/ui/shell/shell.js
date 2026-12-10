@@ -1,4 +1,4 @@
-/* GaindéLab — the shell (GLShell): fixed bar menus, tooltips, navigation shortcuts (G then …), shortcut sheet (?),
+/* SenSpaceLab — the shell (GLShell): fixed bar menus, tooltips, navigation shortcuts (G then …), shortcut sheet (?),
  * status bar slots. Loaded on every page after the other shell modules. docs/v7/contrats.md §3-§4.
  *
  *   GLShell.root                      relative path to the site root ('./' or '../'), from this script's src
@@ -143,10 +143,10 @@
   }
 
   /* ------------------------------------------------------------ folding sections and drawers (pass S, docs/demandes/v7-S1.md)
-   * <details class="gl-fold|gl-drawer" data-fold="page.key"> : closed by default, state remembered per key in gaindelab.folds.v1
+   * <details class="gl-fold|gl-drawer" data-fold="page.key"> : closed by default, state remembered per key in senspacelab.folds.v1
    * (no key: the id; neither: not remembered). data-default="open" opens it the first time; data-default="open-tall" opens it
    * the first time only on a tall, wide window (>= 768 px wide and > 760 px high). A drawer always starts closed in compact mode. */
-  const FOLD_KEY = 'gaindelab.folds.v1';
+  const FOLD_KEY = 'senspacelab.folds.v1';
   const compact = () => !!(root.matchMedia && matchMedia('(max-height: 760px), (max-width: 767px)').matches);
   function foldStore(write) {
     let o = {}; try { o = JSON.parse(localStorage.getItem(FOLD_KEY) || '{}') || {}; } catch (e) { o = {}; }

@@ -44,7 +44,7 @@
     early: null, late: null, lastSlow: 0, now: null, look: null,
   };
   let pending = null; // timer of the next pass computation
-  try { const c = localStorage.getItem('gaindelab.gaindesat.city'); const v = O.VILLAGES.find(x => x.id === c); if (v) st.city = v; } catch (e) { /* */ }
+  try { const c = localStorage.getItem('senspacelab.gaindesat.city'); const v = O.VILLAGES.find(x => x.id === c); if (v) st.city = v; } catch (e) { /* */ }
   const shortName = v => v.name.replace('Toglou / ', '');
 
   /* ---------- challenges ---------- */
@@ -230,7 +230,7 @@
     if (!fromSeg) { citySeg.set(id); return; }
     const changed = v !== st.city || !st.passWin;
     st.city = v;
-    try { localStorage.setItem('gaindelab.gaindesat.city', id); } catch (e) { /* */ }
+    try { localStorage.setItem('senspacelab.gaindesat.city', id); } catch (e) { /* */ }
     $('[data-pass-city]').textContent = shortName(v);
     $('[data-r-el-k]').textContent = `Vu de ${shortName(v)}`;
     if (V) drawCities();

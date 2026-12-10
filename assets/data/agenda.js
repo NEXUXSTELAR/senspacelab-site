@@ -1,4 +1,4 @@
-/* GaindéLab v7 — sourced calendar of space events for Senegal (window.GL_AGENDA), contract docs/v7/contrats.md §9.5.
+/* SenSpaceLab v7 — sourced calendar of space events for Senegal (window.GL_AGENDA), contract docs/v7/contrats.md §9.5.
  * Owner: lot C (C3). Rules: an event without an opened source does not enter; times are GMT (legal time in Senegal);
  * satellite passes are NOT listed here (their accuracy decays with the age of the TLE, plan R7 §3.3).
  * yearly: true = same dates every year (the page shows the next occurrence). Every src is an id of window.GL_SOURCES.

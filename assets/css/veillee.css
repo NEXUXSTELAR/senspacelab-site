@@ -1,10 +1,10 @@
-/* GaindéLab v7 — Mode classe (veillee.html). One projected screen: light, high contrast, very large type.
+/* SenSpaceLab v7 — Mode classe (veillee.html). One projected screen: light, high contrast, very large type.
  * Façon Figma Spotlight: a 3 px ink frame says « mode classe » ; the keys are always shown at the bottom, each one a button.
  * Tokens only (tokens.css). Ink = votes; --ok = the right answer; --ko = time over. Only transform and opacity animate.
  */
-.vl { --vl-pad: clamp(16px, 3vw, 56px); position: relative; display: grid; grid-template-rows: 52px minmax(0, 1fr) auto; height: calc(100vh - var(--bar-h) - var(--tabbar-h)); height: calc(100dvh - var(--bar-h) - var(--tabbar-h)); background: var(--bg); border: 3px solid var(--ink); }
+.vl { --vl-pad: clamp(16px, 3vw, 56px); position: relative; display: grid; grid-template-rows: 52px minmax(0, 1fr) auto; height: calc(100vh - var(--bar-h) - var(--safe-t) - var(--dock-b)); height: calc(100dvh - var(--bar-h) - var(--safe-t) - var(--dock-b)); background: var(--bg); border: 3px solid var(--ink); }
 html.is-veillee .gl-tabbar { display: none !important; }
-@media (max-width: 767px) { html.is-veillee body { padding-bottom: 0; } .vl { height: calc(100dvh - var(--bar-h)); } }
+@media (max-width: 767px) { html.is-veillee body { padding-bottom: 0; } .vl { height: calc(100dvh - var(--bar-h) - var(--safe-t)); } }
 /* full screen: the projected screen is the class mode only */
 html.vl-fs .gl-bar { display: none; }
 html.vl-fs .vl { height: 100vh; height: 100dvh; }

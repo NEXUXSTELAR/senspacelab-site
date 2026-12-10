@@ -1,4 +1,4 @@
-/* GaindéLab v7 — "Méthode" page (methode.html?m=<engine>), lot B1.
+/* SenSpaceLab v7 — "Méthode" page (methode.html?m=<engine>), lot B1.
  * Renders one sheet of window.GL_METHODES (data/methodes.js, data/methodes-b2.js): what the engine computes, formulas,
  * domain of validity, constants, sources, and its reference tests RE-RUN in the page with the engine loaded here.
  * No result is written by hand: every number shown under "Valeurs" and "Tests" is computed when the page opens.
@@ -152,7 +152,7 @@
         (s.tests || []).map((t, k) => `<tr data-test-row="${k}"><td>${esc(t.name)}</td><td class="mt-num" data-label="Attendu">${esc(expectText(t.expect, t))}</td><td class="mt-num" data-label="Obtenu" data-obt><span class="mt-wait">calcul…</span></td><td data-label="Verdict" data-verdict>—</td><td class="mt-why" data-label="Référence">${esc(t.why || '')}</td></tr>`).join('') + '</tbody>', 'mt-stack') +
       ((s.limits || []).length ? `<h3 class="mt-sub">Ce que vérifient aussi les tests unitaires</h3><ul class="mt-list">${s.limits.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '')));
     const refs = refsUsed(s);
-    out.push(section('sources', 'Sources', `<ol class="mt-refs">${refs.map(id => { const r = s.refs[id]; return `<li id="ref-${esc(id)}"><p class="mt-ref-label">${r.url ? `<a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a>` : esc(r.label)}</p><p class="src">${esc(r.publisher)}${r.date ? ' · ' + DATE_FMT(r.date) : ''}${r.opened ? ' · ouvert le ' + DATE_FMT(r.opened) : /^GaindéLab/.test(r.publisher || '') ? ' · document du projet' : ' · non rouvert pour cette fiche'}</p>${r.note ? `<p class="mt-ref-note">${esc(r.note)}</p>` : ''}</li>`; }).join('')}</ol>`));
+    out.push(section('sources', 'Sources', `<ol class="mt-refs">${refs.map(id => { const r = s.refs[id]; return `<li id="ref-${esc(id)}"><p class="mt-ref-label">${r.url ? `<a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a>` : esc(r.label)}</p><p class="src">${esc(r.publisher)}${r.date ? ' · ' + DATE_FMT(r.date) : ''}${r.opened ? ' · ouvert le ' + DATE_FMT(r.opened) : /^SenSpaceLab/.test(r.publisher || '') ? ' · document du projet' : ' · non rouvert pour cette fiche'}</p>${r.note ? `<p class="mt-ref-note">${esc(r.note)}</p>` : ''}</li>`; }).join('')}</ol>`));
     const rel = (s.related || []).filter(id => root.GL_METHODES.engines[id]);
     if (rel.length) out.push(`<p class="mt-related">Voir aussi : ${rel.map(id => `<a href="methode.html?m=${esc(id)}">${esc(root.GL_METHODES.engines[id].title)}</a>`).join(' · ')}</p>`);
     return out.join('');
@@ -174,7 +174,7 @@
       body.insertAdjacentHTML('beforeend', renderIndex(G));
       return;
     }
-    doc.title = 'Méthode : ' + s.title + ' · GaindéLab';
+    doc.title = 'Méthode : ' + s.title + ' · SenSpaceLab';
     doc.querySelector('[data-mt-category]').textContent = 'Méthode · moteur ' + s.global;
     doc.querySelector('[data-mt-title]').textContent = s.title;
     doc.querySelector('[data-mt-lead]').textContent = s.lead;

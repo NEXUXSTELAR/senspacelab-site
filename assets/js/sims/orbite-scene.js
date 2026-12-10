@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scenes of the simulations (lot G, intégration Z6): a 2D night scene for every page and 3D views on ONE
+/* SenSpaceLab v7 — scenes of the simulations (lot G, intégration Z6): a 2D night scene for every page and 3D views on ONE
  * WebGL context per page. No physics here: positions come from the tested engines (core/physics.js, core/kepler.js…).
  *
  * Earth texture: ONE 1k file for the whole site, data/textures-1k.js (window.GL_TEX.day1k, NASA Blue Marble 1024 × 512,

@@ -1,4 +1,4 @@
-/* GaindéLab — risk register and 5 x 5 matrix of the mission studio (window.GLRisk). Pure, no DOM, no random numbers.
+/* SenSpaceLab — risk register and 5 x 5 matrix of the mission studio (window.GLRisk). Pure, no DOM, no random numbers.
  * Classic <script> and CommonJS (tests/unit/risk.test.js).
  *
  * Structure of the space risk-management standard ECSS-M-ST-80C (ESA-ESTEC, 31 July 2008): likelihood 1 to 5 and

@@ -1,4 +1,4 @@
-/* GaindéLab — the real Earth (NASA Blue Marble, window.GL_TEX.earthDay) as a 2D disc for canvas scenes.
+/* SenSpaceLab — the real Earth (NASA Blue Marble, window.GL_TEX.earthDay) as a 2D disc for canvas scenes.
  * GLEarthDisc.disc(sizePx, lat0, lon0, onReady, flat) -> canvas (orthographic view centred on lat0/lon0, lit from the upper left)
  * or null while the texture loads (onReady is then called once it can be drawn). Results are cached per size and centre.
  * Works over file:// because the texture is a data URI (no cross-origin taint). */

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/camera.js : camera rig for GLScene (lot A, agent A1). Contract §8.1 flyTo, pointer orbit.
+/* SenSpaceLab v7 — scene3d/camera.js : camera rig for GLScene (lot A, agent A1). Contract §8.1 flyTo, pointer orbit.
  * Pure math (no THREE): the 3D backend and fallback2d.js read the same rig, so both show the same view.
  *
  * The camera sits on a sphere around the Earth centre, in the Earth-fixed frame: { lat, lon, dist } (dist in Earth

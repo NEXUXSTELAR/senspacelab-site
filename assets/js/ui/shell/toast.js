@@ -1,4 +1,4 @@
-/* GaindéLab — toasts (GLToast). docs/v7/contrats.md §4.
+/* SenSpaceLab — toasts (GLToast). docs/v7/contrats.md §4.
  * States: 'info' (default), 'progress' (stays until updated), 'success', 'error'. One action button at most,
  * usually « Annuler » (pass `undo`). Polite live region. At most 3 on screen.
  *

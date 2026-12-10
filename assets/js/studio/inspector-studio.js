@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the inspector of the Atelier, Ingénieur mode (window.GLStudioInspector). Lot F1. Plan §5.2 « Inspecteur ».
+/* SenSpaceLab v7 — the inspector of the Atelier, Ingénieur mode (window.GLStudioInspector). Lot F1. Plan §5.2 « Inspecteur ».
  * For the selected module: its parameters (bounded like ?apply=), « Ce que ça change » (indicators with the gap since the
  * last setting), « D’où vient ce chiffre ? » (S / C / H of every parameter and computed value), and the decisions received
  * from the lessons (« Décidé dans la leçon B3, parce que… »). Without a module: the mission at a glance.

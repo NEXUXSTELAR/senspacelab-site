@@ -1,4 +1,4 @@
-/* GaindéLab — site-wide behaviour kept from v6, lightened for v7 (lot F).
+/* SenSpaceLab — site-wide behaviour kept from v6, lightened for v7 (lot F).
  * v7 rules: no text appears on scroll (.reveal elements are shown at once), no animated counters
  * ([data-count] shows its final value), challenge toasts go through GLToast.
  * window.GLSite = { toast(title, sub), $, $$, fr } (v6 API, kept for the pages not yet rebuilt).

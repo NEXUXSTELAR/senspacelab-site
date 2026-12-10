@@ -1,4 +1,4 @@
-/* GaindéLab v7 — missions/scenes/ndox-net.js : NDOX-NET in « Architecture » view (zoom like Figma). Lot E, agent E3.
+/* SenSpaceLab v7 — missions/scenes/ndox-net.js : NDOX-NET in « Architecture » view (zoom like Figma). Lot E, agent E3.
  * Satellites (4 sun-synchronous planes), ground stations, sensors and data flows, drawn in SVG from the NDOX-NET
  * sheet (steps.architecture.nodes / links, steps.orbitGround). Zoom reveals details (semantic zoom): groups first,
  * then every station and sensor, then the computed values. Numbers: GLMission.constellationGaps and

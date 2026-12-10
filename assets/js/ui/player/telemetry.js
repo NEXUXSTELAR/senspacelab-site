@@ -1,4 +1,4 @@
-/* GaindéLab — GLTelemetry: the replayed telemetry of a mission (plan v7 §4.1, §9.2 A14; contract §8.3).
+/* SenSpaceLab — GLTelemetry: the replayed telemetry of a mission (plan v7 §4.1, §9.2 A14; contract §8.3).
  * Rebuilt from the v4 home panel (docs/v7/archives/brouillon-3-12/home-v4.js, function telem) and the A8 replay
  * (sims/gaindesat.js): SGP4 (satellite.js 5.0.0) on the real TLE history of GaindéSat-1A (data/mission_data.js),
  * always the latest TLE that is not after the displayed date (GLReplayClock.tleAt), sunlight from GLReplayClock

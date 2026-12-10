@@ -1,4 +1,4 @@
-/* GaindéLab — reading the real GaindéSat-1A beacon (158 bytes, SatNOGS observation 12246473).
+/* SenSpaceLab — reading the real GaindéSat-1A beacon (158 bytes, SatNOGS observation 12246473).
  * Pure engine (no DOM). UMD: window.GLBeacon in the browser, module.exports in Node.
  * Frame layout: SunuGround report, section 4.2 and annex A (16-byte AX.25 header, then the
  * information field; multi-byte values are little-endian). Only fields marked "validé" or

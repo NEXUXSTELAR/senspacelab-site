@@ -1,4 +1,4 @@
-/* GaindéLab v7 — sentences of the Journal de bord (lot F3). Written by hand, no AI, no random choice.
+/* SenSpaceLab v7 — sentences of the Journal de bord (lot F3). Written by hand, no AI, no random choice.
  * Classic script (window.GL_LOGBOOK_FR) and CommonJS (tests/unit/logbook.test.js).
  * Placeholders: {d} day after launch (J+0 is the first day), {hm} hour UTC, {station}, {el} degrees, {dur} minutes,
  * {n} count, {min} minutes, {soc} percent, {fault} name of the fault, {mb} megabytes, {date} long date.

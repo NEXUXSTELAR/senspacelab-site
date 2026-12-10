@@ -1,4 +1,4 @@
-/* GaindéLab v7 — missions/scenes/satellite-need.js : « Faut-il un satellite ? » (TOOL, FEUX, LANGUE). Lot E, agent E3.
+/* SenSpaceLab v7 — missions/scenes/satellite-need.js : « Faut-il un satellite ? » (TOOL, FEUX, LANGUE). Lot E, agent E3.
  * Plan §5.1 and J2 T2: the scene always shows both values, mean revisit and longest wait, both from
  * GLMission.constellationGaps (through GLMissionScenes.model.compute), and ends on the written answer.
  * Needs: GLPhysics, GLMission, GLOrbitGeo (LANGUE), missions/scenes.js, scenes/common.js ; GLScene optional. */

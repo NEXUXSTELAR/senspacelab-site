@@ -1,4 +1,4 @@
-/* GaindéLab — GLGlobe: a small three.js Earth for "porthole" scenes (home, missions explorer).
+/* SenSpaceLab — GLGlobe: a small three.js Earth for "porthole" scenes (home, missions explorer).
  * Classic script (works over file://). Needs window.THREE (vendor/three.min.js).
  * Texture: window.GL_TEX.earthDay (data URI, same-origin safe over file://) if present,
  * otherwise a map drawn from Natural Earth (window.WORLD50 + topojson) on a canvas.

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLMissionSheet: the mission sheet, from the need to the impact (lot E, agent E2 ; reworked by S3).
+/* SenSpaceLab v7 — GLMissionSheet: the mission sheet, from the need to the impact (lot E, agent E2 ; reworked by S3).
  * Plan docs/11_refonte_v7.md §5.1 and §6.3 ; docs/v7/simplification-S.md (one scroll, one step at a time, details folded).
  *   GLMissionSheet.mount(el, missionId, { reading: 'recit'|'dossier', step: 1..8, onClose, onStep(n),
  *                                         onReading?(r), onCompare?(id), headingLevel? = 2 })
@@ -370,7 +370,7 @@
       downloadCsv() {
         const L = filtered(false);
         const text = '﻿' + D().csv(L.length ? L : rows);
-        const name = 'gaindelab-' + m.id + '-dossier.csv';
+        const name = 'senspacelab-' + m.id + '-dossier.csv';
         try {
           const blob = new Blob([text], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
           a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();

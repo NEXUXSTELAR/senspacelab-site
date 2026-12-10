@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Newton's cannon, 2D renderer (night scene of the simulation and of its live thumbnail).
+/* SenSpaceLab v7 — Newton's cannon, 2D renderer (night scene of the simulation and of its live thumbnail).
  * GLCannon.mount(canvas, { h0, earthScale, cy, onShot(result, label), onProgress(shot, index), onDragSpeed(v), vMin, vMax })
  *   -> { fire(v), clear(), redraw(), setSpeed(v), shots, exaggeration }
  * GLCannon.describe(result) -> { text, win, place } ; GLCannon.PLACES ; GLCannon.COLORS(colors)

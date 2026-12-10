@@ -1,9 +1,9 @@
-/* GaindéLab v7 — the mission file of the Atelier (GLStudioModel), format 'gaindelab.mission/2'.
+/* SenSpaceLab v7 — the mission file of the Atelier (GLStudioModel), format 'senspacelab.mission/2'.
  * Pure (no DOM, no Math.random, no clock unless one is passed in). Classic <script> (window.GLStudioModel) and CommonJS
  * (tests/unit/studio-model.test.js). Contract: docs/v7/contrats.md §11 ; format: docs/v7/R5_studio_conception.md §4.
  *
- * Storage (written by the Atelier only): localStorage 'gaindelab.studio.v2' = { v: 2, current: id, docs: { id: doc } }.
- * Migration: 'gaindelab.atelier.v1' = { v: 1, current, projects: { id: design v1 } } -> one doc per project, same id,
+ * Storage (written by the Atelier only): localStorage 'senspacelab.studio.v2' = { v: 2, current: id, docs: { id: doc } }.
+ * Migration: 'senspacelab.atelier.v1' = { v: 1, current, projects: { id: design v1 } } -> one doc per project, same id,
  * variant A built from the v1 design, the v1 object kept untouched in doc.legacy (nothing is lost).
  *
  * Paths. A "variant path" is relative to a variant ('orbit.hKm'); a "doc path" is absolute ('variants.A.orbit.hKm').
@@ -28,8 +28,9 @@
   else root.GLStudioModel = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const FORMAT = 'gaindelab.mission/2';
-  const KEY = 'gaindelab.studio.v2', V1_KEY = 'gaindelab.atelier.v1';
+  const FORMAT = 'senspacelab.mission/2';
+  const LEGACY_FORMAT = 'gaindelab.mission/2';   // legacy name: files saved before 7/12/2026 still open
+  const KEY = 'senspacelab.studio.v2', V1_KEY = 'senspacelab.atelier.v1';
   const VARIANTS = ['A', 'B', 'C', 'D'];
   const KINDS = Object.freeze({
     imagined: 'Projet imaginé',
@@ -234,7 +235,7 @@
   /** New file; preset = a v2 file (template), a v1 design, or nothing. The label is imposed by the kind. */
   function create(kind, preset, o = {}) {
     let doc;
-    if (isObj(preset) && (preset.schema === FORMAT || preset.variants)) doc = normalize(Object.assign(clone(preset), { kind: kind || preset.kind }));
+    if (isObj(preset) && (preset.schema === FORMAT || preset.schema === LEGACY_FORMAT || preset.variants)) doc = normalize(Object.assign(clone(preset), { kind: kind || preset.kind }));
     else if (isObj(preset)) {
       doc = blankDoc(kind, o);
       doc.name = preset.name || doc.name;
@@ -248,7 +249,7 @@
     doc.label = KINDS[doc.kind];
     return doc;
   }
-  /** gaindelab.atelier.v1 store (object or JSON text) -> [docs]. Ids are kept (the open mission written by the migration points at them). */
+  /** senspacelab.atelier.v1 store (object or JSON text) -> [docs]. Ids are kept (the open mission written by the migration points at them). */
   function migrateV1(store, o = {}) {
     let s = store;
     if (typeof s === 'string') { try { s = JSON.parse(s); } catch (e) { return []; } }
@@ -384,7 +385,7 @@
     let j;
     try { j = typeof text === 'string' ? JSON.parse(text) : text; } catch (e) { return { ok: false, error: 'Ce fichier n’est pas un fichier JSON lisible.' }; }
     if (!isObj(j)) return { ok: false, error: 'Ce fichier ne contient pas une mission.' };
-    if (j.schema === FORMAT || isObj(j.variants)) return { ok: true, doc: normalize(j) };
+    if (j.schema === FORMAT || j.schema === LEGACY_FORMAT || isObj(j.variants)) return { ok: true, doc: normalize(j) };
     const d = isObj(j.mission) ? j.mission : j;   // v6 export: { mission: design } or the design itself
     if (isObj(d.orbit) || isObj(d.payload) || isObj(d.radio)) return { ok: true, doc: create('student', d, { id: j.id }) };
     if (typeof j.schema === 'string') return { ok: false, error: 'Format inconnu : « ' + String(j.schema).slice(0, 40) + ' ». L’Atelier lit le format ' + FORMAT + '.' };

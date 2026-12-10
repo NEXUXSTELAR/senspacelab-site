@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene-lab-scenes.js : internal bench of the mission scenes (lot E, agent E3), not linked.
+/* SenSpaceLab v7 — scene-lab-scenes.js : internal bench of the mission scenes (lot E, agent E3), not linked.
  * Address: scene-lab-scenes.html?s=faut-il-un-satellite|trou-de-la-nuit|ndox-net&m=<mission id>&d=full|card */
 (function () {
   'use strict';

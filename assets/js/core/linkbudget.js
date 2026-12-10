@@ -1,4 +1,4 @@
-/* GaindéLab — line-by-line radio link budget of the mission studio (window.GLLink). Pure, no DOM, no random numbers.
+/* SenSpaceLab — line-by-line radio link budget of the mission studio (window.GLLink). Pure, no DOM, no random numbers.
  * Classic <script> (needs GLPhysics and GLRadio loaded first) and CommonJS (tests/unit/linkbudget.test.js).
  *
  * Formulas (Wertz, Everett, Puschell, "Space Mission Engineering: The New SMAD", 2011, communications chapter;

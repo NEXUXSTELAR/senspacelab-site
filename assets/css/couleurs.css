@@ -1,4 +1,4 @@
-/* GaindéLab v7 — couleurs du hub (pass C1, 4/12/2026). Loaded on every page, AFTER the page stylesheets.
+/* SenSpaceLab v7 — couleurs du hub (pass C1, 4/12/2026). Loaded on every page, AFTER the page stylesheets.
  * Rule (docs/DESIGN.md §2 « Couleur porteuse de sens ») : colour says only three things —
  *   1. WHERE you are: the hue of the space (--tint, --tint-soft, --wash, set on body[data-space] in tokens.css);
  *   2. WHAT KIND of content: a category dot (--cat-*: lesson strand, simulation theme, mission sector), always next to its label;

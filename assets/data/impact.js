@@ -1,6 +1,6 @@
-/* GaindéLab — Impact: what space brings to Senegal, case by case.
+/* SenSpaceLab — Impact: what space brings to Senegal, case by case.
  * Facts come from docs/06_impact_sources.md (every figure from a page that was actually opened, 3/12/2026)
- * and from the sourced page senegal-spatial.html. "idee" is always an imagined GaindéLab project, shown as such.
+ * and from the sourced page senegal-spatial.html. "idee" is always an imagined SenSpaceLab project, shown as such.
  * layer: an Observer snapshot (data/eo) shown under the map. swath: width seen in one pass (km).
  * radius: radio visibility circle (km). sim: revisit game, r1 = hours between two looks with ONE satellite,
  * need = hours wanted for this use (null when one geostationary satellite already does it). */

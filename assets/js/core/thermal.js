@@ -1,4 +1,4 @@
-/* GaindéLab — simplified nodal thermal model of the mission studio (window.GLThermal). Pure, no DOM, no random numbers.
+/* SenSpaceLab — simplified nodal thermal model of the mission studio (window.GLThermal). Pure, no DOM, no random numbers.
  * Classic <script> (needs GLPhysics and GLEnergie loaded first) and CommonJS (tests/unit/thermal.test.js).
  *
  * One isothermal node (the satellite) or two nodes (body + battery linked by a conductance G):

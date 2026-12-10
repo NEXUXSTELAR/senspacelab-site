@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLMissionsSince: « Depuis ta dernière visite » in the Salle des missions (lot E, agent E1).
+/* SenSpaceLab v7 — GLMissionsSince: « Depuis ta dernière visite » in the Salle des missions (lot E, agent E1).
  * Contract §9.4: entries of GL_JOURNAL whose date > GLProfile.get('prevVisit'), plus the dated main courante (log) of the
  * missions. Pure part (node --test):
  *   since({ journal, missions, prevVisit, mission?, limit? }) -> { first: bool, prevVisit, items: [{ date, text, href, ids, src, kind, from }] }

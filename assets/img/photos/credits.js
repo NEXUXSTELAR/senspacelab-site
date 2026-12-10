@@ -1,4 +1,4 @@
-/* GaindéLab : photos réelles et textures, avec crédits et licences.
+/* SenSpaceLab : photos réelles et textures, avec crédits et licences.
    Généré automatiquement. Voir docs/04_photos_credits.md. Chemins relatifs à src/. */
 window.GL_PHOTOS = {
   "cubesat-1u-zft": {

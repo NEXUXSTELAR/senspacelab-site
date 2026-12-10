@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene-lab.js : test bench of GLScene (lot A, agent A1). Internal page, not linked from the site.
+/* SenSpaceLab v7 — scene-lab.js : test bench of GLScene (lot A, agent A1). Internal page, not linked from the site.
  * Address: scene-lab.html?v=terre|1a|contact|ombre|walker|fauchee&t=2025-12-04T18:30:00Z&beta=20&q=auto|low|high&rate=60&s=repos
  * The orbit of GaindéSat-1A is SGP4 on the archived TLE closest to the clock and not in the future (window.GL_TLES).
  */

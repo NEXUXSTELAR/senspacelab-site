@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/labels.js : accessible HTML labels for GLScene (lot A, agent A1 ; integration Z1).
+/* SenSpaceLab v7 — scene3d/labels.js : accessible HTML labels for GLScene (lot A, agent A1 ; integration Z1).
  * Labels are real DOM text over the canvas: read by screen readers, selectable, never baked in pixels.
  * A pickable label is a <button>: Tab reaches it, Entrée or Espace emits the same 'pick' as a click in the scene,
  * focus or hover lights the object up (same 120 ms as a pointer hover). Hidden when the point is behind the Earth,

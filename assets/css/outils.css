@@ -1,4 +1,4 @@
-/* GaindéLab v7 — outils.html : five stand-alone calculation tools (lot F, agent F4). Tokens: docs/11_refonte_v7.md §2. */
+/* SenSpaceLab v7 — outils.html : five stand-alone calculation tools (lot F, agent F4). Tokens: docs/11_refonte_v7.md §2. */
 .gl-app.ou-app { --insp: 0px; grid-template-areas: "toolbar toolbar toolbar" "rail canvas canvas" "rail timeline timeline" "status status status"; }
 .ou-h1 { margin: 6px 8px 4px; }
 .ou-rail-lead { margin: 0 8px 4px; font-size: var(--t-small); line-height: var(--lh-small); color: var(--ink-3); }

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — orbit geometry engine (GLOrbitGeo, lot B). Pure: no DOM, no unseeded randomness.
+/* SenSpaceLab v7 — orbit geometry engine (GLOrbitGeo, lot B). Pure: no DOM, no unseeded randomness.
  * Classic <script> (window.GLOrbitGeo; needs GLPhysics and GLMission loaded first) and CommonJS (tests/unit/orbitgeo.test.js).
  *
  * What it computes, and on what it rests:

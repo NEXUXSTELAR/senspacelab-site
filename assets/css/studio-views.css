@@ -1,4 +1,4 @@
-/* GaindéLab v7 — studio-views.css : the four views of the Atelier (Plan, 3D, Carte, Liaison). Agent F2.
+/* SenSpaceLab v7 — studio-views.css : the four views of the Atelier (Plan, 3D, Carte, Liaison). Agent F2.
    Light surfaces for Plan, Carte and Liaison ; the night only inside the 3D frame (DESIGN §2.1).
    One section per view, delimited by markers ; shared rules first. */
 
@@ -187,6 +187,12 @@
 .lk-row.is-level .lk-dot { width: 8px; height: 8px; transform: translate(-4px, -50%) rotate(45deg); }
 .lk-row.is-editable .lk-track { cursor: ew-resize; }
 .lk-handle { position: absolute; top: 50%; width: 8px; height: 22px; transform: translate(-4px, -50%); background: var(--mine); border: 2px solid var(--surface); border-radius: 3px; box-sizing: border-box; cursor: ew-resize; touch-action: none; }
+@media (pointer: coarse) {
+  /* touch (pass v8): the dB handles stay thin but take a 44 px finger zone; buttons of the view bars 44 px high */
+  .lk-handle::after { content: ""; position: absolute; inset: -11px -18px; }
+  .sv-btn { min-height: var(--tap); min-width: var(--tap); justify-content: center; }
+  .sv-bar { min-height: 52px; }
+}
 .lk-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lk-row.is-drag .lk-label::after { content: " ↔"; color: var(--mine); font-size: 12px; }
 .lk.is-dragging, .lk.is-dragging * { cursor: ew-resize !important; user-select: none; }

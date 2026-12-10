@@ -1,4 +1,4 @@
-/* GaindéLab v7 — open data page (donnees.html). Owner: lot C (C3).
+/* SenSpaceLab v7 — open data page (donnees.html). Owner: lot C (C3).
  * Every dataset says: content, columns and units, sources (ids of GL_SOURCES), conditions of reuse, date or period,
  * and the tested function that produced it. Files are built in the browser and saved with a Blob URL
  * (data: URI fallback), so downloads work over file:// and offline. No fetch.
@@ -63,8 +63,8 @@
     const sourcesList = () => Object.values((G.GL_SOURCES && G.GL_SOURCES.sources) || {});
     const SRC_TLE = ['celestrak', 'celestrak-gainde', 'sunuground'];
     const COND_TLE = 'Éléments publics de CelesTrak et de Space-Track.org, redistribués tels quels ; la colonne fournisseur dit d’où vient chaque ligne. L’accord d’utilisation de Space-Track.org encadre la republication : à vérifier avant de republier ces lignes.';
-    const COND_CALC = 'Calcul de GaindéLab à partir des TLE publics ; réutilisation libre en citant GaindéLab et la source des TLE.';
-    const COND_SITE = 'Rédigé par GaindéLab à partir de sources publiques citées ligne par ligne ; réutilisation libre en citant GaindéLab.';
+    const COND_CALC = 'Calcul de SenSpaceLab à partir des TLE publics ; réutilisation libre en citant SenSpaceLab et la source des TLE.';
+    const COND_SITE = 'Rédigé par SenSpaceLab à partir de sources publiques citées ligne par ligne ; réutilisation libre en citant SenSpaceLab.';
 
     return [
       { id: 'tle-1a', group: 'GaindéSat-1A', file: 'gaindesat-1a_tle',
@@ -88,7 +88,7 @@
       { id: 'mesures-1a', group: 'GaindéSat-1A', file: 'gaindesat-1a_batterie',
         summary: 'La tension de la batterie et le courant de charge lus dans les balises de GaindéSat-1A reçues par les stations publiques du réseau SatNOGS, avec l’éclairement du satellite à cet instant. Ce sont les mesures de la simulation Énergie.',
         period: `${frDate(BEAC.length && BEAC[0][0])} → ${frDate(BEAC.length && BEAC[BEAC.length - 1][0])}`,
-        sources: ['satnogs', 'sunuground'], conditions: 'Balises publiques du réseau SatNOGS (Libre Space Foundation), décodées ; citer SatNOGS et GaindéLab.', fn: null, test: null, origin: 'Valeurs lues dans les balises publiques, reprises telles quelles.',
+        sources: ['satnogs', 'sunuground'], conditions: 'Balises publiques du réseau SatNOGS (Libre Space Foundation), décodées ; citer SatNOGS et SenSpaceLab.', fn: null, test: null, origin: 'Valeurs lues dans les balises publiques, reprises telles quelles.',
         method: 'Valeurs reprises telles quelles des balises rassemblées par l’étude SunuGround ; l’éclairement et l’altitude sont calculés par SGP4 sur le TLE le plus proche.',
         columns: [{ name: 'date_utc', unit: 'ISO 8601', desc: 'heure de la balise' }, { name: 'au_soleil', unit: '1 / 0', desc: '1 si le satellite est éclairé' }, { name: 'tension_batterie', unit: 'V', desc: 'tension de la batterie' },
           { name: 'courant_charge', unit: 'mA', desc: 'courant de charge' }, { name: 'altitude', unit: 'km', desc: 'altitude calculée (SGP4)' }],
@@ -136,15 +136,15 @@
         columns: [{ name: 'id', unit: '', desc: 'identifiant' }, { name: 'nom', unit: '', desc: 'chef-lieu' }, { name: 'latitude', unit: '°', desc: 'nord positif' }, { name: 'longitude', unit: '°', desc: 'est positif' }],
         rows: () => places().map(p => [p.id, p.name, p.lat, p.lon]) },
 
-      { id: 'missions', group: 'Sénégal', file: 'gaindelab_missions',
-        summary: 'Les fiches de la Salle des missions : missions de l’agence (informations publiques seulement) et projets imaginés par GaindéLab, chacune avec ses 8 étapes, de besoin à impact. Le CSV donne la liste ; le JSON donne les fiches complètes, sans aucun nombre calculé (la page les recalcule).',
+      { id: 'missions', group: 'Sénégal', file: 'senspacelab_missions',
+        summary: 'Les fiches de la Salle des missions : missions de l’agence (informations publiques seulement) et projets imaginés par SenSpaceLab, chacune avec ses 8 étapes, de besoin à impact. Le CSV donne la liste ; le JSON donne les fiches complètes, sans aucun nombre calculé (la page les recalcule).',
         period: null, sources: [], conditions: COND_SITE + ' Les projets imaginés n’existent pas : ils portent la mention « Projet imaginé ».', fn: null, test: 'tests/unit/missions-data.test.js',
-        columns: [{ name: 'id', unit: '', desc: 'identifiant stable (missions.html?m=…)' }, { name: 'titre', unit: '', desc: '' }, { name: 'groupe', unit: '', desc: 'agency ou gaindelab' },
+        columns: [{ name: 'id', unit: '', desc: 'identifiant stable (missions.html?m=…)' }, { name: 'titre', unit: '', desc: '' }, { name: 'groupe', unit: '', desc: 'agency ou senspacelab' },
           { name: 'statut', unit: '', desc: 'ended, real, announced, imagined' }, { name: 'libelle', unit: '', desc: 'statut en toutes lettres' }, { name: 'sorte', unit: '', desc: 'A, B ou C (projets imaginés)' }, { name: 'secteur', unit: '', desc: '' }],
         rows: () => missions().map(m => [m.id, m.title, m.group, m.status, m.label, m.kind || '', m.sector || '']),
         json: () => G.GL_MISSIONS ? { version: G.GL_MISSIONS.version, checked: G.GL_MISSIONS.checked, missions: missions() } : { missions: [] } },
 
-      { id: 'veille', group: 'Sénégal', file: 'gaindelab_veille',
+      { id: 'veille', group: 'Sénégal', file: 'senspacelab_veille',
         summary: 'Chaque annonce du spatial sénégalais (satellites, constellations, infrastructures, accords, formations) avec sa date, son état constaté, sa source et le jour de la dernière vérification. Le JSON ajoute l’historique daté des annonces.',
         period: null, sources: [], conditions: COND_SITE, fn: null, test: 'tests/unit/veille.test.js',
         columns: [{ name: 'id', unit: '', desc: '' }, { name: 'objet', unit: '', desc: '' }, { name: 'type', unit: '', desc: 'satellite, infrastructure, programme, accord, formation' },
@@ -154,7 +154,7 @@
         rows: () => ((G.GL_VEILLE && G.GL_VEILLE.items) || []).map(v => [v.id, v.subject, v.kind, v.label, v.announced && v.announced.date, v.announced && v.announced.src, v.real && v.real.date, v.real && v.real.src, v.expected || '', v.verified, v.note || '']),
         json: () => G.GL_VEILLE },
 
-      { id: 'calendrier', group: 'Sénégal', file: 'gaindelab_calendrier',
+      { id: 'calendrier', group: 'Sénégal', file: 'senspacelab_calendrier',
         summary: 'Les rendez-vous sourcés : événements du ciel vus du Sénégal, conférences, semaines de l’espace et anniversaires de GaindéSat-1A. Heures en GMT, l’heure légale du Sénégal.',
         period: null, sources: [], conditions: COND_SITE, fn: null, test: 'tests/unit/veille.test.js',
         columns: [{ name: 'id', unit: '', desc: '' }, { name: 'date', unit: 'AAAA-MM-JJ', desc: 'début' }, { name: 'fin', unit: 'AAAA-MM-JJ', desc: '' }, { name: 'chaque_annee', unit: 'oui / non', desc: '' },
@@ -162,7 +162,7 @@
         rows: () => ((G.GL_AGENDA && G.GL_AGENDA.events) || []).map(e => [e.id, e.date, e.end || '', e.yearly ? 'oui' : 'non', e.title, e.kind, e.place || '', e.src, e.verified]),
         json: () => G.GL_AGENDA },
 
-      { id: 'sources', group: 'Le site', file: 'gaindelab_sources',
+      { id: 'sources', group: 'Le site', file: 'senspacelab_sources',
         summary: 'Le registre des sources du site : pour chacune, l’éditeur, la date de publication, l’adresse, le jour où la page a été ouverte et lue, et ce qu’elle justifie. C’est le contenu de la page Sources.',
         period: null, sources: [], conditions: COND_SITE + ' Les textes cités restent la propriété de leurs éditeurs.', fn: null, test: 'tests/unit/sources.test.js',
         columns: [{ name: 'id', unit: '', desc: 'ancre sources.html#s-…' }, { name: 'titre', unit: '', desc: '' }, { name: 'editeur', unit: '', desc: '' }, { name: 'date', unit: 'AAAA[-MM[-JJ]]', desc: 'publication' },
@@ -171,7 +171,7 @@
         rows: () => sourcesList().map(s => [s.id, s.label, s.publisher, s.date, s.opened, s.url, s.topic, s.internal ? 'oui' : 'non', s.quote, s.note]),
         json: () => { const R = G.GL_SOURCES || {}; return { version: R.version, checked: R.checked, topics: R.topics, aliases: R.aliases, sources: R.sources }; } },
 
-      { id: 'journal', group: 'Le site', file: 'gaindelab_journal',
+      { id: 'journal', group: 'Le site', file: 'senspacelab_journal',
         summary: 'Ce qui a changé sur le site, du plus récent au plus ancien : missions, sources, leçons, outils, corrections et données.',
         period: null, sources: [], conditions: COND_SITE, fn: null, test: null,
         columns: [{ name: 'date', unit: 'AAAA-MM-JJ', desc: '' }, { name: 'type', unit: '', desc: 'mission, source, lecon, outil, correction, donnees' }, { name: 'texte', unit: '', desc: '' }, { name: 'lien', unit: '', desc: 'page du site' }],
@@ -182,7 +182,7 @@
 
   /** JSON file of a table dataset: metadata + rows as objects. */
   function tableJson(def, rows, extra) {
-    return Object.assign({ jeu: def.id, titre: def.title, producteur: 'GaindéLab', genere_le: new Date().toISOString(), sources: def.sources, conditions: def.conditions,
+    return Object.assign({ jeu: def.id, titre: def.title, producteur: 'SenSpaceLab', genere_le: new Date().toISOString(), sources: def.sources, conditions: def.conditions,
       fonction: def.fn, colonnes: def.columns.map(c => ({ nom: c.name, unite: c.unit || null, description: c.desc || null })) }, extra || {},
     { lignes: rows.map(r => Object.fromEntries(def.columns.map((c, i) => [c.name, r[i] === undefined ? null : r[i]]))) });
   }
@@ -253,11 +253,11 @@
 <span class="dt-file">${esc(f.name)}.csv · .json</span></div>
 <details class="gl-fold is-quiet dt-more" data-fold="donnees.details"><summary>Détails <span class="gl-fold-hint">${esc(moreHint)}</span></summary><div class="gl-fold-body"><dl class="dt-meta">${meta}</dl></div></details>
 <details class="gl-fold is-quiet dt-preview"${n ? '' : ' hidden'} data-fold="donnees.preview"><summary>Aperçu <span class="gl-fold-hint">${Math.min(5, n)} premières lignes, colonnes et unités</span></summary><div class="gl-fold-body">
+<p class="dt-scroll-hint" data-scroll-hint hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg>Le tableau glisse de côté : ${def.columns.length} colonnes, la première reste en place.</p>
 <div class="dt-table-wrap" tabindex="0" role="region" aria-label="Aperçu de ${esc(def.title)}"><table class="dt-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
 <ul class="dt-cols">${def.columns.map(c => `<li><code>${esc(c.name)}</code>${c.unit ? ` <span class="dt-unit">${esc(c.unit)}</span>` : ''}${c.desc ? ` · ${esc(c.desc)}` : ''}</li>`).join('')}</ul>
 </div></details>${n ? '' : '<p class="dt-none">Aucune ligne pour cette journée.</p>'}`;
-        const toc = document.querySelector(`[data-toc-n="${def.id}"]`);
-        if (toc) toc.textContent = nb(n);
+        document.querySelectorAll(`[data-toc-n="${def.id}"], [data-jump-n="${def.id}"]`).forEach(t => { t.textContent = nb(n); });
         sec._files = f;
       }
       render();
@@ -278,6 +278,33 @@
         const again = sec.querySelector('[data-day]'); if (again) again.focus();
       });
       sec._render = render;
+    }
+
+    // v8 phone pass: say when a preview slides sideways (only when it is wider than its box), checked when a preview
+    // opens, when a day changes and when the window changes size
+    const hints = () => document.querySelectorAll('.dt-preview[open]').forEach(d => {
+      const w = d.querySelector('.dt-table-wrap'), h = d.querySelector('[data-scroll-hint]');
+      if (w && h) h.hidden = w.scrollWidth <= w.clientWidth + 1;
+    });
+    document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('dt-preview')) hints(); }, true);
+    document.addEventListener('change', () => requestAnimationFrame(hints));
+    let rz = 0;
+    window.addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(hints); });
+    hints();
+
+    // v8 phone pass: the side summary is hidden on a phone; a folded copy of it sits under the header instead
+    const toc = document.querySelector('.dt-toc'), head = document.querySelector('.dt-head');
+    if (toc && head && !document.querySelector('.dt-jump')) {
+      const jump = document.createElement('details');
+      jump.className = 'gl-fold is-boxed dt-jump';
+      const groups = [...toc.querySelectorAll('.dt-toc-group')].map(g => {
+        const ul = g.nextElementSibling;
+        const links = ul ? [...ul.querySelectorAll('a')].map(a => `<li><a href="${esc(a.getAttribute('href'))}">${a.innerHTML.replace(/data-toc-n=/g, 'data-jump-n=')}</a></li>`).join('') : '';
+        return `<p class="dt-toc-group">${esc(g.textContent)}</p><ul>${links}</ul>`;
+      }).join('');
+      jump.innerHTML = `<summary>Aller à un jeu <span class="gl-fold-meta">${defs.length}</span></summary><div class="gl-fold-body">${groups}</div>`;
+      head.appendChild(jump);
+      jump.addEventListener('click', e => { if (e.target.closest('a')) jump.open = false; });
     }
 
     // palette: « tle », « trace », « sources »… download from Ctrl K

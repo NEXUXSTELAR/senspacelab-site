@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Méthode page (methode.html?m=<engine>), lot B1. Tokens only (tokens.css), "Calcaire et nuit d'orbite".
+/* SenSpaceLab v7 — Méthode page (methode.html?m=<engine>), lot B1. Tokens only (tokens.css), "Calcaire et nuit d'orbite".
  * Layout: engine list on the left (sticky), sheet on the right; one column under 900 px. */
 .mt-page { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s-7); width: min(var(--wrap), calc(100% - 2 * var(--margin-page))); margin-inline: auto; padding-block: var(--s-7) var(--s-8); }
 .mt-nav { position: sticky; top: calc(var(--bar-h) + var(--s-5)); align-self: start; font-size: var(--t-dense); line-height: var(--lh-dense); }
@@ -119,4 +119,16 @@
   .mt-head .ed-category { margin-bottom: var(--s-2); }
   .mt-head .ed-title { margin-bottom: var(--s-3); }
   .mt-facts, .mt-toc { margin-top: var(--s-4); }
+}
+
+/* pass v8, phones and touch screens: the engine list and the sheet's table of contents take a finger (44 px) */
+@media (max-width: 767px), (pointer: coarse) {
+  .mt-nav-list a { padding-block: 12px; min-height: 44px; }
+  .mt-nav-title a, .mt-toc a { display: inline-flex; align-items: center; min-height: 44px; }
+  .mt-toc { gap: 0 var(--s-5); padding-block: 0; }
+  .mt-related a, .mt-outside a { display: inline-block; padding-block: 10px; }
+}
+@media (max-width: 767px) {
+  .mt-card { padding: var(--s-4); }
+  .mt-card-title { font-size: 19px; line-height: 25px; }
 }

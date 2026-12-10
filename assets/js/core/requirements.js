@@ -1,4 +1,4 @@
-/* GaindéLab v7 — requirements and traceability engine (GLReq, lot B). Pure: no DOM, no unseeded randomness.
+/* SenSpaceLab v7 — requirements and traceability engine (GLReq, lot B). Pure: no DOM, no unseeded randomness.
  * Classic <script> (window.GLReq) and CommonJS (tests/unit/requirements.test.js).
  *
  * A requirement (two accepted forms):

@@ -1,4 +1,4 @@
-/* GaindéLab v6 — the challenges ("défis"), single source of truth for the hub.
+/* SenSpaceLab v6 — the challenges ("défis"), single source of truth for the hub.
  * Every challenge follows the same loop: accroche -> je parie -> j’essaie -> je compare -> pourquoi -> chez nous.
  * Figures are computed by GLPhysics (load js/core/physics.js before this file) or carry a source URL.
  *

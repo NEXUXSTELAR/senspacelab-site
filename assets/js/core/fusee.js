@@ -1,4 +1,4 @@
-/* GaindéLab — pure engine for the "Construis ta fusée" simulation (Tsiolkovsky + staging).
+/* SenSpaceLab — pure engine for the "Construis ta fusée" simulation (Tsiolkovsky + staging).
  * Builds on GLPhysics (deltaV, stagedDeltaV, deltaVToLEO). No DOM.
  * UMD: window.GLFusee in the browser, module.exports in Node. Tests: tests/unit/fusee.test.js
  *

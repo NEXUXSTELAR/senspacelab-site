@@ -1,11 +1,11 @@
-/* GaindéLab v7 — the Salle des missions (missions.html), lot E, agent E1. Plan docs/11_refonte_v7.md §5.1 and §6.
+/* SenSpaceLab v7 — the Salle des missions (missions.html), lot E, agent E1. Plan docs/11_refonte_v7.md §5.1 and §6.
  * Orchestrates: the rail (js/missions/rail.js), four views of the same data (globe, wall, table, registry ; V),
  * the mission sheet of E2 (GLMissionSheet, guarded), the comparison of E2 (GLMissionCompare, guarded, with a local
  * fallback), the inspector (main courante, « Depuis ta dernière visite », Ce qu’on ne sait pas, Questions ouvertes,
  * Sources, Ouvrir dans l’Atelier) and the replay clock of the status bar.
  * Address: ?m=<id>&v=globe|mur|tableau|registre&lecture=recit|dossier&etape=1..8&cmp=<id>,<id> ; v6 anchors
  * #gaindesat-1a|gaindesat-1b|constellation|ndox|gaal|lycees (constellation -> constellation-securite, ndox -> ndox-net).
- * Device storage: gaindelab.missions.pins.v1 (pinned ids), gaindelab.missions.filter.v1 ({ sector }).
+ * Device storage: senspacelab.missions.pins.v1 (pinned ids), senspacelab.missions.filter.v1 ({ sector }).
  * Keys (GLCommands, AZERTY-safe): V view · X select · C compare · E pin · F filter · S sources · Q questions ·
  * ← → previous / next step of the open sheet · Échap close. Digits 1 to 8 and D are registered by the sheet (E2).
  */
@@ -31,14 +31,14 @@
   const ALIASES = { constellation: 'constellation-securite', ndox: 'ndox-net' };
   const LESSON = 'Un CubeSat national sert surtout à collecter des données au sol, à recevoir des balises et à former une équipe ; pour l’imagerie, des satellites gratuits font déjà mieux.';
   const BUILD = (document.querySelector('meta[name="gl-build-date"]') || {}).content || DATA.checked;
-  const K_PINS = 'gaindelab.missions.pins.v1', K_FILTER = 'gaindelab.missions.filter.v1';
+  const K_PINS = 'senspacelab.missions.pins.v1', K_FILTER = 'senspacelab.missions.filter.v1';
   const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } } };
 
   /* ------------------------------------------------------------------ the missions */
   function shortName(m) { return m.studio && m.studio.name ? m.studio.name.replace(/\s*\(.*\)$/, '') : m.title; }
   function readMine() {
     let v2 = null;
-    try { v2 = JSON.parse(localStorage.getItem('gaindelab.studio.v2') || 'null'); } catch (e) { v2 = null; }
+    try { v2 = JSON.parse(localStorage.getItem('senspacelab.studio.v2') || 'null'); } catch (e) { v2 = null; }
     const docs = v2 && typeof v2 === 'object' ? (Array.isArray(v2) ? v2 : Array.isArray(v2.missions) ? v2.missions : Array.isArray(v2.docs) ? v2.docs : Object.values(v2.missions || v2.docs || {})) : [];
     return docs.filter(d => d && typeof d === 'object' && d.id).map(d => {
       const variant = (d.variants && (d.variants[d.active] || d.variants.A)) || null;
@@ -136,10 +136,10 @@
     if (!W.GLShell || !W.GLShell.status) return;
     const main = document.createElement('span');
     main.className = 'mx-sb';
-    main.innerHTML = clock ? `<span class="mx-sb-clock" data-tip="Horloge unique du globe : le même jour de 2025, TLE publiés">Rejeu <time data-clock>${clockText()}</time></span>
+    main.innerHTML = clock ? `<span class="mx-sb-clock" data-tip="Horloge unique du globe : le même jour de 2025, TLE publiés"><span class="mx-sb-long">Rejeu </span><time data-clock>${clockText()}</time></span>
       <button class="gl-sb-btn" type="button" data-clock-play aria-pressed="false"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg><span>Lire</span></button>
       <button class="gl-sb-btn" type="button" data-clock-rate aria-label="Vitesse du rejeu">×${clock.rate || 600}</button>
-      <button class="gl-sb-btn" type="button" data-clock-today>Ce jour-là, en 2025</button>` : '<span>Rejeu indisponible</span>';
+      <button class="gl-sb-btn" type="button" data-clock-today aria-label="Ce jour-là, en 2025"><span>Ce jour-là<span class="mx-sb-long">, en 2025</span></span></button>` : '<span>Rejeu indisponible</span>';
     W.GLShell.status('main', main);
     const end = document.createElement('span');
     end.className = 'mx-sb-end';
@@ -558,7 +558,7 @@
     if (!CSV || !T) return;
     const x = T.csvRows(rows || visible().map(factsOf), SOURCES);
     const text = CSV.toCSV(x.rows, x.columns);
-    const name = `gaindelab-missions-${BUILD}.csv`;
+    const name = `senspacelab-missions-${BUILD}.csv`;
     CSV.download(name, text);
     toast(`${name} téléchargé`, 'success', { body: `${x.rows.length} missions, ${x.columns.length} colonnes, séparateur point-virgule, UTF-8.` });
   }
@@ -628,6 +628,6 @@
   if (clock && !reduced()) { clock.play(); }
   syncClock();
   W.addEventListener('popstate', () => apply(readURL()));
-  W.addEventListener('storage', e => { if (e.key === 'gaindelab.studio.v2') { loadMissions(); refresh(); } });
+  W.addEventListener('storage', e => { if (e.key === 'senspacelab.studio.v2') { loadMissions(); refresh(); } });
   W.GLMissionsRoom = { state: st, open: openMission, close: closeSheet, setView, compare: openCompare, exportCSV, views, get sheet() { return sheet; }, clock };
 })();

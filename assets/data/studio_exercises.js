@@ -1,4 +1,4 @@
-/* GaindéLab v7 — exercises of the Atelier, opened by atelier.html?ex=<id> (lot F3). R5 §8.6, plan §5.2 « Entrées ».
+/* SenSpaceLab v7 — exercises of the Atelier, opened by atelier.html?ex=<id> (lot F3). R5 §8.6, plan §5.2 « Entrées ».
  * Classic script (window.GL_STUDIO_EXERCISES) and CommonJS (tests/unit/logbook.test.js checks its shape).
  * An exercise = a template (+ variant, + settings `set` applied before the question) + a question + an automatic check computed by a tested engine.
  * No answer is typed here: the check calls the engine on the pupil's variant (rule « aucun nombre sans moteur »).

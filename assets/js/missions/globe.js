@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLMissionsGlobe: the Globe view of the Salle des missions (lot E, agent E1). Plan §5.1 (Spline, NASA Eyes).
+/* SenSpaceLab v7 — GLMissionsGlobe: the Globe view of the Salle des missions (lot E, agent E1). Plan §5.1 (Spline, NASA Eyes).
  * Absorbs the v6 js/pages/missions-explorer.js. One shared scene (GLScene, contract §8.1, lot A):
  *   - GaindéSat-1A on its real orbit (SGP4 on the published TLE, kind 'tle'), status « Mission terminée » ;
  *   - each imagined project on a circular orbit built from its own design (altitude chosen in the sheet, inclination
@@ -14,7 +14,7 @@
  *   GLMissionsGlobe.orbitSpec(mission, index, count, env) -> { spec, opts } | null (pure, tested)
  *   GLMissionsGlobe.panelLayout(width, height) -> 'side' | 'under' (where the legend goes, pure)
  * Legend (pass S): a « Légende » button (aria-expanded) top right of the scene ; the panel sits beside or under the
- * scene, never on the Earth, closed by default (sessionStorage gaindelab.panels.missions-globe). mount() also returns legend(open?).
+ * scene, never on the Earth, closed by default (sessionStorage senspacelab.panels.missions-globe). mount() also returns legend(open?).
  */
 (function (root) {
   'use strict';
@@ -41,8 +41,8 @@
   /* The legend never lies on the Earth (pass S, rule 3): a « Légende » button in the top-right corner of the scene opens
    * a panel beside the scene (side, 300 px) when the view is wide enough, else under it ; the scene frame shrinks so the
    * engine reframes the whole Earth in the space left. Closed by default ; the student's choice is kept for the session
-   * (sessionStorage gaindelab.panels.missions-globe = 'open' | 'closed'). */
-  const PANEL_KEY = 'gaindelab.panels.missions-globe';
+   * (sessionStorage senspacelab.panels.missions-globe = 'open' | 'closed'). */
+  const PANEL_KEY = 'senspacelab.panels.missions-globe';
   const PANEL_W = 300;
   function readPref() { try { return root.sessionStorage.getItem(PANEL_KEY); } catch (e) { return null; } }
   function writePref(v) { try { root.sessionStorage.setItem(PANEL_KEY, v); } catch (e) { /* private mode */ } }

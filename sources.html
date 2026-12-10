@@ -2,19 +2,50 @@
 <html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sources · GaindéLab</title>
-  <meta name="description" content="Le registre des sources de GaindéLab : pour chaque fait, date ou chiffre, l’éditeur, la date, l’adresse, le jour où la page a été ouverte et ce qu’elle justifie.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sources · SenSpaceLab</title>
+  <meta name="description" content="Le registre des sources de SenSpaceLab : pour chaque fait, date ou chiffre, l’éditeur, la date, l’adresse, le jour où la page a été ouverte et ce qu’elle justifie.">
   <meta name="theme-color" content="#F3F2EE">
-  <meta name="gl-build-date" content="2026-12-04">
-  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="gl-build-date" content="2026-12-10">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="./assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="./assets/img/favicon-16.png" type="image/png" sizes="16x16">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./assets/css/tokens.css">
   <link rel="stylesheet" href="./assets/css/base.css">
   <link rel="stylesheet" href="./assets/css/shell.css">
   <link rel="stylesheet" href="./assets/css/sources.css">
   <link rel="stylesheet" href="./assets/css/couleurs.css">
-  <script>(function (d) { var h = d.documentElement, p = {}; h.classList.replace('no-js', 'js'); try { p = JSON.parse(localStorage.getItem('gaindelab.profile.v1') || '{}') || {}; } catch (e) { /* private mode */ }
+  <script>/* Name migration (7/12/2026): the site was renamed SenSpaceLab. Every key written under the legacy name prefix
+ * moves ONCE to 'senspacelab.*' (carnet, progress, folds, settings…), in localStorage and sessionStorage, before any
+ * other script reads them. A key already present under the new name wins; the old key is removed either way.
+ * Marker: localStorage 'senspacelab.migrated.name' = '1'. Pure function GLStorageRename.move(store) for tests/unit/rename.test.js. */
+(function (w) {
+  var OLD = 'gaindelab.', NEW = 'senspacelab.', MARK = 'senspacelab.migrated.name';   // legacy name, on purpose
+  function move(store) {
+    var keys = [], moved = 0, i, k, to, v;
+    if (!store) return 0;
+    for (i = 0; i < store.length; i++) { k = store.key(i); if (k && k.indexOf(OLD) === 0) keys.push(k); }
+    for (i = 0; i < keys.length; i++) {
+      k = keys[i]; to = NEW + k.slice(OLD.length); v = store.getItem(k);
+      try { if (v !== null && store.getItem(to) === null) { store.setItem(to, v); moved++; } store.removeItem(k); }
+      catch (e) { /* storage full: keep the old key, the next page tries again */ }
+    }
+    return moved;
+  }
+  function run(local, session) {
+    var n = move(local) + move(session);
+    try { if (local && local.getItem(MARK) === null) local.setItem(MARK, '1'); } catch (e) { /* private mode */ }
+    return n;
+  }
+  w.GLStorageRename = { OLD: OLD, NEW: NEW, MARK: MARK, move: move, run: run };
+  var ls = null, ss = null;
+  try { ls = w.localStorage; } catch (e) { /* blocked */ }
+  try { ss = w.sessionStorage; } catch (e) { /* blocked */ }
+  try { run(ls, ss); } catch (e) { /* storage blocked */ }
+})(window);</script>
+
+  <script>(function (d) { var h = d.documentElement, p = {}; h.classList.replace('no-js', 'js'); try { p = JSON.parse(localStorage.getItem('senspacelab.profile.v1') || '{}') || {}; } catch (e) { /* private mode */ }
     var sys = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     h.dataset.motion = p.motion === 'reduced' || p.motion === 'full' ? p.motion : (sys ? 'reduced' : 'full');
     h.dataset.depth = p.depth || 'lycee';
@@ -109,8 +140,8 @@
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="appbar gl-bar " data-header>
   <div class="gl-bar-in">
-    <a class="gl-brand" href="./index.html" aria-label="GaindéLab, accueil" data-tip="Accueil" data-keys="g h"><svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#111418"/><circle cx="11" cy="13" r="5" fill="none" stroke="#ECEAE4" stroke-width="1.5"/><path d="M2.6 16.6C7 19.2 17.4 13.6 21.4 7.4" fill="none" stroke="#FFC629" stroke-width="1.5" stroke-linecap="round"/><circle cx="20.6" cy="8" r="1.9" fill="#111418" stroke="#FFC629" stroke-width="1.5"/></svg>
-<span>GaindéLab</span></a>
+    <a class="gl-brand" href="./index.html" aria-label="SenSpaceLab, accueil" data-tip="Accueil" data-keys="g h"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span></a>
     <nav class="gl-tabs" aria-label="Espaces">
       <a class="gl-tab " href="./cours.html" data-tab="cours" data-tip="Comprendre : leçons à manipuler, parcours, annales, expériences, métiers" data-keys="g c">Cours</a>
       <a class="gl-tab " href="./labo.html" data-tab="simulations" data-tip="Expérimenter : orbites, fusée, énergie, liaison, GPS…" data-keys="g s">Simulations</a>
@@ -137,6 +168,7 @@
         <div class="gl-menu gl-menu-me" role="menu" aria-label="Moi" data-me-menu hidden>
           <a role="menuitem" href="./carnet.html">Mon carnet</a>
           <a role="menuitem" href="./atelier.html">Mes missions</a>
+          <a role="menuitem" href="./tp.html">Mes TP guidés</a>
           <a role="menuitem" class="gl-only-narrow" href="./enseignants.html">Enseignants</a>
           <div class="gl-menu-sep" role="separator"></div>
           <div class="gl-menu-label" id="gl-depth-l">Profondeur</div>
@@ -152,7 +184,7 @@
             <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="full">Complet</button>
           </div>
           <div class="gl-menu-sep" role="separator"></div>
-          <button type="button" role="menuitem" data-shortcuts>Raccourcis clavier <kbd>?</kbd></button>
+          <button type="button" role="menuitem" class="gl-keyhint" data-shortcuts>Raccourcis clavier <kbd>?</kbd></button>
           <a role="menuitem" href="./a-propos.html">À propos et méthode</a>
         </div>
       </div>
@@ -169,6 +201,7 @@
     <div class="gl-menu gl-menu-plus" role="menu" aria-label="Plus" data-plus-menu hidden>
       <a role="menuitem" class="" href="./observer.html">Observer</a>
       <a role="menuitem" class="is-active" aria-current="page" href="./actualites.html">Actualités</a>
+      <a role="menuitem" href="./tp.html">TP guidés</a>
       <a role="menuitem" class="" href="./enseignants.html">Enseignants</a>
       <a role="menuitem" href="./atelier.html" data-plus-open hidden>Mission ouverte</a>
     </div>
@@ -180,24 +213,24 @@
 <div class="src-page">
 <header class="src-head">
 <h1 class="ed-title">Sources</h1>
-<p class="src-lead">Chaque date, chiffre ou nom cité sur GaindéLab renvoie à l’une de ces 149 sources. Pour chacune : l’éditeur, la date de publication, l’adresse, le jour où la page a été ouverte et ce qu’elle justifie sur le site.</p>
-<p class="src-facts"><span>Registre vérifié le 4 décembre 2026</span><span>121 pages ouvertes et lues</span><span>28 non rouvertes ou internes, signalées</span><a href="donnees.html#sources">Télécharger le registre (CSV, JSON)</a></p>
+<p class="src-lead">Chaque date, chiffre ou nom cité sur SenSpaceLab renvoie à l’une de ces 168 sources. Pour chacune : l’éditeur, la date de publication, l’adresse, le jour où la page a été ouverte et ce qu’elle justifie sur le site.</p>
+<p class="src-facts"><span>Registre vérifié le 7 décembre 2026</span><span>140 pages ouvertes et lues</span><span>28 non rouvertes ou internes, signalées</span><a href="donnees.html#sources">Télécharger le registre (CSV, JSON)</a></p>
 </header>
 <div class="src-tools" role="search" aria-label="Filtrer les sources">
 <label class="src-search"><svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Chercher une source</span><input class="gl-input" type="search" data-src-q placeholder="Chercher : titre, éditeur, phrase, id…" autocomplete="off" spellcheck="false"></label>
 <label class="src-select"><span class="sr-only">Thème</span><select class="gl-select" data-src-topic><option value="">Tous les thèmes</option><option value="spatial-senegal">Le spatial au Sénégal</option><option value="donnees-1a">GaindéSat-1A : données et outils</option><option value="formations">Formations et métiers</option><option value="education">Éducation au Sénégal</option><option value="besoins">Besoins du terrain</option><option value="observation">Observation de la Terre</option><option value="references">Références scientifiques et techniques</option><option value="calendrier">Calendrier</option></select></label>
 <div class="gl-seg" role="group" aria-label="État de la source" data-src-state><button type="button" aria-pressed="true" data-state="">Toutes</button><button type="button" aria-pressed="false" data-state="opened">Ouvertes</button><button type="button" aria-pressed="false" data-state="unopened">Non rouvertes</button><button type="button" aria-pressed="false" data-state="internal">Internes</button></div>
-<output class="src-result" data-src-count aria-live="polite">149 sources</output>
+<output class="src-result" data-src-count aria-live="polite">168 sources</output>
 </div>
 <div class="src-layout">
 <nav class="src-toc" aria-label="Thèmes"><ul>
 <li><a href="#spatial" data-topic-link="spatial-senegal"><span>Le spatial au Sénégal</span><span class="src-count" data-count-for="spatial-senegal">25</span></a></li>
 <li><a href="#donnees" data-topic-link="donnees-1a"><span>GaindéSat-1A : données et outils</span><span class="src-count" data-count-for="donnees-1a">9</span></a></li>
 <li><a href="#formations" data-topic-link="formations"><span>Formations et métiers</span><span class="src-count" data-count-for="formations">16</span></a></li>
-<li><a href="#education" data-topic-link="education"><span>Éducation au Sénégal</span><span class="src-count" data-count-for="education">14</span></a></li>
+<li><a href="#education" data-topic-link="education"><span>Éducation au Sénégal</span><span class="src-count" data-count-for="education">15</span></a></li>
 <li><a href="#besoins" data-topic-link="besoins"><span>Besoins du terrain</span><span class="src-count" data-count-for="besoins">10</span></a></li>
-<li><a href="#observation" data-topic-link="observation"><span>Observation de la Terre</span><span class="src-count" data-count-for="observation">42</span></a></li>
-<li><a href="#references" data-topic-link="references"><span>Références scientifiques et techniques</span><span class="src-count" data-count-for="references">30</span></a></li>
+<li><a href="#observation" data-topic-link="observation"><span>Observation de la Terre</span><span class="src-count" data-count-for="observation">45</span></a></li>
+<li><a href="#references" data-topic-link="references"><span>Références scientifiques et techniques</span><span class="src-count" data-count-for="references">45</span></a></li>
 <li><a href="#calendrier" data-topic-link="calendrier"><span>Calendrier</span><span class="src-count" data-count-for="calendrier">3</span></a></li>
 </ul></nav>
 <div class="src-body">
@@ -372,9 +405,9 @@
 <div class="gl-fold-body">
 <article class="src-item" id="s-sunuground" data-topic="donnees-1a" data-state="internal">
 <div class="src-item-head"><h3 class="src-title">GaindéSat-1A à partir de données publiques seulement (rapport technique v2)</h3><a class="src-anchor" href="#s-sunuground" data-copy-link aria-label="Lien vers la source sunuground" data-tip="Copier le lien">#</a></div>
-<p class="src-meta">Étude indépendante SunuGround, porteur de GaindéLab · <time datetime="2026-11">novembre 2026</time> · <span class="src-id">s-sunuground</span></p>
+<p class="src-meta">Étude indépendante SunuGround, porteur de SenSpaceLab · <time datetime="2026-11">novembre 2026</time> · <span class="src-id">s-sunuground</span></p>
 <p class="src-quote">Rassemblement et nettoyage des données publiques de GaindéSat-1A : 280 TLE (29/08/2024 → 21/01/2026), 277 mesures de tension de la batterie, une trame du 23/08/2025 ; hypothèses du bilan de liaison reprises par les simulations.</p>
-<p class="src-note">Document interne, non publié en ligne ; il n’engage ni SENSAT, ni l’ASES, ni le CNES. Le site n’en reprend que les données publiques et les hypothèses de calcul (option A) ; les calculs sont vérifiés par les tests unitaires de GaindéLab.</p>
+<p class="src-note">Document interne, non publié en ligne ; il n’engage ni SENSAT, ni l’ASES, ni le CNES. Le site n’en reprend que les données publiques et les hypothèses de calcul (option A) ; les calculs sont vérifiés par les tests unitaires de SenSpaceLab.</p>
 <p class="src-foot"><span class="src-state" data-state="internal">Document interne, pas d’adresse en ligne</span></p>
 </article>
 <article class="src-item" id="s-celestrak" data-topic="donnees-1a" data-state="opened"><span class="src-alias" id="s-celestrak-1a"></span>
@@ -543,7 +576,7 @@
 </section>
 <section class="src-group" id="education" data-topic="education" aria-labelledby="education-t">
 <details class="gl-fold src-fold" data-fold="sources.education">
-<summary><h2 class="src-group-title" id="education-t">Éducation au Sénégal <span class="src-count">14</span></h2></summary>
+<summary><h2 class="src-group-title" id="education-t">Éducation au Sénégal <span class="src-count">15</span></h2></summary>
 <div class="gl-fold-body">
 <article class="src-item" id="s-enic-naric" data-topic="education" data-state="opened">
 <div class="src-item-head"><h3 class="src-title">Sénégal (fiche pays, document PDF)</h3><a class="src-anchor" href="#s-enic-naric" data-copy-link aria-label="Lien vers la source enic-naric" data-tip="Copier le lien">#</a></div>
@@ -627,15 +660,22 @@
 <div class="src-item-head"><h3 class="src-title">Sciences physiques, Bac S2, premier groupe 2026</h3><a class="src-anchor" href="#s-bac-s2-2026" data-copy-link aria-label="Lien vers la source bac-s2-2026" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">Office du Bac (Sénégal) · <time datetime="2026-06">juin 2026</time> · <span class="src-id">s-bac-s2-2026</span></p>
 <p class="src-quote">Énoncé et données de l’exercice 3 (satellite à 600 km, orbite géostationnaire, transfert), rejoué dans la page des annales et les leçons C1 et C2.</p>
-<p class="src-note">Non rouvert par GaindéLab : mois de publication lu dans le chemin du fichier (2026/06), à confirmer à l’ouverture avec les données de l’exercice.</p>
+<p class="src-note">Non rouvert par SenSpaceLab : mois de publication lu dans le chemin du fichier (2026/06), à confirmer à l’ouverture avec les données de l’exercice.</p>
 <p class="src-foot"><a class="src-url" href="https://officedubac.sn/wp-content/uploads/2026/06/SCIENCES-PHYSIQUES-S2-1ER-GR-26.pdf" rel="noopener">officedubac.sn/wp-content/uploads/2026/06/SCIENCES-PHYSIQUES-S2-1ER-GR…</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-bac-stidd-2026" data-topic="education" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">Sciences physiques, Bac STIDD, premier groupe 2026</h3><a class="src-anchor" href="#s-bac-stidd-2026" data-copy-link aria-label="Lien vers la source bac-stidd-2026" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">Office du Bac (Sénégal) · <time datetime="2026-06">juin 2026</time> · <span class="src-id">s-bac-stidd-2026</span></p>
 <p class="src-quote">Énoncé et données de l’exercice 3 sur GaindéSat-1A (500 km, période, tours par jour, énergie), rejoué dans la page des annales et la leçon C4.</p>
-<p class="src-note">Non rouvert par GaindéLab : mois de publication lu dans le chemin du fichier (2026/06), à confirmer à l’ouverture avec les données de l’exercice.</p>
+<p class="src-note">Non rouvert par SenSpaceLab : mois de publication lu dans le chemin du fichier (2026/06), à confirmer à l’ouverture avec les données de l’exercice.</p>
 <p class="src-foot"><a class="src-url" href="https://officedubac.sn/wp-content/uploads/2026/06/SCIENCES-PHYSIQUES-1er-gr-2026_STIDD.pdf" rel="noopener">officedubac.sn/wp-content/uploads/2026/06/SCIENCES-PHYSIQUES-1er-gr-20…</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-prog-maths" data-topic="education" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Programme d’enseignement, niveau terminale : mathématiques (programmes du second cycle)</h3><a class="src-anchor" href="#s-prog-maths" data-copy-link aria-label="Lien vers la source prog-maths" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Office du Bac, mis en ligne en janvier 2026 · <time datetime="2026-01">janvier 2026</time> · <span class="src-id">s-prog-maths</span></p>
+<p class="src-quote">Arithmétique : « Système de numération à base dix, à base deux, à base cinq, à base seize » ; « On entraînera les élèves à écrire un nombre dans un système de numération à base donnée » (leçon C8).</p>
+<p class="src-note">PDF de 36 pages, passage lu page 17 le 7 décembre 2026.</p>
+<p class="src-foot"><a class="src-url" href="https://officedubac.sn/wp-content/uploads/2026/01/Programme_Maths-LS.pdf" rel="noopener">officedubac.sn/wp-content/uploads/2026/01/Programme_Maths-LS.pdf</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
 </article>
 </div>
 </details>
@@ -710,7 +750,7 @@
 </section>
 <section class="src-group" id="observation" data-topic="observation" aria-labelledby="observation-t">
 <details class="gl-fold src-fold" data-fold="sources.observation">
-<summary><h2 class="src-group-title" id="observation-t">Observation de la Terre <span class="src-count">42</span></h2></summary>
+<summary><h2 class="src-group-title" id="observation-t">Observation de la Terre <span class="src-count">45</span></h2></summary>
 <div class="gl-fold-body">
 <article class="src-item" id="s-gibs" data-topic="observation" data-state="opened">
 <div class="src-item-head"><h3 class="src-title">GIBS API for Developers</h3><a class="src-anchor" href="#s-gibs" data-copy-link aria-label="Lien vers la source gibs" data-tip="Copier le lien">#</a></div>
@@ -965,12 +1005,30 @@
 <p class="src-quote">Accès libre et gratuit aux données Sentinel, avec mention de la source.</p>
 <p class="src-foot"><a class="src-url" href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" rel="noopener">sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice</a><span class="src-state" data-state="opened">Ouverte le 3 décembre 2026</span></p>
 </article>
+<article class="src-item" id="s-s2-processing" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">S2 Processing</h3><a class="src-anchor" href="#s-s2-processing" data-copy-link aria-label="Lien vers la source s2-processing" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">ESA SentiWiki (Copernicus) · <span>non daté</span> · <span class="src-id">s-s2-processing</span></p>
+<p class="src-quote">Niveaux de produits Sentinel-2 : 0 (données brutes compressées à bord), 1A et 1B (corrections radiométriques, radiance au sommet de l’atmosphère), 1C (orthorectifié, réflectance au sommet de l’atmosphère, masques de nuages, cirrus et neige), 2A (correction atmosphérique, réflectance de surface, classification de scène avec nuages et ombres).</p>
+<p class="src-foot"><a class="src-url" href="https://sentiwiki.copernicus.eu/web/s2-processing" rel="noopener">sentiwiki.copernicus.eu/web/s2-processing</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-copernicus-dataspace" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Copernicus Data Space Ecosystem</h3><a class="src-anchor" href="#s-copernicus-dataspace" data-copy-link aria-label="Lien vers la source copernicus-dataspace" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Commission européenne, programme Copernicus · <span>non daté</span> · <span class="src-id">s-copernicus-dataspace</span></p>
+<p class="src-quote">Accès gratuit aux données des satellites Sentinel, consultation sans compte dans le navigateur Copernicus, interfaces STAC, openEO et Sentinel Hub.</p>
+<p class="src-foot"><a class="src-url" href="https://dataspace.copernicus.eu/" rel="noopener">dataspace.copernicus.eu</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-gfw-data" data-topic="observation" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Datasets and code</h3><a class="src-anchor" href="#s-gfw-data" data-copy-link aria-label="Lien vers la source gfw-data" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Global Fishing Watch · <span>non daté</span> · <span class="src-id">s-gfw-data</span></p>
+<p class="src-quote">Jeux de données gratuits sur inscription : activité de pêche, transbordements, mouillages, identité des navires ; citer Global Fishing Watch.</p>
+<p class="src-foot"><a class="src-url" href="https://globalfishingwatch.org/datasets-and-code/" rel="noopener">globalfishingwatch.org/datasets-and-code/</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
 </div>
 </details>
 </section>
 <section class="src-group" id="references" data-topic="references" aria-labelledby="references-t">
 <details class="gl-fold src-fold" data-fold="sources.references">
-<summary><h2 class="src-group-title" id="references-t">Références scientifiques et techniques <span class="src-count">30</span></h2></summary>
+<summary><h2 class="src-group-title" id="references-t">Références scientifiques et techniques <span class="src-count">45</span></h2></summary>
 <div class="gl-fold-body">
 <article class="src-item" id="s-gps" data-topic="references" data-state="opened">
 <div class="src-item-head"><h3 class="src-title">Space Segment</h3><a class="src-anchor" href="#s-gps" data-copy-link aria-label="Lien vers la source gps" data-tip="Copier le lien">#</a></div>
@@ -1061,63 +1119,63 @@
 <div class="src-item-head"><h3 class="src-title">Space Mission Engineering: The New SMAD</h3><a class="src-anchor" href="#s-smad-2011" data-copy-link aria-label="Lien vers la source smad-2011" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">J. R. Wertz, D. F. Everett, J. J. Puschell, Microcosm Press · <time datetime="2011">2011</time> · <span class="src-id">s-smad-2011</span></p>
 <p class="src-quote">Formules d’énergie, de liaison, d’attitude, de thermique et de coût des moteurs de calcul.</p>
-<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-gilmore-2002" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">Spacecraft Thermal Control Handbook, vol. 1</h3><a class="src-anchor" href="#s-gilmore-2002" data-copy-link aria-label="Lien vers la source gilmore-2002" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">D. G. Gilmore, The Aerospace Press · <time datetime="2002">2002</time> · <span class="src-id">s-gilmore-2002</span></p>
 <p class="src-quote">Bilan radiatif d’un nœud du moteur thermique.</p>
-<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-igrf-13" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">International Geomagnetic Reference Field: the thirteenth generation</h3><a class="src-anchor" href="#s-igrf-13" data-copy-link aria-label="Lien vers la source igrf-13" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">P. Alken et al., Earth, Planets and Space 73:49 · <time datetime="2021">2021</time> · <span class="src-id">s-igrf-13</span></p>
 <p class="src-quote">Coefficients g10, g11 et h11 de 2020, d’où le champ B0 = 29 806 nT du moteur d’attitude.</p>
-<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://doi.org/10.1186/s40623-020-01288-x" rel="noopener">doi.org/10.1186/s40623-020-01288-x</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-ecss-m-st-80c" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">ECSS-M-ST-80C, Risk management</h3><a class="src-anchor" href="#s-ecss-m-st-80c" data-copy-link aria-label="Lien vers la source ecss-m-st-80c" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">ECSS, ESA-ESTEC · <time datetime="2008-07-31">31 juillet 2008</time> · <span class="src-id">s-ecss-m-st-80c</span></p>
 <p class="src-quote">Matrice vraisemblance × gravité de 5 × 5 du registre des risques.</p>
-<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://ecss.nl/standard/ecss-m-st-80c-risk-management/" rel="noopener">ecss.nl/standard/ecss-m-st-80c-risk-management/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-codata-sigma" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">Constante de Stefan-Boltzmann, valeur CODATA 2018</h3><a class="src-anchor" href="#s-codata-sigma" data-copy-link aria-label="Lien vers la source codata-sigma" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">NIST · <time datetime="2019">2019</time> · <span class="src-id">s-codata-sigma</span></p>
 <p class="src-quote">σ = 5,670 374 419 × 10⁻⁸ W m⁻² K⁻⁴.</p>
-<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://physics.nist.gov/cgi-bin/cuu/Value?sigma" rel="noopener">physics.nist.gov/cgi-bin/cuu/Value?sigma</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-parite-fcfa-euro" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">Décision 98/683/CE du Conseil (parité du franc CFA)</h3><a class="src-anchor" href="#s-parite-fcfa-euro" data-copy-link aria-label="Lien vers la source parite-fcfa-euro" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">Conseil de l’Union européenne ; BCEAO · <time datetime="1998-11-23">23 novembre 1998</time> · <span class="src-id">s-parite-fcfa-euro</span></p>
 <p class="src-quote">Parité fixe : 1 € = 655,957 FCFA.</p>
-<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://www.bceao.int/" rel="noopener">bceao.int</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-ocde-cad-glossaire" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">Glossaire des principaux termes relatifs à l’évaluation et la gestion axée sur les résultats</h3><a class="src-anchor" href="#s-ocde-cad-glossaire" data-copy-link aria-label="Lien vers la source ocde-cad-glossaire" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">OCDE, Comité d’aide au développement · <time datetime="2002">2002</time> · <span class="src-id">s-ocde-cad-glossaire</span></p>
 <p class="src-quote">Chaîne réalisations, effets, impacts du moteur d’impact.</p>
-<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://www.oecd.org/fr/cad/evaluation/" rel="noopener">oecd.org/fr/cad/evaluation/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-nasa-sst-soa" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">State-of-the-Art of Small Spacecraft Technology</h3><a class="src-anchor" href="#s-nasa-sst-soa" data-copy-link aria-label="Lien vers la source nasa-sst-soa" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">NASA Ames, Small Spacecraft Systems Virtual Institute · <time datetime="2024">2024</time> · <span class="src-id">s-nasa-sst-soa</span></p>
 <p class="src-quote">Ordres de grandeur des sous-systèmes de petits satellites.</p>
-<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Référence de manuel ou de norme citée par les moteurs de calcul, non ouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://www.nasa.gov/smallsat-institute/sst-soa/" rel="noopener">nasa.gov/smallsat-institute/sst-soa/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-cds-6u-rev1" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">6U CubeSat Design Specification, révision 1.0</h3><a class="src-anchor" href="#s-cds-6u-rev1" data-copy-link aria-label="Lien vers la source cds-6u-rev1" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">Cal Poly, programme CubeSat · <time datetime="2018">2018</time> · <span class="src-id">s-cds-6u-rev1</span></p>
 <p class="src-quote">Enveloppe d’un CubeSat 6U (100 × 226,3 × 366 mm) et masse maximale de 12 kg, dessinées par la maquette 3D du site.</p>
-<p class="src-note">Versée d’après la demande du lot A (agent A2), non rouverte par GaindéLab : URL et date de publication à vérifier à l’ouverture.</p>
+<p class="src-note">Versée d’après la demande du lot A (agent A2), non rouverte par SenSpaceLab : URL et date de publication à vérifier à l’ouverture.</p>
 <p class="src-foot"><a class="src-url" href="https://www.cubesat.org/cubesatinfo" rel="noopener">cubesat.org/cubesatinfo</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-sws-decay" data-topic="references" data-state="opened">
@@ -1131,50 +1189,152 @@
 <div class="src-item-head"><h3 class="src-title">World Geodetic System 1984 (NGA.STND.0036)</h3><a class="src-anchor" href="#s-wgs84" data-copy-link aria-label="Lien vers la source wgs84" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">National Geospatial-Intelligence Agency (NGA) · <time datetime="2014">2014</time> · <span class="src-id">s-wgs84</span></p>
 <p class="src-quote">Constante gravitationnelle μ, rayon et vitesse de rotation de la Terre des moteurs d’orbite.</p>
-<p class="src-note">Référence de norme citée par les moteurs de calcul, non rouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Référence de norme citée par les moteurs de calcul, non rouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://earth-info.nga.mil/" rel="noopener">earth-info.nga.mil</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-egm96" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">Modèle de gravité terrestre EGM96</h3><a class="src-anchor" href="#s-egm96" data-copy-link aria-label="Lien vers la source egm96" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">NASA Goddard et NIMA · <time datetime="1998">1998</time> · <span class="src-id">s-egm96</span></p>
 <p class="src-quote">Coefficient J2 = 1,082 626 68 × 10⁻³ des moteurs d’orbite.</p>
-<p class="src-note">Référence citée par les moteurs de calcul, non rouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Référence citée par les moteurs de calcul, non rouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://cddis.nasa.gov/926/egm96/" rel="noopener">cddis.nasa.gov/926/egm96/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-noaa-solcalc" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">Solar Calculation Details</h3><a class="src-anchor" href="#s-noaa-solcalc" data-copy-link aria-label="Lien vers la source noaa-solcalc" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">NOAA Global Monitoring Laboratory · <span>non daté</span> · <span class="src-id">s-noaa-solcalc</span></p>
 <p class="src-quote">Position apparente du Soleil, déclinaison et jours sans ombre des moteurs du ciel et des leçons A2 et A3.</p>
-<p class="src-note">Citée par les moteurs du ciel et par les leçons, non rouverte par GaindéLab : la page ne donne pas de date de publication, à ouvrir avant d’en faire une source affichée.</p>
+<p class="src-note">Citée par les moteurs du ciel et par les leçons, non rouverte par SenSpaceLab : la page ne donne pas de date de publication, à ouvrir avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" rel="noopener">gml.noaa.gov/grad/solcalc/calcdetails.html</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-mulberry32" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">mulberry32, générateur pseudo-aléatoire</h3><a class="src-anchor" href="#s-mulberry32" data-copy-link aria-label="Lien vers la source mulberry32" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">T. Ettinger (domaine public) · <time datetime="2017">2017</time> · <span class="src-id">s-mulberry32</span></p>
 <p class="src-quote">Seule source de hasard de la simulation de mission (pannes tirées à partir d’une graine).</p>
-<p class="src-note">Citée par le moteur de simulation, non rouverte par GaindéLab : date à vérifier à l’ouverture.</p>
+<p class="src-note">Citée par le moteur de simulation, non rouverte par SenSpaceLab : date à vérifier à l’ouverture.</p>
 <p class="src-foot"><a class="src-url" href="https://gist.github.com/tommyettinger/46a874533244883189143505d203312c" rel="noopener">gist.github.com/tommyettinger/46a874533244883189143505d203312c</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-nasa-iss" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">Space Station Facts and Figures</h3><a class="src-anchor" href="#s-nasa-iss" data-copy-link aria-label="Lien vers la source nasa-iss" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">NASA · <span>non daté</span> · <span class="src-id">s-nasa-iss</span></p>
 <p class="src-quote">Altitude de la Station spatiale internationale, environ 400 km (leçons A1 et A5, moteur des échelles).</p>
-<p class="src-note">Citée par les leçons et le moteur des échelles, non rouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Citée par les leçons et le moteur des échelles, non rouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" rel="noopener">nasa.gov/international-space-station/space-station-facts-and-fig…</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-nasa-moon" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">Moon Facts</h3><a class="src-anchor" href="#s-nasa-moon" data-copy-link aria-label="Lien vers la source nasa-moon" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">NASA Science · <span>non daté</span> · <span class="src-id">s-nasa-moon</span></p>
 <p class="src-quote">Distance moyenne de la Terre à la Lune, 384 400 km (leçons A1 et A9, moteurs des échelles et des éclipses).</p>
-<p class="src-note">Citée par les leçons et les moteurs, non rouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Citée par les leçons et les moteurs, non rouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://science.nasa.gov/moon/facts/" rel="noopener">science.nasa.gov/moon/facts/</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
 </article>
 <article class="src-item" id="s-nasa-moon-orbit" data-topic="references" data-state="unopened">
 <div class="src-item-head"><h3 class="src-title">Eclipses and the Moon’s Orbit</h3><a class="src-anchor" href="#s-nasa-moon-orbit" data-copy-link aria-label="Lien vers la source nasa-moon-orbit" data-tip="Copier le lien">#</a></div>
 <p class="src-meta">NASA Goddard (Fred Espenak) · <span>non daté</span> · <span class="src-id">s-nasa-moon-orbit</span></p>
 <p class="src-quote">Inclinaison de l’orbite de la Lune sur l’écliptique, 5,145° (leçon A9, moteur des éclipses).</p>
-<p class="src-note">Citée par la leçon A9 et le moteur des éclipses, non rouverte par GaindéLab : à ouvrir et dater avant d’en faire une source affichée.</p>
+<p class="src-note">Citée par la leçon A9 et le moteur des éclipses, non rouverte par SenSpaceLab : à ouvrir et dater avant d’en faire une source affichée.</p>
 <p class="src-foot"><a class="src-url" href="https://eclipse.gsfc.nasa.gov/SEhelp/moonorbit.html" rel="noopener">eclipse.gsfc.nasa.gov/SEhelp/moonorbit.html</a><span class="src-state" data-state="unopened">Non rouverte (voir la remarque)</span></p>
+</article>
+<article class="src-item" id="s-codata-2022" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">CODATA Internationally recommended 2022 values of the Fundamental Physical Constants : Planck constant, elementary charge</h3><a class="src-anchor" href="#s-codata-2022" data-copy-link aria-label="Lien vers la source codata-2022" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NIST, Physical Measurement Laboratory · <time datetime="2024-05">mai 2024</time> · <span class="src-id">s-codata-2022</span></p>
+<p class="src-quote">Constante de Planck h = 6,626 070 15 × 10⁻³⁴ J·s et charge élémentaire e = 1,602 176 634 × 10⁻¹⁹ C, valeurs exactes : base du calcul de l’énergie d’un photon (leçon C6).</p>
+<p class="src-note">Charge élémentaire lue sur https://physics.nist.gov/cgi-bin/cuu/Value?e le même jour. Date : mise en ligne des valeurs CODATA 2022 (mai 2024).</p>
+<p class="src-foot"><a class="src-url" href="https://physics.nist.gov/cgi-bin/cuu/Value?h" rel="noopener">physics.nist.gov/cgi-bin/cuu/Value?h</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ioffe-si" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Si — Silicon : Band structure and carrier concentration (NSM Archive)</h3><a class="src-anchor" href="#s-ioffe-si" data-copy-link aria-label="Lien vers la source ioffe-si" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Institut Ioffe, Saint-Pétersbourg · <span>non daté</span> · <span class="src-id">s-ioffe-si</span></p>
+<p class="src-quote">Largeur de la bande interdite du silicium : 1,12 eV à 300 K ; seuil des photons qu’une cellule au silicium peut convertir (leçon C6).</p>
+<p class="src-note">Le certificat du site de l’Institut Ioffe a été refusé le 7 décembre 2026 ; la valeur a été lue sur la copie de la même page de l’archive NSM hébergée par l’Institut Jožef Stefan : https://www-f9.ijs.si/~matevz/silikon/Semicond/Si/bandstr.html</p>
+<p class="src-foot"><a class="src-url" href="https://www.ioffe.ru/SVA/NSM/Semicond/Si/bandstr.html" rel="noopener">ioffe.ru/SVA/NSM/Semicond/Si/bandstr.html</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-kelso-tle" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Frequently Asked Questions: Two-Line Element Set Format</h3><a class="src-anchor" href="#s-kelso-tle" data-copy-link aria-label="Lien vers la source kelso-tle" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">CelesTrak (T. S. Kelso), Satellite Times, vol. 4, n° 3 · <time datetime="1998-01">janvier 1998</time> · <span class="src-id">s-kelso-tle</span></p>
+<p class="src-quote">Colonnes des deux lignes d’un TLE (époque, inclinaison, nœud, excentricité à virgule implicite, argument du périgée, anomalie moyenne, mouvement moyen en tours par jour, numéro de tour, B*), somme de contrôle modulo 10 ; les éléments s’utilisent avec le modèle SGP4/SDP4.</p>
+<p class="src-note">La même page renvoie la question de la précision des TLE à un article suivant, non ouvert.</p>
+<p class="src-foot"><a class="src-url" href="https://celestrak.org/columns/v04n03/" rel="noopener">celestrak.org/columns/v04n03/</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-vallado-2006" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Revisiting Spacetrack Report #3</h3><a class="src-anchor" href="#s-vallado-2006" data-copy-link aria-label="Lien vers la source vallado-2006" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">D. A. Vallado, P. Crawford, R. Hujsak, T. S. Kelso, AIAA 2006-6753 · <time datetime="2006-08">août 2006</time> · <span class="src-id">s-vallado-2006</span></p>
+<p class="src-quote">Les TLE sont produits avec une version de SGP4 ; l’article publie une version de SGP4 compatible avec celle qui produit les TLE.</p>
+<p class="src-note">Page de résumé lue ; l’article complet (PDF) n’a pas été ouvert.</p>
+<p class="src-foot"><a class="src-url" href="https://celestrak.org/publications/AIAA/2006-6753/" rel="noopener">celestrak.org/publications/AIAA/2006-6753/</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ax25-v22" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">AX.25 Link Access Protocol for Amateur Packet Radio, version 2.2 (révision de juillet 1998)</h3><a class="src-anchor" href="#s-ax25-v22" data-copy-link aria-label="Lien vers la source ax25-v22" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">TAPR (W. A. Beech, D. E. Nielsen, J. Taylor) · <time datetime="1998-07">juillet 1998</time> · <span class="src-id">s-ax25-v22</span></p>
+<p class="src-quote">Trame : drapeau 01111110 (7E), adresse de 14 octets sans répéteur, contrôle, PID, information, FCS de 16 bits, drapeau (§3, fig. 3.1) ; un « 0 » inséré après cinq « 1 » consécutifs et retiré à la réception (§3.6) ; FCS calculé comme en HDLC, ISO 3309 (§3.7) ; octets envoyés bit de poids faible en premier, FCS bit 15 en premier (§3.8) ; PID F0 : pas de protocole de couche 3 (fig. 3.2).</p>
+<p class="src-note">Document PDF lu page par page le 7 décembre 2026.</p>
+<p class="src-foot"><a class="src-url" href="https://www.ax25.net/AX25.2.2-Jul%2098-2.pdf" rel="noopener">ax25.net/AX25.2.2-Jul 98-2.pdf</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-nasa-seh-verif" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Systems Engineering Handbook, 5.3 Product Verification</h3><a class="src-anchor" href="#s-nasa-seh-verif" data-copy-link aria-label="Lien vers la source nasa-seh-verif" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA · <span>non daté</span> · <span class="src-id">s-nasa-seh-verif</span></p>
+<p class="src-quote">Les quatre méthodes de vérification d’une exigence : analyse, démonstration, inspection et essai (leçon E1).</p>
+<p class="src-note">La page ne donne pas le numéro du document ; le manuel est le NASA Systems Engineering Handbook (NASA/SP-6105).</p>
+<p class="src-foot"><a class="src-url" href="https://www.nasa.gov/reference/5-3-product-verification/" rel="noopener">nasa.gov/reference/5-3-product-verification/</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-nasa-seh-cycle" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Systems Engineering Handbook, 3.0 NASA Program/Project Life Cycle</h3><a class="src-anchor" href="#s-nasa-seh-cycle" data-copy-link aria-label="Lien vers la source nasa-seh-cycle" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA · <span>non daté</span> · <span class="src-id">s-nasa-seh-cycle</span></p>
+<p class="src-quote">La phase B se termine par des revues de conception préliminaire (PDR) ; la phase C contient les revues de conception détaillée (CDR) (leçon E1).</p>
+<p class="src-foot"><a class="src-url" href="https://www.nasa.gov/reference/3-0-nasa-program-project-life-cycle/" rel="noopener">nasa.gov/reference/3-0-nasa-program-project-life-cycle/</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-itu-m1371" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Recommandation UIT-R M.1371-6 : caractéristiques techniques du système d’identification automatique (AIS) en ondes métriques, par accès multiple à répartition dans le temps</h3><a class="src-anchor" href="#s-itu-m1371" data-copy-link aria-label="Lien vers la source itu-m1371" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Union internationale des télécommunications (UIT-R) · <time datetime="2026-02">février 2026</time> · <span class="src-id">s-itu-m1371</span></p>
+<p class="src-quote">Trame d’une minute divisée en 2 250 intervalles ; débit de 9 600 bit/s ; AIS 1 à 161,975 MHz et AIS 2 à 162,025 MHz ; classe A : un compte rendu toutes les 10 s entre 0 et 14 nœuds, 6 s entre 14 et 23 nœuds, 3 min à l’ancre ; classe B « CS » : 30 s au-dessus de 2 nœuds ; message 27 toutes les 3 min pour la réception par satellite.</p>
+<p class="src-note">Texte lu dans le PDF de la version 6 (février 2026) : § A2-3.1.2 (trame), § A1-4 et tableaux 1 et 2 (intervalles).</p>
+<p class="src-foot"><a class="src-url" href="https://www.itu.int/rec/R-REC-M.1371/en" rel="noopener">itu.int/rec/R-REC-M.1371/en</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-itu-m2084" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Rapport UIT-R M.2084 : détection par satellite des messages du système d’identification automatique</h3><a class="src-anchor" href="#s-itu-m2084" data-copy-link aria-label="Lien vers la source itu-m2084" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Union internationale des télécommunications (UIT-R) · <time datetime="2006">2006</time> · <span class="src-id">s-itu-m2084</span></p>
+<p class="src-quote">L’UIT a consacré un rapport à la réception des messages AIS depuis l’orbite.</p>
+<p class="src-note">Seule la page de présentation a été ouverte (titre et année) ; le modèle de collisions de la leçon E6 est celui du moteur ais.js, pas celui du rapport.</p>
+<p class="src-foot"><a class="src-url" href="https://www.itu.int/pub/R-REP-M.2084" rel="noopener">itu.int/pub/R-REP-M.2084</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-iso-24113-stokes" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Status of the ISO Space Debris Mitigation Standards (2017)</h3><a class="src-anchor" href="#s-iso-24113-stokes" data-copy-link aria-label="Lien vers la source iso-24113-stokes" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">H. Stokes, 7e Conférence européenne sur les débris spatiaux (ESA) · <time datetime="2017">2017</time> · <span class="src-id">s-iso-24113-stokes</span></p>
+<p class="src-quote">ISO 24113 : un engin en orbite basse limite sa présence après la mission à 25 ans au plus ; cette règle des 25 ans vient des lignes directrices de l’IADC ; c’est une limite haute, la rentrée devrait être bien plus rapide.</p>
+<p class="src-note">Le texte des normes ISO et le document IADC lui-même n’ont pas pu être ouverts (pages refusées le 7/12/2026) : la règle est citée d’après cet article.</p>
+<p class="src-foot"><a class="src-url" href="https://conference.sdo.esoc.esa.int/proceedings/sdc7/paper/979/SDC7-paper979.pdf" rel="noopener">conference.sdo.esoc.esa.int/proceedings/sdc7/paper/979/SDC7-paper979.pdf</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-fcc-5ans" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Space Innovation ; Mitigation of Orbital Debris in the New Space Age (89 FR 65217)</h3><a class="src-anchor" href="#s-fcc-5ans" data-copy-link aria-label="Lien vers la source fcc-5ans" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Federal Communications Commission, Federal Register · <time datetime="2024-08-09">9 août 2024</time> · <span class="src-id">s-fcc-5ans</span></p>
+<p class="src-quote">La FCC ramène de 25 à 5 ans le délai de rentrée après la mission des satellites en orbite basse qu’elle autorise (règle adoptée en 2022, FCC 22-74).</p>
+<p class="src-note">S’applique aux satellites autorisés par la FCC ou qui desservent les États-Unis, pas à une mission sénégalaise en tant que telle.</p>
+<p class="src-foot"><a class="src-url" href="https://www.govinfo.gov/content/pkg/FR-2024-08-09/html/2024-17093.htm" rel="noopener">govinfo.gov/content/pkg/FR-2024-08-09/html/2024-17093.htm</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-esa-zero-debris" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Mitigating space debris generation</h3><a class="src-anchor" href="#s-esa-zero-debris" data-copy-link aria-label="Lien vers la source esa-zero-debris" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">Agence spatiale européenne (ESA) · <span>non daté</span> · <span class="src-id">s-esa-zero-debris</span></p>
+<p class="src-quote">Pour les nouvelles missions de l’ESA, le temps passé en orbite basse protégée après la fin de vie passe de 25 à 5 ans ; les lignes directrices de l’IADC de 2002 ont servi de base à celles des Nations unies.</p>
+<p class="src-foot"><a class="src-url" href="https://www.esa.int/Space_Safety/Space_Debris/Mitigating_space_debris_generation" rel="noopener">esa.int/Space_Safety/Space_Debris/Mitigating_space_debris_gener…</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-nasa-odpo-mitigation" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Debris Mitigation</h3><a class="src-anchor" href="#s-nasa-odpo-mitigation" data-copy-link aria-label="Lien vers la source nasa-odpo-mitigation" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">NASA Orbital Debris Program Office · <span>non daté</span> · <span class="src-id">s-nasa-odpo-mitigation</span></p>
+<p class="src-quote">L’IADC adopte en 2002 des lignes directrices de réduction des débris ; le Comité des Nations unies (COPUOS) adopte en 2007 des lignes directrices fondées sur elles, approuvées ensuite par l’Assemblée générale.</p>
+<p class="src-foot"><a class="src-url" href="https://orbitaldebris.jsc.nasa.gov/mitigation/" rel="noopener">orbitaldebris.jsc.nasa.gov/mitigation/</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-iaru-coord" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Satellites (coordination des fréquences des satellites amateurs)</h3><a class="src-anchor" href="#s-iaru-coord" data-copy-link aria-label="Lien vers la source iaru-coord" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">International Amateur Radio Union (IARU) · <span>non daté</span> · <span class="src-id">s-iaru-coord</span></p>
+<p class="src-quote">Le panel de coordination des fréquences satellites de l’IARU coordonne les fréquences des satellites amateurs, en accord avec le Règlement des radiocommunications de l’UIT.</p>
+<p class="src-note">La page ne décrit pas la notification à l’UIT par l’administration nationale.</p>
+<p class="src-foot"><a class="src-url" href="https://www.iaru.org/reference/satellites/" rel="noopener">iaru.org/reference/satellites/</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
+</article>
+<article class="src-item" id="s-ocde-glossaire-jica" data-topic="references" data-state="opened">
+<div class="src-item-head"><h3 class="src-title">Glossaire des principaux termes relatifs à l’évaluation et la gestion axée sur les résultats (OCDE/CAD, 2002), copie trilingue</h3><a class="src-anchor" href="#s-ocde-glossaire-jica" data-copy-link aria-label="Lien vers la source ocde-glossaire-jica" data-tip="Copier le lien">#</a></div>
+<p class="src-meta">OCDE/CAD, copie hébergée par la JICA · <time datetime="2002">2002</time> · <span class="src-id">s-ocde-glossaire-jica</span></p>
+<p class="src-quote">Réalisations (outputs) : biens et services qui résultent de l’intervention ; effets (outcome) : effets à court et moyen terme des réalisations ; impacts : effets à long terme, positifs et négatifs, voulus ou non ; indicateur : facteur qui mesure simplement et de façon fiable un changement.</p>
+<p class="src-note">Définitions lues en anglais dans le PDF ; la page de l’OCDE (ocde-cad-glossaire) n’a pas été rouverte.</p>
+<p class="src-foot"><a class="src-url" href="https://www.jica.go.jp/activities/evaluation/pdf/term.pdf" rel="noopener">jica.go.jp/activities/evaluation/pdf/term.pdf</a><span class="src-state" data-state="opened">Ouverte le 7 décembre 2026</span></p>
 </article>
 </div>
 </details>
@@ -1214,6 +1374,8 @@
 </main>
 <footer class="site-footer">
   <div class="gl-footer-in">
+    <p class="gl-footer-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span></p>
     <nav class="gl-footer-nav" aria-label="Pied de page">
       <a href="./a-propos.html">À propos</a>
       <a href="./methode.html">Méthode</a>
@@ -1222,11 +1384,12 @@
       <a href="./a-propos.html#contact">Indépendance</a>
       <a href="./a-propos.html#hors-ligne">Télécharger le site</a>
     </nav>
-    <p class="gl-footer-date">Contenu à jour au <time datetime="2026-12-04">04/12/2026</time></p>
+    <p class="gl-footer-date">Contenu à jour au <time datetime="2026-12-10">10/12/2026</time></p>
     <p class="gl-footer-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p>
   </div>
 </footer>
 
+<p class="gl-print-indep">SenSpaceLab · Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p>
 <div class="toast-zone" aria-live="polite"></div>
 <script src="./assets/js/ui/migrate.js"></script>
 <script src="./assets/js/ui/progress.js"></script>

@@ -1,8 +1,8 @@
-/* GaindéLab v7 — the nine imagined missions with real impact in Senegal, plus the NDOX-NET architecture (plan §6.1).
+/* SenSpaceLab v7 — the nine imagined missions with real impact in Senegal, plus the NDOX-NET architecture (plan §6.1).
  * Owner: lot C, agent C2. Classic script (no modules, no fetch), loaded AFTER data/missions.js (agent C1).
  * It adds (or replaces, same id) its records in window.GL_MISSIONS.missions, schema of docs/v7/contrats.md §9.1.
  *
- * Every record is labelled "Projet imaginé". GaindéLab is independent, with no official link to ASES or SENSAT.
+ * Every record is labelled "Projet imaginé". SenSpaceLab is independent, with no official link to ASES or SENSAT.
  * A named user appears only when an open source says it has this need (field src); otherwise it goes in `unsourced`.
  *
  * Rows (Dossier reading) follow the row format of data/missions.js (agent C1):
@@ -18,7 +18,7 @@
  *     post   list of [op, operand] applied in order: ['mul', x], ['div', x], ['ceil'].
  *   tests/unit/missions-imagined.test.js contains a reference resolver and replays every calc of this file.
  * Story (Récit reading): {{id}} is replaced by the formatted value of the dossier row with this id (same record).
- * Atelier template: field `studio`, format 'gaindelab.mission/2' (contract §11, R5 §4); variant A is viable on opening.
+ * Atelier template: field `studio`, format 'senspacelab.mission/2' (contract §11, R5 §4); variant A is viable on opening.
  */
 (function (root) {
   'use strict';
@@ -59,7 +59,7 @@
     return [{ file: 'img/missions/' + id + '.webp', ai: true, caption: AI_CAPTION, alt: AI_CAPTION + ". " + alt }];
   }
 
-  /* Atelier template (gaindelab.mission/2). `d` is an object accepted by GLMission.normalize; the variant keeps the
+  /* Atelier template (senspacelab.mission/2). `d` is an object accepted by GLMission.normalize; the variant keeps the
    * same values in the v2 layout so that GLStudioModel can map it back (platformW = loads[platform].w,
    * radio = comm.down, ground.stations[].id/ant/env). */
   function variant(d, o) {
@@ -94,7 +94,7 @@
   }
   function studio(id, name, need, requirements, variants, provenance) {
     return {
-      schema: 'gaindelab.mission/2', id: 'tpl-' + id, name: name, kind: 'imagined', label: LABEL,
+      schema: 'senspacelab.mission/2', id: 'tpl-' + id, name: name, kind: 'imagined', label: LABEL,
       created: CHECKED, updated: CHECKED, author: '',
       need: need, requirements: requirements, variants: variants, active: 'A',
       sim: { seed: 42, days: 3, lifeYears: 'auto', faults: [], solar: { scenario: 'moyen' } },
@@ -136,7 +136,7 @@
   var FLEUVE_UPLINK_1W = { el: 10, hKm: 550, txW: 1, gtx: 0, grx: 0, fMHz: 401.8, tsysK: 600, rb: 1200, lossDb: 3.5 };
 
   var FLEUVE = {
-    id: 'fleuve', group: 'gaindelab', status: 'imagined', label: LABEL, kind: 'A',
+    id: 'fleuve', group: 'senspacelab', status: 'imagined', label: LABEL, kind: 'A',
     title: "Alerte crues du fleuve Sénégal",
     subtitle: "Relais par satellite des stations hydrométriques, successeur opérationnel de la collecte de GaindéSat-1A",
     sector: 'eau',
@@ -439,7 +439,7 @@
     ground: { stations: ['dakar', 'saintlouis'], ant: 'yagi', env: 'quiet' }
   };
   var GAAL = {
-    id: 'gaal', group: 'gaindelab', status: 'imagined', label: LABEL, kind: 'A',
+    id: 'gaal', group: 'senspacelab', status: 'imagined', label: LABEL, kind: 'A',
     title: "Sécurité des pêcheurs de Saint-Louis",
     subtitle: "Balises de pirogues par un service existant, chaîne d’alerte construite au Sénégal, démonstrateur AIS 3U pour la formation",
     sector: 'peche',
@@ -625,7 +625,7 @@
     ground: { stations: ['dakar', 'kaolack', 'tambacounda', 'saintlouis', 'ziguinchor', 'matam'], ant: 'yagi', env: 'quiet' }
   };
   var TOOL = {
-    id: 'tool', group: 'gaindelab', status: 'imagined', label: LABEL, kind: 'B',
+    id: 'tool', group: 'senspacelab', status: 'imagined', label: LABEL, kind: 'B',
     title: "NDVI, pluie et assurance indicielle dans le bassin arachidier",
     subtitle: "Mission sans satellite : Sentinel-2, pluie satellitaire et vérité terrain par les lycées agricoles",
     sector: 'agriculture',
@@ -649,12 +649,12 @@
       },
       users: {
         title: "Usagers",
-        story: "La CNAAS calcule ses indices à partir de la pluie et de l’évapotranspiration estimées par satellite. L’ANSD cartographie les cultures avec Digital Earth Africa. Les lycées agricoles sont l’idée de GaindéLab : leur besoin n’est pas documenté.",
+        story: "La CNAAS calcule ses indices à partir de la pluie et de l’évapotranspiration estimées par satellite. L’ANSD cartographie les cultures avec Digital Earth Africa. Les lycées agricoles sont l’idée de SenSpaceLab : leur besoin n’est pas documenté.",
         list: [
           { name: "CNAAS (Compagnie nationale d’assurance agricole du Sénégal)", need: "Indices de pluie et d’évapotranspiration par satellite pour l’assurance indicielle.", src: 'giif-senegal' },
           { name: "ANSD, avec Digital Earth Africa", need: "Cartographier les cultures du pays.", src: 'deafrica-ansd' }
         ],
-        unsourced: "Les lycées agricoles comme observateurs de terrain : idée de GaindéLab, non sourcée. La CNAAS utilise-t-elle le NDVI ? Les sources trouvées ne parlent que de pluie et d’évapotranspiration."
+        unsourced: "Les lycées agricoles comme observateurs de terrain : idée de SenSpaceLab, non sourcée. La CNAAS utilise-t-elle le NDVI ? Les sources trouvées ne parlent que de pluie et d’évapotranspiration."
       },
       requirements: {
         title: "Exigences",
@@ -784,7 +784,7 @@
     ground: { stations: LYCEES_STATIONS, ant: 'fixed', env: 'city' }
   };
   var LYCEES = {
-    id: 'lycees', group: 'gaindelab', status: 'imagined', label: LABEL, kind: 'C',
+    id: 'lycees', group: 'senspacelab', status: 'imagined', label: LABEL, kind: 'C',
     title: "14 stations sol dans les lycées régionaux",
     subtitle: "Un segment sol national ouvert, qui sert toutes les autres missions",
     sector: 'formation',
@@ -806,7 +806,7 @@
       },
       users: {
         title: "Usagers",
-        story: "Aucune source ne dit que les lycées demandent une station sol. C’est une idée de GaindéLab, à construire avec les établissements. Les missions FLEUVE, GAAL, PIKINE et AIR en ont besoin comme stations de réception.",
+        story: "Aucune source ne dit que les lycées demandent une station sol. C’est une idée de SenSpaceLab, à construire avec les établissements. Les missions FLEUVE, GAAL, PIKINE et AIR en ont besoin comme stations de réception.",
         list: [],
         unsourced: "Besoin des lycées non sourcé : projet imaginé."
       },
@@ -916,7 +916,7 @@
     ground: { stations: ['dakar', 'thies'], ant: 'yagi', env: 'city' }
   };
   var PIKINE = {
-    id: 'pikine', group: 'gaindelab', status: 'imagined', label: LABEL, kind: 'C',
+    id: 'pikine', group: 'senspacelab', status: 'imagined', label: LABEL, kind: 'C',
     title: "Capteurs de niveau et cartes radar des inondations de la banlieue",
     subtitle: "Relais par NDOX-NET ; les cartes viennent de Sentinel-1",
     sector: 'ville',
@@ -1045,7 +1045,7 @@
     ground: { stations: ['dakar', 'tambacounda', 'kedougou'], ant: 'yagi', env: 'quiet' }
   };
   var FEUX = {
-    id: 'feux', group: 'gaindelab', status: 'imagined', label: LABEL, kind: 'B',
+    id: 'feux', group: 'senspacelab', status: 'imagined', label: LABEL, kind: 'B',
     title: "Alerte aux villages à partir des feux détectés par satellite",
     subtitle: "Mission sans satellite : points chauds VIIRS et MODIS, villages et couloirs de transhumance, message en langues nationales",
     sector: 'climat',
@@ -1121,7 +1121,7 @@
         alertDelay: [
           { part: "attente du passage d’un satellite", controlledBy: "satellites existants", note: "heures de passage fixées par les orbites de VIIRS et MODIS" },
           { part: "publication du point chaud", controlledBy: "fournisseur des données" },
-          { part: "recoupement et envoi du message", controlledBy: "chaîne GaindéLab", note: "objectif : moins d’une heure (hypothèse)" },
+          { part: "recoupement et envoi du message", controlledBy: "chaîne SenSpaceLab", note: "objectif : moins d’une heure (hypothèse)" },
           { part: "lutte au village", controlledBy: "personnes", note: "non documenté" }
         ],
         dossier: []
@@ -1172,7 +1172,7 @@
     ground: { stations: ['dakar'], ant: 'yagi', env: 'city' }
   };
   var AIR = {
-    id: 'air', group: 'gaindelab', status: 'imagined', label: LABEL, kind: 'C',
+    id: 'air', group: 'senspacelab', status: 'imagined', label: LABEL, kind: 'C',
     title: "Brume sèche et santé : capteurs de poussière dans les lycées",
     subtitle: "Relais par NDOX-NET, étalonnage contre les stations de référence",
     sector: 'sante',
@@ -1189,7 +1189,7 @@
       },
       users: {
         title: "Usagers",
-        story: "Le Centre de gestion de la qualité de l’air a participé à l’étude qui recommande des alertes. Les lycées sont l’idée de GaindéLab.",
+        story: "Le Centre de gestion de la qualité de l’air a participé à l’étude qui recommande des alertes. Les lycées sont l’idée de SenSpaceLab.",
         list: [{ name: "Centre de gestion de la qualité de l’air", need: "Prévisions et alertes de qualité de l’air (recommandation de l’étude de 2019).", src: 'poussiere' }],
         unsourced: "Besoin des lycées non sourcé : projet imaginé."
       },
@@ -1269,7 +1269,7 @@
     ground: { stations: ['dakar', 'saintlouis', 'ziguinchor'], ant: 'yagi', env: 'quiet' }
   };
   var LANGUE = {
-    id: 'langue', group: 'gaindelab', status: 'imagined', label: LABEL, kind: 'A',
+    id: 'langue', group: 'senspacelab', status: 'imagined', label: LABEL, kind: 'A',
     kindNote: "A ou B : version recommandée en V1 sans satellite",
     title: "Trait de côte de la Langue de Barbarie",
     subtitle: "Après chaque tempête : Sentinel-2 et Landsat, et les photos des élèves au même point GPS",
@@ -1387,7 +1387,7 @@
     ground: { stations: ['dakar', 'kaolack', 'tambacounda', 'saintlouis', 'ziguinchor', 'matam'], ant: 'yagi', env: 'quiet' }
   };
   var MANGROVES = {
-    id: 'mangroves', group: 'gaindelab', status: 'imagined', label: LABEL, kind: 'B',
+    id: 'mangroves', group: 'senspacelab', status: 'imagined', label: LABEL, kind: 'B',
     title: "Suivi des replantations du Saloum par les écoles",
     subtitle: "Mission sans satellite : NDVI Sentinel-2 et carnet de croissance mesuré à la main",
     sector: 'cote',
@@ -1408,7 +1408,7 @@
       },
       users: {
         title: "Usagers",
-        story: "Les chercheurs suivent déjà la mangrove par satellite, et leur étude de 2021 dit où replanter. Aucune source ouverte retenue ici ne nomme un organisme qui demande ce suivi parcelle par parcelle. Les écoles qui replantent sont l’idée de GaindéLab.",
+        story: "Les chercheurs suivent déjà la mangrove par satellite, et leur étude de 2021 dit où replanter. Aucune source ouverte retenue ici ne nomme un organisme qui demande ce suivi parcelle par parcelle. Les écoles qui replantent sont l’idée de SenSpaceLab.",
         list: [],
         unsourced: "Aucun usager nommé n’est sourcé. Écoles du Saloum et services qui replantent : besoin probable, non sourcé ; projet imaginé."
       },
@@ -1484,7 +1484,7 @@
     ground: { stations: NDOX_STATIONS, ant: 'yagi', env: 'quiet' }
   };
   var NDOX = {
-    id: 'ndox-net', group: 'gaindelab', status: 'imagined', label: LABEL, kind: 'C',
+    id: 'ndox-net', group: 'senspacelab', status: 'imagined', label: LABEL, kind: 'C',
     title: "NDOX-NET, une petite constellation de collecte partagée",
     subtitle: "4 CubeSats sur 4 plans héliosynchrones d’heures locales différentes, au service de FLEUVE, PIKINE, AIR et LYCÉES",
     sector: 'eau',

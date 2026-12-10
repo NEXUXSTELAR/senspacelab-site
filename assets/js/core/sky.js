@@ -1,4 +1,4 @@
-/* GaindéLab — sky engine: the Sun at local solar noon (gnomon simulation, sims/gnomon.html).
+/* SenSpaceLab — sky engine: the Sun at local solar noon (gnomon simulation, sims/gnomon.html).
  * No DOM. Classic <script> (window.GLSky, file:// friendly) and CommonJS for tests/unit/sky.test.js.
  *
  * Solar declination and equation of time: the algorithm of the NOAA Solar Calculator (NOAA Global Monitoring

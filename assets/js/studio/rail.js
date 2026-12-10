@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the rail of the Atelier (window.GLStudioRail). Lot F1. Plan §5.2 « Rail (Arc + Figma) ».
+/* SenSpaceLab v7 — the rail of the Atelier (window.GLStudioRail). Lot F1. Plan §5.2 « Rail (Arc + Figma) ».
  * Missions of this device (as spaces), variants A to D as vertical tabs, the 14 modules each with a readable badge
  * (✓ tient, ⚠ limite, ✗ échec, · non vérifiable). Rendered by GLStudio after every change; keyboard: Tab, Entrée.
  *   GLStudioRail.render(el, studio)

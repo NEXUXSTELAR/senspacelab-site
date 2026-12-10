@@ -1,9 +1,9 @@
-/* GaindéLab — Mode classe (veillee.html): one projected screen, the whole class, no student device (Peer Instruction).
+/* SenSpaceLab — Mode classe (veillee.html): one projected screen, the whole class, no student device (Peer Instruction).
  * question -> 1st vote by show of hands -> 2 min pair discussion -> 2nd vote -> the simulation decides -> histogram -> why.
  * Pure logic and the key map in js/core/veillee.js (tested): digits are read by e.code, so the AZERTY top row
  * (& é ") votes 1 2 3 without Shift. Letters by e.key: F full screen, T debate, P pause, R reveal.
  * Every shortcut has a visible button (bottom bar) and is listed in the palette and the "?" sheet (GLCommands).
- * Sessions are kept on this device in localStorage 'gaindelab.veillee' (v6 key, unchanged format).
+ * Sessions are kept on this device in localStorage 'senspacelab.veillee' (v6 key, unchanged format).
  */
 (function () {
   'use strict';
@@ -53,7 +53,7 @@
     const c = store.current, fresh = c && c.defi === D.id && !c.done && Date.now() - (c.updated || 0) < 12 * 3600e3 && !params.has('new');
     S = fresh ? c : V.newSession(D.id, Date.now());
     if (S.timer) timer = V.createTimer(V.DEBATE_MS).restore(S.timer, Date.now());
-    document.title = D.titre.replace(/<[^>]+>/g, '') + ' · Mode classe · GaindéLab';
+    document.title = D.titre.replace(/<[^>]+>/g, '') + ' · Mode classe · SenSpaceLab';
     titleEl.innerHTML = D.titre;
     quit.href = 'veillee.html';
     quit.setAttribute('aria-label', 'Revenir à la liste des défis');
@@ -408,7 +408,7 @@
     const d = DB.byId[s.defi]; if (!d) return;
     const t1 = V.tally(s.v1), t2 = V.tally(s.v2), ok = d.pari.ok;
     const rows = d.pari.options.map((o, k) => `<tr${k === ok ? ' class="p-ok"' : ''}><th scope="row">${k + 1}. ${o[0]}${k === ok ? ' (bonne réponse)' : ''}</th><td class="num">${t1.counts[k]}</td><td class="num">${t1.pct[k]}${NB}%</td><td class="num">${t2.counts[k]}</td><td class="num">${t2.pct[k]}${NB}%</td></tr>`).join('');
-    printEl.innerHTML = `<header class="p-head"><p>GaindéLab · mode classe · compte rendu de séance</p><p>${esc(dateFr(s.started))}</p></header>
+    printEl.innerHTML = `<header class="p-head"><p class="gl-print-brand">${(document.querySelector('.gl-brand .brand-mark') || { outerHTML: '' }).outerHTML}<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · mode classe · compte rendu de séance</p><p>${esc(dateFr(s.started))}</p></header>
       <h2>${d.titre}</h2>
       <p class="p-notion">${d.notion} · ${etageOf(d).nom}</p>
       <p class="p-q"><b>Question${NB}:</b> ${d.pari.q}</p>
@@ -420,7 +420,7 @@
       <p><b>Pourquoi${NB}?</b> ${d.pourquoi.q}</p>
       <p>${d.pourquoi.explication}</p>
       ${(d.sources || []).length ? `<p class="p-src"><b>Sources${NB}:</b> ${d.sources.map(([l, u]) => `${esc(l)}, ${esc(u)}`).join(' ; ')}</p>` : ''}
-      <p class="p-foot">Les chiffres de la question et de la réponse sont calculés par GaindéLab (formules testées) ou viennent des sources ci-dessus. Projet éducatif indépendant, sans lien officiel avec l'ASES ni le programme SENSAT.</p>`;
+      <p class="p-foot">Les chiffres de la question et de la réponse sont calculés par SenSpaceLab (formules testées) ou viennent des sources ci-dessus. Projet éducatif indépendant, sans lien officiel avec l'ASES ni le programme SENSAT.</p>`;
     window.print();
   }
 

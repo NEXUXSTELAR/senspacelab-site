@@ -1,5 +1,5 @@
-/* GaindéLab v7 — GLMissionsRail: the left rail of the Salle des missions (lot E, agent E1). Plan §5.1.
- * Groups Épinglées · Agence · GaindéLab · Les miennes, each status drawn with its stroke pattern (solid, dashes, dots,
+/* SenSpaceLab v7 — GLMissionsRail: the left rail of the Salle des missions (lot E, agent E1). Plan §5.1.
+ * Groups Épinglées · Agence · SenSpaceLab · Les miennes, each status drawn with its stroke pattern (solid, dashes, dots,
  * double) and written in full ; text filter (F), sector filter remembered on the device, pin (E), context menu
  * (right click, Shift F10, long press, or the « … » button), ↑ ↓ or J K to move, Enter to open, Space for a quick look.
  *   GLMissionsRail.mount(el, ctx) -> { update(), focusFilter(), focused() -> id | null, destroy() }
@@ -55,7 +55,7 @@
       const hadId = had ? had.dataset.mission : null;
       list.innerHTML = group('Épinglées', vis.filter(m => pins.has(m.id)))
         + group('Agence', vis.filter(m => m.group === 'agency'), 'Aucune mission de l’agence pour ce filtre.')
-        + group('GaindéLab', vis.filter(m => m.group === 'gaindelab'), 'Aucun projet imaginé pour ce filtre.')
+        + group('SenSpaceLab', vis.filter(m => m.group === 'senspacelab'), 'Aucun projet imaginé pour ce filtre.')
         + group('Les miennes', vis.filter(m => m.group === 'mine'), `Aucune mission conçue sur cet appareil. <a href="${esc(atelier)}">En créer une dans l’Atelier</a>.`)
         + (vis.length ? '' : `<p class="mx-rail-empty">Rien pour « ${esc(f.q || '')} ». <button type="button" class="link" data-rail-reset>Effacer le filtre</button></p>`);
       if (hadId) { const a = list.querySelector(`[data-mission="${CSS.escape(hadId)}"]`); if (a) { a.tabIndex = 0; a.focus({ preventScroll: true }); } }

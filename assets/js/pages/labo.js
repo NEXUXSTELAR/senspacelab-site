@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the instrument bench (labo.html, plan §5.3). Gallery built from GLSim.CATALOG (simkit.js).
+/* SenSpaceLab v7 — the instrument bench (labo.html, plan §5.3). Gallery built from GLSim.CATALOG (simkit.js).
  * Each card has a live thumbnail: a short 2D loop on a canvas (~320 × 200), drawn only while the card is on screen and
  * the tab is visible (GLMotion.whenVisible); reduced motion = one still frame. The loops are illustrations: the only
  * figures drawn come from GLPhysics (circular speed, escape speed). Filters: theme (hides), level (dims, never hides),
@@ -183,18 +183,31 @@
       x.globalAlpha = 1;
     },
   };
+  /* One shared animation loop for every visible thumbnail (integration v8, docs/demandes/v8-sims.md n° 1): on a phone the
+   * gallery shows 4 or 5 cards at once. Under 600 px or on 4 cores or fewer, one frame in three is drawn (about 20 fps);
+   * nothing runs while the tab is hidden. */
+  const live = new Set();
+  const slow = () => innerWidth < 600 || (navigator.hardwareConcurrency || 8) <= 4;
+  let raf = 0, tick = 0;
+  const loop = now => {
+    raf = 0;
+    if (!live.size || document.hidden) return;
+    if (!slow() || tick++ % 3 === 0) live.forEach(th => th.draw(now));
+    raf = requestAnimationFrame(loop);
+  };
+  const wake = () => { if (!raf && live.size && !document.hidden) raf = requestAnimationFrame(loop); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = 0; } else wake(); });
   $$('canvas[data-thumb]').forEach((cv, n) => {
     const f = DRAW[cv.dataset.thumb]; if (!f) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr;
     const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
     const frame = t => { x.clearRect(0, 0, W, H); x.fillStyle = C.night; x.fillRect(0, 0, W, H); stars(x, 7 + n * 13); f(x, t); };
-    let raf = 0, t0 = 0, hover = false;
-    const loop = now => { if (!t0) t0 = now - 2000; frame((now - t0) / 1000 * (hover ? 1.6 : 1)); raf = requestAnimationFrame(loop); };
-    const start = () => { if (reduced()) { frame(4); return; } if (!raf) raf = requestAnimationFrame(loop); };
-    const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+    const th = { t0: 0, hover: false, draw(now) { if (!th.t0) th.t0 = now - 2000; frame((now - th.t0) / 1000 * (th.hover ? 1.6 : 1)); } };
+    const start = () => { if (reduced()) { frame(4); return; } live.add(th); wake(); };
+    const stop = () => { live.delete(th); };
     frame(4);
     const card = cv.closest('.lb-card');
-    card.addEventListener('pointerenter', () => { hover = true; }); card.addEventListener('pointerleave', () => { hover = false; });
+    card.addEventListener('pointerenter', () => { th.hover = true; }); card.addEventListener('pointerleave', () => { th.hover = false; });
     if (window.GLMotion && GLMotion.whenVisible) GLMotion.whenVisible(cv, start, stop); else start();
   });
   window.GLLaboTest = { state, apply, DRAW };

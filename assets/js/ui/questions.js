@@ -1,7 +1,7 @@
-/* GaindéLab — home: "one question, you play". Twelve questions; each opens a real tool of the site inside the page
+/* SenSpaceLab — home: "one question, you play". Twelve questions; each opens a real tool of the site inside the page
  * (?embed=1), gives one goal, then one check question (the answer shows the consequence, not just "wrong"),
  * then a two-line explanation. A sim challenge done in the frame is reported by progress.js (postMessage).
- * Progress on this device: localStorage 'gaindelab.q' = { cur, got: { id: 1 } }. */
+ * Progress on this device: localStorage 'senspacelab.q' = { cur, got: { id: 1 } }. */
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -102,7 +102,7 @@
       more: ['Métiers et formations', 'metiers.html'] },
   ];
 
-  const KEY = 'gaindelab.q';
+  const KEY = 'senspacelab.q';
   let st = { cur: 0, got: {} };
   try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* */ } };
@@ -118,6 +118,9 @@
     $('[data-qx-n]', app).textContent = 'Question ' + (st.cur + 1);
     $('[data-qx-q]', app).textContent = x.q;
     dots.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('got', !!st.got[Q[i].id]); b.setAttribute('aria-current', i === st.cur ? 'step' : 'false'); });
+    // the dots slide sideways on a phone: keep the current one in view (no page scroll, only the row)
+    const cur = dots.querySelectorAll('button')[st.cur];
+    if (cur && dots.scrollWidth > dots.clientWidth) dots.scrollLeft = Math.max(0, cur.parentElement.offsetLeft - dots.offsetLeft - (dots.clientWidth - cur.offsetWidth) / 2);
     $('[data-qx-prev]', app).disabled = st.cur === 0;
     $('[data-qx-next]', app).disabled = st.cur === Q.length - 1;
     goalBox();

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/fallback2d.js : the 2D fallback of GLScene (lot A, agent A1). Plan §9.1, §9.2 A5.
+/* SenSpaceLab v7 — scene3d/fallback2d.js : the 2D fallback of GLScene (lot A, agent A1). Plan §9.1, §9.2 A5.
  * Used when WebGL is missing or lost, or when the device is too slow even at the lowest quality. Same model, same
  * camera rig, same projection (perspective, 36° vertical field) as the 3D backend, so labels, picking and flights
  * behave the same. Drawn with Canvas 2D: the Earth (Blue Marble 1 024 px, Black Marble when loaded) is ray-cast per

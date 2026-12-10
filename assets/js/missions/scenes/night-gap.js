@@ -1,4 +1,4 @@
-/* GaindéLab v7 — missions/scenes/night-gap.js : « Le trou de la nuit » (FLEUVE). Lot E, agent E3.
+/* SenSpaceLab v7 — missions/scenes/night-gap.js : « Le trou de la nuit » (FLEUVE). Lot E, agent E3.
  * One satellite against four planes: the waits between two readings at Bakel, computed when the scene is mounted
  * by GLMission.constellationGaps on the configurations of the FLEUVE sheet (steps.orbitGround.constellation).
  * Both values are always shown: longest wait and mean wait (plan §5.1, J2 T2). */

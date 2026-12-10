@@ -1,4 +1,4 @@
-/* GaindéLab — eclipse helpers for the "Escale" pages (dated sky events).
+/* SenSpaceLab — eclipse helpers for the "Escale" pages (dated sky events).
  * Pure functions, no DOM. Classic <script> (window.GLEclipse) and CommonJS for node --test.
  *
  * Geometry is the classic two-disc model, in units of the Sun's apparent radius:

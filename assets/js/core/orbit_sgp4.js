@@ -1,4 +1,4 @@
-/* GaindéLab orbit engine.
+/* SenSpaceLab orbit engine.
  * SGP4 (satellite.js 5.0.0) on the real GaindéSat-1A TLE history (SunuGround/data/work_agent_rentree/tle_propres.csv),
  * illumination by apparent discs (same method as SunuGround/src/sunuground/orbit/geometry.py, report section 6),
  * link budget with the hypotheses of SunuGround report section 19 / docs/couverture_sol_agent.md section 5.

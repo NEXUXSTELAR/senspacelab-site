@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene.css : frames of the shared 3D scene (GLScene, js/ui/scene3d/). Lot A, agent A1.
+/* SenSpaceLab v7 — scene.css : frames of the shared 3D scene (GLScene, js/ui/scene3d/). Lot A, agent A1.
    A scene frame is a document: radius 0, night background, no shadow. Labels are DOM text (Plex Mono 12),
    status shown by the line sample in front of the name (solid, dashes, dots), never by colour alone. */
 
@@ -50,3 +50,7 @@ html[data-motion="reduced"] .gl-scene-label { transition: none; }
 /* reading aids laid on a scene by its page */
 .gl-scene-caption { position: absolute; z-index: 4; left: 16px; bottom: 16px; max-width: 42ch; font: 400 14px/20px var(--f-sans); color: var(--n-text); background: var(--night-2); border: 1px solid var(--night-line); border-radius: 4px; padding: 8px 10px; }
 .gl-scene-caption:empty { display: none; }
+/* integration v8 (docs/demandes/v8-sims.md n° 3, v8-shell.md n° 5): scene labels at 12 px on a phone or a touch screen */
+@media (max-width: 767px), (pointer: coarse) {
+  .gl-scene-label { font-size: 12px; line-height: 15px; }
+}

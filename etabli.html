@@ -2,19 +2,50 @@
 <html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>L'Établi : fabriquer et mesurer de ses mains · GaindéLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>L'Établi : fabriquer et mesurer de ses mains · SenSpaceLab</title>
   <meta name="description" content="Douze expériences avec du matériel trouvable à la maison ou au marché : ballon et ficelle, bâton et craie, bouteille percée, fusée à eau, radio dans l'aluminium, GPS à trois ficelles, parabole du quartier. Chaque fiche s'imprime en A4, avec un plan B à la craie pour la classe et un passeport d'explorateur à tamponner.">
   <meta name="theme-color" content="#F3F2EE">
-  <meta name="gl-build-date" content="2026-12-04">
-  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="gl-build-date" content="2026-12-10">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="./assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="./assets/img/favicon-16.png" type="image/png" sizes="16x16">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./assets/css/tokens.css">
   <link rel="stylesheet" href="./assets/css/base.css">
   <link rel="stylesheet" href="./assets/css/shell.css">
   <link rel="stylesheet" href="./assets/css/etabli.css">
   <link rel="stylesheet" href="./assets/css/couleurs.css">
-  <script>(function (d) { var h = d.documentElement, p = {}; h.classList.replace('no-js', 'js'); try { p = JSON.parse(localStorage.getItem('gaindelab.profile.v1') || '{}') || {}; } catch (e) { /* private mode */ }
+  <script>/* Name migration (7/12/2026): the site was renamed SenSpaceLab. Every key written under the legacy name prefix
+ * moves ONCE to 'senspacelab.*' (carnet, progress, folds, settings…), in localStorage and sessionStorage, before any
+ * other script reads them. A key already present under the new name wins; the old key is removed either way.
+ * Marker: localStorage 'senspacelab.migrated.name' = '1'. Pure function GLStorageRename.move(store) for tests/unit/rename.test.js. */
+(function (w) {
+  var OLD = 'gaindelab.', NEW = 'senspacelab.', MARK = 'senspacelab.migrated.name';   // legacy name, on purpose
+  function move(store) {
+    var keys = [], moved = 0, i, k, to, v;
+    if (!store) return 0;
+    for (i = 0; i < store.length; i++) { k = store.key(i); if (k && k.indexOf(OLD) === 0) keys.push(k); }
+    for (i = 0; i < keys.length; i++) {
+      k = keys[i]; to = NEW + k.slice(OLD.length); v = store.getItem(k);
+      try { if (v !== null && store.getItem(to) === null) { store.setItem(to, v); moved++; } store.removeItem(k); }
+      catch (e) { /* storage full: keep the old key, the next page tries again */ }
+    }
+    return moved;
+  }
+  function run(local, session) {
+    var n = move(local) + move(session);
+    try { if (local && local.getItem(MARK) === null) local.setItem(MARK, '1'); } catch (e) { /* private mode */ }
+    return n;
+  }
+  w.GLStorageRename = { OLD: OLD, NEW: NEW, MARK: MARK, move: move, run: run };
+  var ls = null, ss = null;
+  try { ls = w.localStorage; } catch (e) { /* blocked */ }
+  try { ss = w.sessionStorage; } catch (e) { /* blocked */ }
+  try { run(ls, ss); } catch (e) { /* storage blocked */ }
+})(window);</script>
+
+  <script>(function (d) { var h = d.documentElement, p = {}; h.classList.replace('no-js', 'js'); try { p = JSON.parse(localStorage.getItem('senspacelab.profile.v1') || '{}') || {}; } catch (e) { /* private mode */ }
     var sys = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     h.dataset.motion = p.motion === 'reduced' || p.motion === 'full' ? p.motion : (sys ? 'reduced' : 'full');
     h.dataset.depth = p.depth || 'lycee';
@@ -109,8 +140,8 @@
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="appbar gl-bar " data-header>
   <div class="gl-bar-in">
-    <a class="gl-brand" href="./index.html" aria-label="GaindéLab, accueil" data-tip="Accueil" data-keys="g h"><svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#111418"/><circle cx="11" cy="13" r="5" fill="none" stroke="#ECEAE4" stroke-width="1.5"/><path d="M2.6 16.6C7 19.2 17.4 13.6 21.4 7.4" fill="none" stroke="#FFC629" stroke-width="1.5" stroke-linecap="round"/><circle cx="20.6" cy="8" r="1.9" fill="#111418" stroke="#FFC629" stroke-width="1.5"/></svg>
-<span>GaindéLab</span></a>
+    <a class="gl-brand" href="./index.html" aria-label="SenSpaceLab, accueil" data-tip="Accueil" data-keys="g h"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span></a>
     <nav class="gl-tabs" aria-label="Espaces">
       <a class="gl-tab is-active" aria-current="page" href="./cours.html" data-tab="cours" data-tip="Comprendre : leçons à manipuler, parcours, annales, expériences, métiers" data-keys="g c">Cours</a>
       <a class="gl-tab " href="./labo.html" data-tab="simulations" data-tip="Expérimenter : orbites, fusée, énergie, liaison, GPS…" data-keys="g s">Simulations</a>
@@ -137,6 +168,7 @@
         <div class="gl-menu gl-menu-me" role="menu" aria-label="Moi" data-me-menu hidden>
           <a role="menuitem" href="./carnet.html">Mon carnet</a>
           <a role="menuitem" href="./atelier.html">Mes missions</a>
+          <a role="menuitem" href="./tp.html">Mes TP guidés</a>
           <a role="menuitem" class="gl-only-narrow" href="./enseignants.html">Enseignants</a>
           <div class="gl-menu-sep" role="separator"></div>
           <div class="gl-menu-label" id="gl-depth-l">Profondeur</div>
@@ -152,7 +184,7 @@
             <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="full">Complet</button>
           </div>
           <div class="gl-menu-sep" role="separator"></div>
-          <button type="button" role="menuitem" data-shortcuts>Raccourcis clavier <kbd>?</kbd></button>
+          <button type="button" role="menuitem" class="gl-keyhint" data-shortcuts>Raccourcis clavier <kbd>?</kbd></button>
           <a role="menuitem" href="./a-propos.html">À propos et méthode</a>
         </div>
       </div>
@@ -169,6 +201,7 @@
     <div class="gl-menu gl-menu-plus" role="menu" aria-label="Plus" data-plus-menu hidden>
       <a role="menuitem" class="" href="./observer.html">Observer</a>
       <a role="menuitem" class="" href="./actualites.html">Actualités</a>
+      <a role="menuitem" href="./tp.html">TP guidés</a>
       <a role="menuitem" class="" href="./enseignants.html">Enseignants</a>
       <a role="menuitem" href="./atelier.html" data-plus-open hidden>Mission ouverte</a>
     </div>
@@ -208,7 +241,7 @@
     </div>
     <div class="passport">
       <div class="pp-cover">
-        <p class="pp-title">Passeport d’explorateur · GaindéLab</p>
+        <p class="pp-title">Passeport d’explorateur · SenSpaceLab</p>
         <p class="pp-id"><span>Nom et prénom&nbsp;:</span><span>École ou club&nbsp;:</span><span>Classe&nbsp;:</span></p>
       </div>
       <ol class="pp-grid" data-et-passport></ol>
@@ -220,6 +253,8 @@
 </main>
 <footer class="site-footer">
   <div class="gl-footer-in">
+    <p class="gl-footer-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span></p>
     <nav class="gl-footer-nav" aria-label="Pied de page">
       <a href="./a-propos.html">À propos</a>
       <a href="./methode.html">Méthode</a>
@@ -228,11 +263,12 @@
       <a href="./a-propos.html#contact">Indépendance</a>
       <a href="./a-propos.html#hors-ligne">Télécharger le site</a>
     </nav>
-    <p class="gl-footer-date">Contenu à jour au <time datetime="2026-12-04">04/12/2026</time></p>
+    <p class="gl-footer-date">Contenu à jour au <time datetime="2026-12-10">10/12/2026</time></p>
     <p class="gl-footer-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p>
   </div>
 </footer>
 
+<p class="gl-print-indep">SenSpaceLab · Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p>
 <div class="toast-zone" aria-live="polite"></div>
 <script src="./assets/js/ui/migrate.js"></script>
 <script src="./assets/js/ui/progress.js"></script>

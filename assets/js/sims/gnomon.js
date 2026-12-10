@@ -528,5 +528,6 @@
     setTown: k => { townSel.value = k; townSel.dispatchEvent(new Event('change')); },
     answer: v => { input.value = String(v); form.requestSubmit(); },
     releve: rv, state,
+    towns: TOWNS, year: YEAR,   // read by the guided practicals (ui/tp.js), never written
   };
 })();

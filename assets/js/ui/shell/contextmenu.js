@@ -1,4 +1,4 @@
-/* GaindéLab — context menus (GLContextMenu). docs/v7/contrats.md §4.
+/* SenSpaceLab — context menus (GLContextMenu). docs/v7/contrats.md §4.
  * Opened by right click, Shift F10 (or the Menu key) on a focused element, or a 500 ms long press on touch.
  *   GLContextMenu.attach(container, target => [
  *     { label: 'Ouvrir', shortcut: 'enter', run() {} },

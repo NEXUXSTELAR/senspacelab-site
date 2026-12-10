@@ -1,4 +1,4 @@
-/* GaindéLab v7 — dated watch « Annoncé / Réel » (window.GL_VEILLE), contract docs/v7/contrats.md §9.3. Owner: lot C (C3).
+/* SenSpaceLab v7 — dated watch « Annoncé / Réel » (window.GL_VEILLE), contract docs/v7/contrats.md §9.3. Owner: lot C (C3).
  * Rules: neutral wording; an announcement without a date ends with '?' (never invented); no struck date, no judgement.
  * We write « date annoncée la plus récente : … ; aucun lancement constaté au <verified> ».
  * Every src is an id of window.GL_SOURCES. verified = day the state was last checked against its sources

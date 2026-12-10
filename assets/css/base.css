@@ -1,10 +1,10 @@
-/* GaindéLab v7 — base: reset, typography, editorial grid, shared components.
+/* SenSpaceLab v7 — base: reset, typography, editorial grid, shared components.
  * Built on tokens.css (load it first). Keeps every class used by the v6 pages (aliases in tokens.css),
  * so pages not yet rebuilt by their lot still render cleanly. Rules: docs/DESIGN.md.
  */
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + 16px); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + var(--safe-t) + 16px); }
 body { margin: 0; font-family: var(--f-sans); font-size: var(--t-body); line-height: var(--lh-body); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-kerning: normal; }
 img, svg, canvas, video { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
@@ -132,7 +132,7 @@ a.block:hover { border-color: var(--line-strong); background: var(--surface); }
 .night .range::-webkit-slider-thumb, .porthole .range::-webkit-slider-thumb { background: var(--night); }
 
 /* ---------------------------------------------------------------- v6 toast (challenge success); v7 toasts: shell.css .gl-toast */
-.toast-zone { position: fixed; z-index: 250; right: 16px; bottom: calc(16px + var(--tabbar-h)); display: grid; gap: 8px; pointer-events: none; }
+.toast-zone { position: fixed; z-index: 250; right: calc(16px + var(--safe-r)); bottom: calc(16px + var(--dock-b)); display: grid; gap: 8px; pointer-events: none; }
 .toast { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r); background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-float); font-weight: 600; font-size: var(--t-dense); max-width: 380px; pointer-events: auto; animation: gl-toast-in var(--dur-4) var(--ease-enter) both; }
 .toast .medal { width: 28px; height: 28px; flex: none; color: var(--ok); }
 .toast small { display: block; font-weight: 400; color: var(--ink-2); }
@@ -223,6 +223,32 @@ html.embed .at-app, html.embed .im-app, html.embed .mx-app, html.embed .ob-app, 
   .pg-view > section { padding: 20px clamp(20px, 4vw, 56px) 32px !important; }
 }
 
+/* ---------------------------------------------------------------- phones and touch screens (pass v8): targets of 44 px, no zoom on focus
+ * Landscape notches: the page keeps out of the side insets (viewport-fit=cover in layout.html). */
+body { padding-left: var(--safe-l); padding-right: var(--safe-r); }
+@media (max-width: 767px), (pointer: coarse) {
+  .btn, .btn-sm, .btn-lg { min-height: var(--tap); }
+  .btn-sm { padding: 0 12px; }
+  .range { height: var(--tap); }
+  .range::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -10px; }
+  .range::-moz-range-thumb { width: 22px; height: 22px; }
+  /* tabs of the page reader (js/ui/pager.js): parcours, enseignants, métiers, Sénégal spatial, à propos */
+  .pg-list a { min-height: var(--tap); align-items: center; }
+  /* 16 px in every field: under 16 px, mobile browsers zoom the page on focus */
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]), select, textarea { font-size: 16px !important; }
+}
+@media (pointer: coarse) { kbd, .kbd { font-size: 12px; } }
+
+/* brand line of printed sheets and attestations (logo partial + wordmark) */
+.gl-print-brand { display: inline-flex; align-items: center; gap: 6px; }
+.gl-print-brand .brand-mark { width: 16px; height: 16px; flex: none; }
+.gl-print-brand .gl-wordmark { font-size: 1.05em; }
+/* every printed page ends with the independence line, unless the printed sheet already carries it */
+.gl-print-indep { display: none; }
+@media print {
+  .gl-print-indep { display: block; margin-top: 8mm; padding-top: 2mm; border-top: 1px solid #999; font-size: 8.5pt; color: #000; }
+  html:has(.mo-attest-foot, .qc-note, .pp-foot, .p-foot, .fiche-indep, .esc-fiche-foot, .et-printfoot, .rv-small, .ms-indep) .gl-print-indep { display: none; }
+}
 @media print {
   .appbar, .gl-tabbar, .site-footer, .no-print, .toast-zone, .gl-toasts, .gl-gseq { display: none !important; }
   body { background: #fff; font-size: 11pt; padding: 0 !important; }

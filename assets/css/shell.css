@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the shell shared by every page (lot F, read-only for the other lots).
+/* SenSpaceLab v7 — the shell shared by every page (lot F, read-only for the other lots).
  * Fixed bar (56 px) and phone bars · footer · software layout (toolbar 44, rail 240, canvas, inspector 320,
  * timeline, status bar 28) · palette · menus and context menus · toasts · peek · tooltips · shortcut sheet ·
  * status labels · S/C/H marks. Classes and data-* attributes are the contract: docs/v7/contrats.md.
@@ -6,11 +6,14 @@
  */
 
 /* ======================================================================= fixed bar */
-.gl-bar { position: sticky; top: 0; z-index: 100; height: var(--bar-h); background: var(--surface); border-bottom: 1px solid var(--line); color: var(--ink); }
+.gl-bar { position: sticky; top: 0; z-index: 170; height: calc(var(--bar-h) + var(--safe-t)); padding-top: var(--safe-t); background: var(--surface); border-bottom: 1px solid var(--line); color: var(--ink); }
 .gl-bar-in { height: 100%; display: flex; align-items: stretch; gap: 0; padding: 0 16px 0 20px; max-width: 1920px; margin-inline: auto; }
 .gl-bar-in > * { flex: none; }
 .gl-brand { display: inline-flex; align-items: center; gap: 8px; padding-right: 20px; margin-right: 4px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
 .gl-brand .brand-mark { width: 24px; height: 24px; flex: none; }
+/* wordmark (7/12/2026): « SenSpace » Plex Sans 700 in ink, « Lab » Plex Sans 400 in the accent (#AFC2F2 on a dark bar) */
+.gl-wordmark { font-family: var(--f-sans); font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.gl-wordmark-lab { font-weight: 400; color: var(--accent); }
 .gl-tabs { display: flex; align-items: stretch; gap: 0; min-width: 0; }
 .gl-tab { display: inline-flex; align-items: center; padding: 0 11px; height: 100%; text-decoration: none; color: var(--ink-2); font-size: 14px; font-weight: 500; white-space: nowrap; transition: color var(--dur-2) var(--ease-standard), box-shadow var(--dur-2) var(--ease-standard); --trait: var(--ink); }
 .gl-tab:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--line); }
@@ -68,11 +71,21 @@
 .gl-tabbar { display: none; }
 @media (max-width: 767px) {
   .gl-tabs, .gl-open-wrap, .gl-teach { display: none !important; }
-  .gl-search { width: 36px; height: 36px; justify-content: center; padding: 0; border-color: transparent; background: transparent; }
+  .gl-search { width: var(--tap); height: var(--tap); justify-content: center; padding: 0; border-color: transparent; background: transparent; color: var(--ink-2); }
+  .gl-search svg { width: 20px; height: 20px; }
+  .gl-bar-in { padding: 0 6px 0 14px; }
+  .gl-bar-end { gap: 2px; }
   .gl-me span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .gl-me { width: 36px; height: 36px; justify-content: center; padding: 0; }
-  .gl-tabbar { position: fixed; z-index: 100; left: 0; right: 0; bottom: 0; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); }
-  .gl-tabbar-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: var(--tabbar-h); width: 100%; border: 0; background: transparent; padding: 0 2px; text-decoration: none; color: var(--ink-3); font-size: 11.5px; font-weight: 500; box-shadow: inset 0 2px 0 transparent; }
+  .gl-me { width: var(--tap); height: var(--tap); justify-content: center; padding: 0; }
+  .gl-tabbar { position: fixed; z-index: 170; left: 0; right: 0; bottom: 0; height: var(--dock-b); padding: 0 var(--safe-r) var(--safe-b) var(--safe-l); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); }
+  .gl-tabbar-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: var(--tabbar-h); width: 100%; border: 0; background: transparent; padding: 0 2px; text-decoration: none; color: var(--ink-3); font-size: 12px; line-height: 16px; font-weight: 500; box-shadow: inset 0 2px 0 transparent; }
+  .gl-tabbar-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+/* the five labels hold in 13 px from 400 px wide (DESIGN.md: a caption is 13 px); 12 px below */
+@media (min-width: 400px) and (max-width: 767px) {
+  .gl-tabbar-item { font-size: 13px; }
+}
+@media (max-width: 767px) {
   .gl-tabbar-item svg { width: 20px; height: 20px; }
   .gl-tabbar-item.is-active { color: var(--ink); font-weight: 600; box-shadow: inset 0 2px 0 var(--trait, var(--ink)); }
   .gl-tabbar-item[data-tab="cours"] { --trait: var(--sp-cours); }
@@ -80,14 +93,15 @@
   .gl-tabbar-item[data-tab="atelier"] { --trait: var(--sp-atelier); }
   .gl-tabbar-item[data-tab="missions"] { --trait: var(--sp-missions); }
   .gl-plus-wrap { display: block; }
-  .gl-menu-plus { bottom: calc(var(--tabbar-h) + 8px); top: auto !important; right: 8px; left: auto; }
-  body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+  .gl-menu-plus { bottom: calc(var(--tabbar-h) + 8px); top: auto !important; right: 8px; left: auto; transform-origin: bottom right; max-height: calc(100dvh - var(--bar-h) - var(--safe-t) - var(--dock-b) - 16px); overflow-y: auto; }
+  body { padding-bottom: var(--dock-b); }
 }
 /* bars hidden by full-screen modes of v6 pages (projector, Veillée, print of the teacher sheets) */
 html.projector .gl-tabbar, html.is-veillee .gl-tabbar, html.pf-print .gl-tabbar, .body-app:has([data-veillee]) .gl-tabbar { display: none !important; }
 /* graphite variant (owner A/B capture only): <html data-bar="graphite"> */
 html[data-bar="graphite"] .gl-bar { background: var(--chrome); border-bottom-color: #22262D; color: var(--chrome-text); }
 html[data-bar="graphite"] .gl-brand, html[data-bar="graphite"] .gl-tab.is-active, html[data-bar="graphite"] .gl-tab:hover { color: var(--chrome-text); }
+html[data-bar="graphite"] .gl-wordmark-lab { color: #AFC2F2; }
 html[data-bar="graphite"] .gl-tab, html[data-bar="graphite"] .gl-link, html[data-bar="graphite"] .gl-me { color: var(--chrome-text-2); }
 html[data-bar="graphite"] .gl-tab.is-active { --trait: var(--chrome-text); }
 html[data-bar="graphite"] .gl-search { background: #1B1F26; border-color: #2E333B; color: var(--chrome-text-2); }
@@ -109,6 +123,7 @@ html[data-bar="graphite"] .gl-search { background: #1B1F26; border-color: #2E333
 .gl-menu-seg button:hover { color: var(--ink); }
 .gl-menu-seg button[aria-checked="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
 .gl-ctx { position: fixed; top: 0; left: 0; right: auto; }
+.gl-bar .gl-menu { max-height: calc(100vh - var(--bar-h) - var(--safe-t) - 16px); max-height: calc(100dvh - var(--bar-h) - var(--safe-t) - var(--dock-b) - 16px); overflow-y: auto; overscroll-behavior: contain; }
 
 /* tooltip: one line, shortcut shown on hover only */
 .gl-tip { position: fixed; z-index: 400; top: 0; left: 0; max-width: 320px; padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--shadow-float); color: var(--ink-2); font-size: 12.5px; line-height: 17px; pointer-events: none; opacity: 0; transition: opacity var(--dur-2) var(--ease-standard); }
@@ -116,7 +131,7 @@ html[data-bar="graphite"] .gl-search { background: #1B1F26; border-color: #2E333
 .gl-tip kbd { margin-left: 6px; }
 
 /* "G…" indicator of a two-key sequence (bottom left) */
-.gl-gseq { position: fixed; z-index: 400; left: 16px; bottom: calc(16px + var(--tabbar-h)); padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow-float); font-family: var(--f-mono); font-size: 13px; color: var(--ink); opacity: 0; transition: opacity var(--dur-2) var(--ease-standard); pointer-events: none; }
+.gl-gseq { position: fixed; z-index: 400; left: calc(16px + var(--safe-l)); bottom: calc(16px + var(--dock-b)); padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow-float); font-family: var(--f-mono); font-size: 13px; color: var(--ink); opacity: 0; transition: opacity var(--dur-2) var(--ease-standard); pointer-events: none; }
 .gl-gseq.is-on { opacity: 1; }
 
 /* ======================================================================= dialogs: palette, shortcut sheet, peek */
@@ -149,7 +164,7 @@ html[data-bar="graphite"] .gl-search { background: #1B1F26; border-color: #2E333
 .gl-pal-calc { grid-template-columns: minmax(0, 1fr) auto auto; }
 .gl-pal-calc .gl-pal-value { font-family: var(--f-mono); font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
 @media (max-width: 559px) { .gl-pal-calc { grid-template-columns: minmax(0, 1fr) auto; } .gl-pal-calc .gl-pal-title { grid-column: 1 / -1; white-space: normal; } }
-.gl-pal-calc .gl-pal-fn { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-3); }
+.gl-pal-calc .gl-pal-fn { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
 .gl-pal-note { padding: 6px 10px 8px; font-size: 12.5px; line-height: 18px; color: var(--ink-3); }
 .gl-pal-empty { padding: 16px 10px; color: var(--ink-2); font-size: var(--t-dense); }
 .gl-pal-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3); }
@@ -166,7 +181,7 @@ html[data-bar="graphite"] .gl-search { background: #1B1F26; border-color: #2E333
 .gl-peek-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); }
 
 /* ======================================================================= toasts: info, progress, success, error, with Undo */
-.gl-toasts { position: fixed; z-index: 260; right: 16px; bottom: calc(16px + var(--tabbar-h)); display: grid; gap: 8px; justify-items: end; pointer-events: none; }
+.gl-toasts { position: fixed; z-index: 260; right: calc(16px + var(--safe-r)); bottom: calc(16px + var(--dock-b)); display: grid; gap: 8px; justify-items: end; pointer-events: none; }
 .gl-toast { display: flex; align-items: center; gap: 10px; min-height: 44px; max-width: min(420px, calc(100vw - 32px)); padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow-float); color: var(--ink); font-size: var(--t-dense); line-height: var(--lh-dense); pointer-events: auto; animation: gl-toast-in var(--dur-4) var(--ease-enter) both; }
 .gl-toast.is-leaving { animation: gl-menu-out var(--dur-3) var(--ease-exit) forwards; }
 .gl-toast-ic { width: 16px; height: 16px; flex: none; color: var(--ink-3); }
@@ -198,7 +213,7 @@ html[data-motion="reduced"] .gl-toast[data-state="progress"] .gl-toast-ic { anim
 
 /* ======================================================================= S / C / H marks on values */
 .gl-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.gl-mark { display: inline-block; margin-left: 2px; padding: 0 2px; border: 0; border-radius: 2px; background: transparent; font-family: var(--f-mono); font-size: 11px; line-height: 1; font-weight: 500; vertical-align: super; color: var(--ink-3); cursor: pointer; }
+.gl-mark { display: inline-block; margin-left: 2px; padding: 0 2px; border: 0; border-radius: 2px; background: transparent; font-family: var(--f-mono); font-size: 12px; line-height: 1; font-weight: 500; vertical-align: super; color: var(--ink-3); cursor: pointer; }
 .gl-mark:hover, .gl-mark[aria-expanded="true"] { color: var(--accent); background: var(--accent-tint); }
 .gl-mark[data-mark="H"] { color: var(--warn); }
 html[data-depth="decouverte"] .gl-val[data-mark] { text-decoration: underline dotted var(--ink-3); text-underline-offset: 3px; cursor: help; }
@@ -212,7 +227,7 @@ html[data-depth="decouverte"] .gl-val .gl-mark { position: absolute; width: 1px;
 .gl-pop code { font-family: var(--f-mono); font-size: 12px; }
 
 /* ======================================================================= software space layout (§2.6, §5) */
-.gl-app { --rail: var(--rail-w); --insp: var(--inspector-w); display: grid; height: calc(100vh - var(--bar-h)); height: calc(100dvh - var(--bar-h)); min-height: 560px; grid-template-columns: var(--rail) minmax(0, 1fr) var(--insp); grid-template-rows: var(--toolbar-h) minmax(0, 1fr) auto var(--status-h); grid-template-areas: "toolbar toolbar toolbar" "rail canvas inspector" "rail timeline inspector" "status status status"; background: var(--bg); }
+.gl-app { --rail: var(--rail-w); --insp: var(--inspector-w); display: grid; height: calc(100vh - var(--bar-h) - var(--safe-t)); height: calc(100dvh - var(--bar-h) - var(--safe-t)); min-height: 560px; grid-template-columns: var(--rail) minmax(0, 1fr) var(--insp); grid-template-rows: var(--toolbar-h) minmax(0, 1fr) auto var(--status-h); grid-template-areas: "toolbar toolbar toolbar" "rail canvas inspector" "rail timeline inspector" "status status status"; background: var(--bg); }
 .gl-app[data-rail="folded"] { --rail: var(--rail-w-folded); }
 .gl-app[data-rail="hidden"] { --rail: 0px; }
 .gl-app[data-inspector="hidden"] { --insp: 0px; }
@@ -266,16 +281,19 @@ html[data-depth="decouverte"] .gl-val .gl-mark { position: absolute; width: 1px;
 
 /* phone: one view at a time, rail as a drawer, inspector as a sheet with three detents */
 @media (max-width: 1023px) {
-  .gl-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--toolbar-h) minmax(0, 1fr) auto var(--status-h); grid-template-areas: "toolbar" "canvas" "timeline" "status"; height: calc(100dvh - var(--bar-h) - var(--tabbar-h)); min-height: 0; }
-  .gl-rail { position: fixed; z-index: 150; top: var(--bar-h); bottom: var(--tabbar-h); left: 0; width: min(300px, 86vw); box-shadow: var(--shadow-float); transform: translateX(-102%); transition: transform var(--dur-4) var(--ease-standard), opacity var(--dur-4); }
+  .gl-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--toolbar-h) minmax(0, 1fr) auto var(--status-h); grid-template-areas: "toolbar" "canvas" "timeline" "status"; height: calc(100dvh - var(--bar-h) - var(--safe-t) - var(--dock-b)); min-height: 0; }
+  .gl-rail { position: fixed; z-index: 150; top: calc(var(--bar-h) + var(--safe-t)); bottom: var(--dock-b); left: 0; width: min(calc(300px + var(--safe-l)), 86vw); padding-left: calc(8px + var(--safe-l)); box-shadow: var(--shadow-float); transform: translateX(-102%); transition: transform var(--dur-4) var(--ease-standard), opacity var(--dur-4); }
   .gl-app[data-rail-open="true"] .gl-rail { transform: none; }
   html[data-motion="reduced"] .gl-rail { transform: none; opacity: 0; pointer-events: none; }
   html[data-motion="reduced"] .gl-app[data-rail-open="true"] .gl-rail { opacity: 1; pointer-events: auto; }
-  .gl-inspector { position: fixed; z-index: 140; left: 0; right: 0; bottom: var(--tabbar-h); height: 72vh; border-left: 0; border-top: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-float); transform: translateY(calc(100% - 64px)); transition: transform var(--dur-4) var(--ease-standard); }
+  .gl-inspector { position: fixed; z-index: 140; left: var(--safe-l); right: var(--safe-r); bottom: var(--dock-b); height: 72vh; border-left: 0; border-top: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-float); transform: translateY(calc(100% - var(--sheet-peek))); transition: transform var(--dur-4) var(--ease-standard); }
   .gl-app[data-sheet="half"] .gl-inspector { transform: translateY(45%); }
   .gl-app[data-sheet="full"] .gl-inspector { transform: none; }
   .gl-app[data-inspector="hidden"] .gl-inspector { transform: translateY(100%); }
-  .gl-sheet-grip { display: block; width: 36px; height: 4px; margin: 8px auto 4px; border-radius: 2px; background: var(--line-strong); }
+  /* the grip is drawn 36 × 4 px but takes a 44 px high finger zone: a tap goes to the next detent, a swipe moves one
+   * detent up or down (inspector.js). The zone ends 18 px into the sheet, on the section padding. */
+  .gl-sheet-grip { position: relative; display: block; width: 36px; height: 4px; margin: 10px auto 6px; border-radius: 2px; background: var(--line-strong); cursor: grab; touch-action: none; }
+  .gl-sheet-grip::after { content: ''; position: absolute; inset: -10px -80px -30px; }
 }
 @media (min-width: 1024px) { .gl-sheet-grip { display: none; } }
 
@@ -287,10 +305,12 @@ html[data-depth="decouverte"] .gl-val .gl-mark { position: absolute; width: 1px;
 .gl-footer-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .gl-footer-date { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
 .gl-footer-indep { color: var(--ink-3); }
+.gl-footer-brand { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 15px; line-height: 24px; }
+.gl-footer-brand .brand-mark { width: 24px; height: 24px; flex: none; }
 
 /* ======================================================================= folding section and "Données" drawer (pass S, docs/demandes/v7-S1.md)
  * <details class="gl-fold" data-fold="page.key"><summary>Sources <span class="gl-fold-meta">3</span></summary><div class="gl-fold-body">…</div></details>
- * Closed by default; the open/closed state is remembered per key (GLShell, gaindelab.folds.v1). Only the chevron turns. */
+ * Closed by default; the open/closed state is remembered per key (GLShell, senspacelab.folds.v1). Only the chevron turns. */
 .gl-fold { border-top: 1px solid var(--line); }
 .gl-fold + .gl-fold { border-top-color: var(--line); }
 .gl-fold:last-child, .gl-fold.is-last { border-bottom: 1px solid var(--line); }
@@ -377,4 +397,65 @@ html[data-depth="decouverte"] .gl-val .gl-mark { position: absolute; width: 1px;
   .gl-layer { padding-top: 8vh; }
   .gl-pal-list { max-height: min(56vh, 420px); }
   .site-footer { padding-block: 16px 20px; }
+}
+
+/* ======================================================================= phones and touch screens (pass v8, docs/journal_v8-shell.md)
+ * Cheap Android phones, fingers, no keyboard. Every control of the shell is at least 44 × 44 px (--tap) where a finger is the pointer;
+ * the desktop with a mouse keeps its dense 30 px controls (nothing changes at 1280 × 650 or 1440 × 900 with a mouse). */
+.gl-pal-x { display: none; place-items: center; flex: none; width: var(--tap); height: var(--tap); margin-right: -8px; border: 0; border-radius: var(--r); background: transparent; color: var(--ink-2); }
+.gl-pal-x svg { width: 20px; height: 20px; }
+.gl-pal-x:hover { background: var(--surface-2); color: var(--ink); }
+@media (pointer: coarse) {
+  /* bar controls fill the bar (48 px in compact landscape, 52 to 56 elsewhere) */
+  .gl-search, .gl-me, .gl-open, .gl-link { min-height: var(--tap); }
+  .gl-search { min-width: var(--tap); justify-content: center; }
+  .gl-menu > a, .gl-menu > button, .gl-menu [role="menuitem"] { min-height: var(--tap); }
+  .gl-menu-seg button { height: 40px; }
+  .gl-menu-label { font-size: 13px; line-height: 18px; }
+  .gl-x { width: var(--tap); height: var(--tap); }
+  .gl-toast-act { min-height: var(--tap); }
+  .gl-icon-btn { width: var(--tap); height: var(--tap); }
+  .gl-seg > button, .gl-seg > a { min-height: var(--tap); }
+  /* status bar buttons (Missions replay): the bar grows to 44 px only where it holds real buttons, not on every page */
+  .gl-app:has(.gl-statusbar .gl-sb-btn:not(.gl-keyhint)) { --status-h: var(--tap); }
+  .gl-sb-btn { min-height: var(--tap); }
+  .gl-input, .gl-select { height: var(--tap); }
+  .gl-rail-item { min-height: var(--tap); }
+  /* the "i" / "Données" button of a scene stays small on the planet but takes a 44 px finger zone */
+  .gl-drawer > summary { position: relative; }
+  .gl-drawer > summary::after { content: ''; position: absolute; inset: -8px -4px; }
+  .gl-mark { position: relative; }
+  .gl-mark::after { content: ''; position: absolute; inset: -16px -14px; }
+}
+/* keyboard-only hints (Échap, shortcut sheet, palette foot): hidden where there is no keyboard */
+@media (hover: none) and (pointer: coarse) { .gl-keyhint { display: none !important; } .gl-pal-x { display: inline-grid; } }
+@media (max-width: 767px), (pointer: coarse) {
+  .gl-fold > summary { min-height: var(--tap); }
+  .gl-fold.is-quiet > summary { min-height: var(--tap); }
+}
+@media (pointer: coarse) { .gl-footer-nav { gap: 0 20px; } .gl-footer-nav a { display: inline-flex; align-items: center; min-height: var(--tap); } }
+@media (max-width: 767px) {
+  /* footer: links in two columns of 44 px rows, the date and the independence line below */
+  .gl-footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .gl-footer-nav a { display: flex; align-items: center; min-height: var(--tap); }
+  .site-footer { padding-top: 12px; }
+
+  /* dialogs: nearly full screen; the palette becomes a full-screen sheet with big rows and a visible « Fermer » */
+  .gl-layer { padding: calc(8px + var(--safe-t)) calc(8px + var(--safe-r)) calc(8px + var(--safe-b)) calc(8px + var(--safe-l)); align-items: start; }
+  .gl-dialog { max-height: calc(100dvh - 16px - var(--safe-t) - var(--safe-b)); }
+}
+/* the palette is a full-screen sheet on phones, portrait or landscape */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  .gl-palette { padding: 0; }
+  .gl-palette .gl-dialog { width: 100%; height: 100vh; height: 100dvh; max-height: none; border: 0; border-radius: 0; padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l); animation-name: gl-fade; }
+  .gl-pal-in { padding: 0 4px 0 14px; gap: 8px; }
+  .gl-pal-in input { height: 56px; }
+  .gl-pal-x { display: inline-grid; margin-right: 0; }
+  .gl-pal-in kbd { display: none; }
+  .gl-pal-list { flex: 1; max-height: none; overscroll-behavior: contain; padding: 4px 6px 12px; }
+  .gl-pal-group { font-size: 13px; line-height: 18px; padding: 14px 10px 4px; }
+  .gl-pal-item { min-height: 52px; padding: 8px 10px; }
+  .gl-pal-item .gl-pal-hint { font-size: 13px; }
+  .gl-pal-note, .gl-pal-empty { font-size: 13px; }
+  .gl-pal-foot { display: none; }
 }

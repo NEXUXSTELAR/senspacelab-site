@@ -1,11 +1,11 @@
-/* GaindéLab v7 — studio/canvas.js : shared kit of the Atelier views (F2) and the « Plan » view (canvas of blocks).
+/* SenSpaceLab v7 — studio/canvas.js : shared kit of the Atelier views (F2) and the « Plan » view (canvas of blocks).
  * Contract: docs/v7/contrats-vague2.md « Atelier » (GLStudio.registerView, ctx). Plan: docs/11_refonte_v7.md §5.2.
  *
  * window.GLStudioViews = { kit, plan, '3d', carte, liaison }   (each view: { label, key, order, mount(el, ctx) })
  * The kit is loaded first (canvas.js comes first in atelier.html) and is used by view3d.js, viewmap.js, viewlink.js.
  *   kit.register(id, def)       stores the view and calls GLStudio.registerView when the shell is there
  *   kit.variant(ctx)            the current variant object (ctx.v(), or doc.variants[variant])
- *   kit.design(ctx | variant)   GLMission design (v1 shape) read from a gaindelab.mission/2 variant (nested or flat)
+ *   kit.design(ctx | variant)   GLMission design (v1 shape) read from a senspacelab.mission/2 variant (nested or flat)
  *   kit.evaluation(ctx)         GLMission.evaluate result (taken from ctx.evaluate().mission when it is one, else computed, cached)
  *   kit.path(ctx, key)          path of a parameter in the variant, for ctx.set / ctx.select ('size', 'wings', 'hKm', 'rb'…)
  *   kit.set(ctx, key, value, label)  ctx.set on that path, converting the value to the variant's shape (wings, ant, env, platformW)

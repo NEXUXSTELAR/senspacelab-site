@@ -265,9 +265,10 @@
   /* ===================================================================== 2D (and the chart over the 3D) */
   function layout() {
     const { w: W, h: H } = fit.size;
-    const narrow = W < 600, chartTop = narrow ? H * 0.56 : Math.max(H * 0.64, H - 280), chartBot = H - 104;
-    const top = narrow ? 112 : 130, bottom = chartTop - 40; // free band for the Earth and its orbit (2 000 km = 1.31 R)
-    const R = Math.min(W * 0.17, (bottom - top) / 2 / 1.33);
+    // short scene (landscape phone, ≤ 420 px): the legend is hidden by sim.css, the chart keeps the lower half
+    const short = H < 420, narrow = W < 600, chartTop = narrow || short ? H * 0.56 : Math.max(H * 0.64, H - 280), chartBot = H - (short ? 40 : 104);
+    const top = short ? 40 : narrow ? 112 : 130, bottom = chartTop - (short ? 24 : 40); // free band for the Earth and its orbit (2 000 km = 1.31 R)
+    const R = Math.max(4, Math.min(W * 0.17, (bottom - top) / 2 / 1.33)); // never negative in a very short scene (landscape phone)
     return { W, H, R, cx: W * 0.42, cy: (top + bottom) / 2, chartTop, chartBot, cl: 64, cr: W - 44 };
   }
   function draw() {

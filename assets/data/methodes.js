@@ -1,4 +1,4 @@
-/* GaindéLab v7 — window.GL_METHODES : the "Méthode" sheets of the pure engines (page methode.html?m=<id>, lot B).
+/* SenSpaceLab v7 — window.GL_METHODES : the "Méthode" sheets of the pure engines (page methode.html?m=<id>, lot B).
  * Owner: lot B1 (this file). Lot B2 adds its engines in data/methodes-b2.js with GL_METHODES.add({ … }) (or by
  * writing GL_METHODES.engines[id] directly), loaded after this file.
  *
@@ -54,9 +54,9 @@
     celestrak: { label: 'Éléments orbitaux (TLE) publics de GaindéSat-1A, NORAD 60529', publisher: 'CelesTrak', date: '2024-08-29 → 2026-01-21', url: 'https://celestrak.org/', opened: '', note: '280 TLE embarqués dans data/mission_data.js (window.GL_TLES).' },
     sentiwiki: { label: 'Sentinel-2, orbite et revisite', publisher: 'ESA, SentiWiki', date: '', url: 'https://sentiwiki.copernicus.eu/web/s2-mission', opened: '', note: 'Revisite de 10 jours à l’équateur avec un satellite ; cycle de 143 orbites en 10 jours. Cité par le rapport R4b, non rouvert dans cette session.' },
     cds: { label: 'CubeSat Design Specification, rév. 14.1', publisher: 'Cal Poly', date: '2022', url: 'https://www.cubesat.org/cubesatinfo', opened: '', note: 'Masses maximales 1U, 3U, 6U (déjà sur sources.html).' },
-    r4b: { label: 'Rapport R4b, neuf missions à vrai impact (§ 3.5, § 3.7, § 11.3)', publisher: 'GaindéLab, docs/v7/R4b_missions_impact.md', date: '2026-12-04', url: '', opened: '', note: 'Calculs faits hors moteur, devenus les valeurs attendues des tests.' },
-    r5: { label: 'Rapport R5, le Studio de mission (§ 5, § 6, § 9)', publisher: 'GaindéLab, docs/v7/R5_studio_conception.md', date: '2026-12-04', url: '', opened: '', note: 'Spécification des moteurs et valeurs vérifiées en exécutant (r5calc.js).' },
-    plan: { label: 'Plan de refonte v7, § 7.2 (valeurs de référence des moteurs)', publisher: 'GaindéLab, docs/11_refonte_v7.md', date: '2026-12-04', url: '', opened: '', note: 'Liste des valeurs que les tests doivent rejouer.' },
+    r4b: { label: 'Rapport R4b, neuf missions à vrai impact (§ 3.5, § 3.7, § 11.3)', publisher: 'SenSpaceLab, docs/v7/R4b_missions_impact.md', date: '2026-12-04', url: '', opened: '', note: 'Calculs faits hors moteur, devenus les valeurs attendues des tests.' },
+    r5: { label: 'Rapport R5, le Studio de mission (§ 5, § 6, § 9)', publisher: 'SenSpaceLab, docs/v7/R5_studio_conception.md', date: '2026-12-04', url: '', opened: '', note: 'Spécification des moteurs et valeurs vérifiées en exécutant (r5calc.js).' },
+    plan: { label: 'Plan de refonte v7, § 7.2 (valeurs de référence des moteurs)', publisher: 'SenSpaceLab, docs/11_refonte_v7.md', date: '2026-12-04', url: '', opened: '', note: 'Liste des valeurs que les tests doivent rejouer.' },
     mulberry: { label: 'mulberry32, générateur pseudo-aléatoire à 32 bits', publisher: 'T. Ettinger (domaine public)', date: '2017', url: 'https://gist.github.com/tommyettinger/46a874533244883189143505d203312c', opened: '', note: 'Seule source de hasard des moteurs : même graine, même journal. Page non ouverte dans cette session.' },
   };
 

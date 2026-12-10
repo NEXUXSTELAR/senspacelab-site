@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the lesson reader (GLLesson), lot H. docs/v7/R6_cours_enrichis.md §4 and §9, plan §5.4 and §8,
+/* SenSpaceLab v7 — the lesson reader (GLLesson), lot H. docs/v7/R6_cours_enrichis.md §4 and §9, plan §5.4 and §8,
  * contrats §12. Format of window.GL_COURS: docs/journal_v7-H1.md (« Format GL_COURS et API »).
  *
  * One screen = one idea. Fixed order: a dated mission moment, then manipulate -> bet -> see -> the formula arrives,
@@ -25,7 +25,7 @@
   /* ================================================================== pure helpers */
   const ANCHORS = { gravitation: 'C1', kepler: 'C2', ondes: 'B4', fusee: 'C5', energie: 'B3', gps: 'A7', numerique: 'A8', 'orbites-reelles': 'B7', teledetection: 'B5' };
   const DEPTHS = ['decouverte', 'lycee', 'ingenieur'];
-  const STORE = 'gaindelab.cours.v1';
+  const STORE = 'senspacelab.cours.v1';
 
   function resolveRef(ref, r) {
     const path = String(ref).slice(1).split('.');
@@ -170,7 +170,7 @@
     const canvas = $('[data-lesson-canvas]', app), rail = $('[data-lesson-plan]', app), insp = $('[data-lesson-inspector]', app);
     const titleEl = $('[data-lesson-title]', app), metaEl = $('[data-lesson-meta]', app), crumb = $('[data-lesson-crumb]', app);
     titleEl.textContent = lesson.titre;
-    doc.title = lesson.code + ' · ' + lesson.titre + ' · GaindéLab';
+    doc.title = lesson.code + ' · ' + lesson.titre + ' · SenSpaceLab';
     const pal = (C.paliers || []).find(p => p.id === lesson.palier), fil = (C.filieres || []).find(f => f.id === lesson.filiere);
     metaEl.textContent = [lesson.code, pal && pal.nom, fil && fil.nom, lesson.dureeMin + ' min'].filter(Boolean).join(' · ');
     if (crumb) crumb.textContent = lesson.code + ' · ' + lesson.titre;
@@ -183,6 +183,7 @@
     back.addEventListener('click', () => go(st.i - 1));
     cont.addEventListener('click', () => next());
     buildPlan(); buildInspector();
+    phoneSheet(app);
     if (root.GLCarnet && root.GLCarnet.etat(carnetId) === 'vierge') root.GLCarnet.etape(carnetId, 0);
 
     function buildPlan() {
@@ -319,7 +320,9 @@
       // everything on the screen counts, but an open fold only by its title (its text may scroll)
       const ends = [...screenEl.children].filter(x => !x.hidden && x.getBoundingClientRect().height > 0).map(x => (x.matches('details') ? x.querySelector('summary') || x : x));
       const bottom = Math.max(...ends.map(x => x.getBoundingClientRect().bottom)) + canvas.scrollTop;
-      const limit = canvas.getBoundingClientRect().top + canvas.clientHeight - nav.offsetHeight - 6;
+      // the canvas may keep a bottom padding (room for the phone sheet's peek): the sticky bar sits above it, so does the limit
+    const padB = parseFloat(getComputedStyle(canvas).paddingBottom) || 0;
+    const limit = canvas.getBoundingClientRect().top + canvas.clientHeight - padB - nav.offsetHeight - 6;
       const over = bottom - limit;
       if (over <= 0) return;
       const hNow = main.getBoundingClientRect().height;
@@ -639,6 +642,14 @@
       dispose() { clearWidgets(); unbind.forEach(f => f && f()); if (offDepth) offDepth(); },
     };
   }
+  /* Phone and tablet (< 1024 px): the inspector sheet starts closed, so the screen and its « Revenir / Continuer » bar
+   * get the whole height; « i » opens it half way and closes it again (GLInspector does it since the v8 integration:
+   * a 64 px peek only shows a title). Also used by cours.html. */
+  function phoneSheet(app) {
+    if (!app || !root.matchMedia || !root.matchMedia('(max-width: 1023px)').matches) return;
+    app.dataset.inspector = 'hidden';
+    if (root.GLInspector && root.GLInspector.syncExpanded) root.GLInspector.syncExpanded(app);
+  }
   function matchState(state, when) {
     if (!state || !when) return false;
     return Object.keys(when).every(k => { const w = when[k], v = state[k]; return Array.isArray(w) ? v >= w[0] && v <= w[1] : v === w; });
@@ -659,5 +670,5 @@
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', auto); else setTimeout(auto, 0);
 
-  return Object.assign(pure, { mount, matchState });
+  return Object.assign(pure, { mount, matchState, phoneSheet });
 });

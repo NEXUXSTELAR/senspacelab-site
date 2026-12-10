@@ -30,15 +30,18 @@
   if (qp.view === 'ascii') state.view = 'ascii';
   if (qp.byte != null) state.sel = qp.byte;
 
-  /* ------------------------------------------------------------ grid */
+  /* ------------------------------------------------------------ grid: 16 bytes per row, 8 on a phone (cells a finger can hit) */
   const grid = $('[data-grid]');
-  let cells = [];
+  const narrowMq = window.matchMedia ? window.matchMedia('(max-width: 599px)') : null;
+  let cells = [], COLS = 16;
   function buildGrid() {
+    COLS = narrowMq && narrowMq.matches ? 8 : 16;
+    grid.classList.toggle('dc-8', COLS === 8);
     let html = '';
-    for (let r = 0; r < Math.ceil(bytes.length / 16); r++) {
-      html += `<div class="dc-row" role="row"><span class="dc-off" aria-hidden="true">${String(r * 16).padStart(3, '0')}</span>`;
-      for (let c = 0; c < 16; c++) {
-        const i = r * 16 + c;
+    for (let r = 0; r < Math.ceil(bytes.length / COLS); r++) {
+      html += `<div class="dc-row" role="row"><span class="dc-off" aria-hidden="true">${String(r * COLS).padStart(3, '0')}</span>`;
+      for (let c = 0; c < COLS; c++) {
+        const i = r * COLS + c;
         if (i >= bytes.length) { html += '<span class="dc-cell dc-empty"></span>'; continue; }
         html += `<button type="button" role="gridcell" class="dc-cell dc-${REG(i)}" data-i="${i}"></button>`;
       }
@@ -68,7 +71,7 @@
   }
   grid.addEventListener('click', e => { const el = e.target.closest('button.dc-cell'); if (el) byteR.set(+el.dataset.i); });
   grid.addEventListener('keydown', e => {
-    const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -16, ArrowDown: 16 }[e.key];
+    const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -COLS, ArrowDown: COLS }[e.key];
     if (d == null) return; e.preventDefault();
     const n = Math.min(Math.max(state.sel + d, 0), bytes.length - 1); byteR.set(n);
     const el = cells[n]; if (el) el.focus();
@@ -154,6 +157,7 @@
   });
 
   buildGrid(); update();
+  if (narrowMq) { const rebuild = () => { buildGrid(); update(); }; if (narrowMq.addEventListener) narrowMq.addEventListener('change', rebuild); else if (narrowMq.addListener) narrowMq.addListener(rebuild); }
   if (S.mount) S.mount({
     step: d => byteR.set(Math.min(bytes.length - 1, Math.max(0, state.sel + d))),
     reset: () => { $('[data-view-frame] [data-value="hex"]').click(); if (state.shift) { state.shift = false; $('[data-shift]').checked = false; } byteR.set(0); },

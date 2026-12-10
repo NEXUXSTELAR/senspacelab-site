@@ -1,4 +1,4 @@
-/* GaindéLab v7 — orbital lifetime and re-entry engine (GLLifetime, lot B). Pure: no DOM, no unseeded randomness.
+/* SenSpaceLab v7 — orbital lifetime and re-entry engine (GLLifetime, lot B). Pure: no DOM, no unseeded randomness.
  * Classic <script> (window.GLLifetime) and CommonJS (tests/unit/lifetime.test.js).
  *
  * Model: the decay formulas of the Australian Space Weather Services (IPS Radio and Space Services, "Satellite Orbital

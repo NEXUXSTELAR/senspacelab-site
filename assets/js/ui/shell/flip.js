@@ -1,4 +1,4 @@
-/* GaindéLab — FLIP transitions (GLFlip). docs/v7/contrats.md §5.
+/* SenSpaceLab — FLIP transitions (GLFlip). docs/v7/contrats.md §5.
  * Only transform and opacity animate; reduced motion turns the move into a 120 ms fade.
  *
  *   GLFlip.flip(elements, () => { …change the DOM… }, { duration: 320 })   // cards that reorder, a card that opens

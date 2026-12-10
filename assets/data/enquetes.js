@@ -1,10 +1,10 @@
-/* GaindéLab — La Carte: the 14 regions and the V1 enquêtes (investigations where the student measures).
+/* SenSpaceLab — La Carte: the 14 regions and the V1 enquêtes (investigations where the student measures).
  * Images: the GL_EO snapshots (data/eo/manifest.js, NASA GIBS, 1200 x 833 px over [-18.2, 12, -11, 17]).
  * Pixel values the pages cannot read over file:// come from data/enquetes-pixels.js (tools/carte-extract.js).
  * Facts: docs/06_impact_sources.md and docs/02_observation_terre.md (pages actually opened). Every number shown
  * by the pages is either written here with its source, or computed by js/core/geomesure.js.
  * view: [west, south, east, north] shown on screen. outil: 'regle' (two points -> km), 'contour' (polygon ->
- * km² and water pixels), 'lecteur' (tap -> NDVI value). ref: GaindéLab's own reference measure, shown after. */
+ * km² and water pixels), 'lecteur' (tap -> NDVI value). ref: SenSpaceLab's own reference measure, shown after. */
 window.GL_ENQUETES = (function () {
   // regional capitals (the 14 regions of Senegal); points only, we do not draw region boundaries
   const regions = [
@@ -25,7 +25,7 @@ window.GL_ENQUETES = (function () {
   ];
 
   // Impact cases (data/impact.js) -> regions, and their status: 'reel' (done, with a source) or 'annonce'
-  // (announced, not done yet). Every case also carries an idea imagined by GaindéLab ('imagine').
+  // (announced, not done yet). Every case also carries an idea imagined by SenSpaceLab ('imagine').
   const impact = {
     'erosion-saint-louis': { regions: ['saint-louis'], statut: 'reel' },
     'upwelling-peche': { regions: ['thies'], statut: 'reel' },
@@ -62,8 +62,8 @@ window.GL_ENQUETES = (function () {
         'Lis la distance sur la cote. Recommence sur les images de septembre et de novembre : l\'embouchure bouge-t-elle ?',
         'Bonus : mesure la longueur du panache, de l\'embouchure jusqu\'à l\'eau boueuse la plus lointaine.',
       ],
-      // GaindéLab reference: two points placed by hand on the 17 Oct. 2025 image (same place in Sept. and Nov.)
-      ref: { a: [16.026, -16.504], b: [15.9, -16.525], incertitude: 1.2, texte: 'Notre mesure de référence : deux points placés à la main par GaindéLab sur l\'image du 17 octobre 2025. À cette résolution, on peut se tromper de deux pixels, soit environ 1,2&nbsp;km.' },
+      // SenSpaceLab reference: two points placed by hand on the 17 Oct. 2025 image (same place in Sept. and Nov.)
+      ref: { a: [16.026, -16.504], b: [15.9, -16.525], incertitude: 1.2, texte: 'Notre mesure de référence : deux points placés à la main par SenSpaceLab sur l\'image du 17 octobre 2025. À cette résolution, on peut se tromper de deux pixels, soit environ 1,2&nbsp;km.' },
       etages: [['obs', 'Les satellites qui observent', 'pour comprendre la taille d\'un pixel et pourquoi la brèche est trop petite ici']],
       qui: 'Le Centre de suivi écologique (CSE) coordonne depuis 2018 l\'Observatoire régional du littoral ouest-africain et travaille avec Digital Earth Africa, qui mesure le recul des côtes avec Landsat (30&nbsp;m) et Sentinel-2 (10&nbsp;m).',
       quiSrc: [['Digital Earth Africa, 2026', 'https://digitalearthafrica.org/ar/?p=5416']],

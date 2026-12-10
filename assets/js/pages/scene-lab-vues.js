@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene-lab-vues.js : test bench of the four Atelier views (agent F2). Internal page, not linked.
+/* SenSpaceLab v7 — scene-lab-vues.js : test bench of the four Atelier views (agent F2). Internal page, not linked.
  * Address: scene-lab-vues.html?vue=plan|3d|carte|liaison&t=gaindesat-1a|fleuve|ndox|langue&size=1U|3U|6U&wings=0|1
  *          &cadrage=satellite|orbite (3D) &explode=1 &h=500 &sim=1 &coque=1
  * The views receive a ctx that follows docs/v7/contrats-vague2.md « Atelier » to the letter. When the F1 shell exists
@@ -14,7 +14,7 @@
   const getP = (o, p) => p.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o);
   function setP(o, p, v) { const ks = p.split('.'); let a = o; ks.slice(0, -1).forEach(k => { if (a[k] == null || typeof a[k] !== 'object') a[k] = {}; a = a[k]; }); a[ks[ks.length - 1]] = v; }
 
-  /** A gaindelab.mission/2 file (R5 §4 shape) built from a GLMission preset. */
+  /** A senspacelab.mission/2 file (R5 §4 shape) built from a GLMission preset. */
   function makeDoc(tpl) {
     const M = window.GLMission, p = M.fromPreset(tpl) || M.defaults();
     const kind = tpl === 'gaindesat-1a' ? 'reconstruction' : 'imagined';
@@ -27,7 +27,7 @@
       launch: { vehicle: '', dateISO: '2027-03-21T00:00:00Z' }, ops: { monthsWanted: p.monthsWanted, latencyH: p.latencyH || 0 },
     };
     return {
-      schema: 'gaindelab.mission/2', id: 'banc-' + tpl, name: p.name, kind, label: kind === 'reconstruction' ? 'Reconstitution à partir d’informations publiques' : 'Projet imaginé',
+      schema: 'senspacelab.mission/2', id: 'banc-' + tpl, name: p.name, kind, label: kind === 'reconstruction' ? 'Reconstitution à partir d’informations publiques' : 'Projet imaginé',
       created: '2026-12-04', updated: '2026-12-04', need: { text: p.goal || '' }, requirements: [],
       variants: { A, B: clone(A) }, active: 'A', sim: { seed: 42, days: 3 }, notes: [], decisions: [], provenance: {},
     };

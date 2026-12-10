@@ -1,10 +1,10 @@
-/* GaindéLab v7 — an enquête of Observer: enquete.html?id=<id> (data/enquetes.js). Restyled in the v7 shell (lot I).
+/* SenSpaceLab v7 — an enquête of Observer: enquete.html?id=<id> (data/enquetes.js). Restyled in the v7 shell (lot I).
  * The student measures on a real dated snapshot (GL_EO, equirectangular 1200 x 833 px):
  *   regle    two points -> great-circle distance (km), drawn as a dimension line ("cote");
  *   contour  polygon -> area (km²) and water pixels inside it on each date (mask from data/enquetes-pixels.js);
  *   lecteur  tap -> NDVI value (grid from data/enquetes-pixels.js).
  * All maths: js/core/geomesure.js (tested). The reference values stay hidden until the student has measured.
- * Measures are kept in localStorage 'gaindelab.carte' = { v: 1, enquetes: { <id>: { mesures: [], resume, vu } } }. */
+ * Measures are kept in localStorage 'senspacelab.carte' = { v: 1, enquetes: { <id>: { mesures: [], resume, vu } } }. */
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -47,7 +47,7 @@
   const stampReel = '<span class="status" data-status="real">Réel</span>';
 
   // ---------- storage
-  const KEY = 'gaindelab.carte';
+  const KEY = 'senspacelab.carte';
   function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } }
   const all = load(); all.v = 1; all.enquetes = all.enquetes || {};
   const mine = all.enquetes[q.id] = all.enquetes[q.id] || { mesures: [] };
@@ -64,7 +64,7 @@
   function measureU() { const r = svg.getBoundingClientRect(); if (r.width) U = Math.max(VB.w / r.width, VB.h / r.height); }
 
   // ---------- page text
-  document.title = `${q.titre} : enquête ${q.n} d’Observer · GaindéLab`;
+  document.title = `${q.titre} : enquête ${q.n} d’Observer · SenSpaceLab`;
   $('[data-eq-title]', app).textContent = q.titre;
   $('[data-eq-where]', app).innerHTML = `Enquête ${q.n} · ${esc(q.lieu)} ${stampReel}`;
   const cr = $('[data-eq-credit]', app); cr.textContent = 'Images : NASA GIBS'; cr.title = E.credit_fr;

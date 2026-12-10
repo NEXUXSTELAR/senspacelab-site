@@ -1,4 +1,4 @@
-/* GaindéLab — pure physics engine shared by every simulation.
+/* SenSpaceLab — pure physics engine shared by every simulation.
  * No DOM, no globals except the export. Works as a classic <script> (file:// friendly, offline)
  * and as a CommonJS module for the Node unit tests (tests/unit/physics.test.js).
  *

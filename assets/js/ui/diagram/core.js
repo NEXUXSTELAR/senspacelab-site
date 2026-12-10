@@ -1,4 +1,4 @@
-/* GaindéLab v7 — interactive course diagrams (GLDiagram). Lot H, docs/v7/R6_cours_enrichis.md §4.3.
+/* SenSpaceLab v7 — interactive course diagrams (GLDiagram). Lot H, docs/v7/R6_cours_enrichis.md §4.3.
  * A diagram is an exact line drawing (SVG) with ONE visible control (a range input or buttons) that the hand
  * can also drive by dragging the object itself. It reads a pure engine (js/core/*.js) and computes nothing on
  * its own: every number it prints comes from an engine call and carries the mark C (GLMarks).
@@ -167,6 +167,53 @@
     };
   }
 
+  /* ------------------------------------------------------------ labels stay readable on a phone (pass v8)
+   * Labels keep ~11 px on screen, so they grow (in drawing units) when the drawing shrinks. A label pushed past the
+   * edge of the drawing slides back inside; a line wider than the whole drawing (a caption) leaves the SVG and is
+   * written under it as HTML (.dg-svgnote), in the same words. Runs after each resize and each change of state. */
+  function keepInside(s) {
+    const sr = s.getBoundingClientRect();
+    if (!sr.width || !sr.height || s.style.display === 'none') return;
+    const texts = [...s.querySelectorAll('text')];
+    texts.forEach(t => { t.style.translate = ''; if (t.dataset.dgOut) { t.style.display = ''; delete t.dataset.dgOut; } if (t.dataset.dgHide) { t.style.visibility = ''; delete t.dataset.dgHide; } });
+    const out = [];
+    texts.forEach(t => {
+      const r = t.getBoundingClientRect(); if (!r.width || !t.textContent.trim()) return;
+      const m = t.getScreenCTM(); if (!m || Math.abs(m.b) > 1e-6 || Math.abs(m.c) > 1e-6) return;   // rotated labels are left alone
+      if (r.width > sr.width - 4) { out.push(t); return; }
+      let dx = 0, dy = 0;
+      if (r.left < sr.left + 2) dx = sr.left + 2 - r.left; else if (r.right > sr.right - 2) dx = sr.right - 2 - r.right;
+      if (r.top < sr.top) dy = sr.top - r.top; else if (r.bottom > sr.bottom) dy = sr.bottom - r.bottom;
+      if (dx || dy) t.style.translate = `${(dx / m.a).toFixed(2)}px ${(dy / m.d).toFixed(2)}px`;
+    });
+    out.forEach(t => { t.dataset.dgOut = '1'; t.style.display = 'none'; });
+    declutter(texts.filter(t => !t.dataset.dgOut));
+    let note = s.nextElementSibling && s.nextElementSibling.classList.contains('dg-svgnote') ? s.nextElementSibling : null;
+    const text = out.map(t => t.textContent.trim()).join(' ');
+    if (!text) { if (note) note.remove(); return; }
+    if (!note) { note = h('p', { class: 'dg-svgnote caption' }); s.after(note); }
+    if (note.textContent !== text) note.textContent = text;
+  }
+
+  /* Two labels that cover each other: the secondary one is hidden (a tick, a town name), never the label of the object
+   * the hand moves, a verdict, a zone or a byte. Where nothing overlaps (the usual case on a computer), nothing is hidden. */
+  const KEEP = '.dg-obj text, .dg-label, .dg-verdict-text, .dg-zone-label, .dg-byte-t, .dg-bit-t';
+  function declutter(texts) {
+    const boxes = texts.map(t => ({ t, r: t.getBoundingClientRect(), keep: t.matches(KEEP) })).filter(b => b.r.width && b.t.textContent.trim() && getComputedStyle(b.t).visibility !== 'hidden');
+    for (let i = 0; i < boxes.length; i++) {
+      const a = boxes[i]; if (a.hidden) continue;
+      for (let j = i + 1; j < boxes.length; j++) {
+        const b = boxes[j]; if (b.hidden) continue;
+        const ox = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), oy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+        if (ox <= 3 || oy <= 0.35 * Math.min(a.r.height, b.r.height)) continue;
+        const lose = a.keep && !b.keep ? b : (!a.keep && b.keep ? a : (a.keep && b.keep ? null : b));
+        if (!lose) continue;
+        lose.hidden = true; lose.t.dataset.dgHide = '1'; lose.t.style.visibility = 'hidden';
+        if (lose === a) break;
+      }
+    }
+  }
+
   /* ------------------------------------------------------------ registry */
   function register(name, factory) { registry[name] = factory; }
   function names() { return Object.keys(registry); }
@@ -183,11 +230,11 @@
       svgBox(w, hgt, label) {
         const s = h('svg', { viewBox: `0 0 ${w} ${hgt}`, class: 'dg-svg', role: 'img', 'aria-label': label, preserveAspectRatio: 'xMidYMid meet' }, figure);
         /* the drawing is scaled to its box: labels get a minimum size in user units so that they stay ~11 px on screen */
-        const upd = () => { const r = s.getBoundingClientRect(); if (!r.width || !r.height) return; const k = Math.min(r.width / w, r.height / hgt); s.style.setProperty('--dg-min', (11.5 / k).toFixed(2) + 'px'); s.dispatchEvent(new CustomEvent('dg:scale')); };
+        const upd = () => { const r = s.getBoundingClientRect(); if (!r.width || !r.height) return; const k = Math.min(r.width / w, r.height / hgt); s.style.setProperty('--dg-min', (11.5 / k).toFixed(2) + 'px'); s.dispatchEvent(new CustomEvent('dg:scale')); keepInside(s); };
         if (root.ResizeObserver) { const ro = new ResizeObserver(upd); ro.observe(s); observers.push(ro); } else upd();
         ctx.svg = s; return s;
       },
-      emit(state) { listeners.forEach(fn => { try { fn(state); } catch (e) { setTimeout(() => { throw e; }); } }); if (opts.onChange) opts.onChange(state); },
+      emit(state) { listeners.forEach(fn => { try { fn(state); } catch (e) { setTimeout(() => { throw e; }); } }); if (opts.onChange) opts.onChange(state); if (ctx.svg) keepInside(ctx.svg); },
       readoutHtml(html) { if (ctx.readout) ctx.readout.innerHTML = html; },
       state: () => ({}),
     };

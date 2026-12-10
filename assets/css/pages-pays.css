@@ -171,3 +171,16 @@
 @media print { .src-nav, .toc { display: none; } .src-layout { grid-template-columns: 1fr; } }
 .t-body sup { line-height: 0; }
 .split > * { min-width: 0; }
+
+/* ---------------------------------------------------------------- v8 phone pass (editorial, metiers.html)
+ * The section list of the pager slides sideways on a phone: thumb-sized entries, and the next entry stays half
+ * visible so the slide is seen. Source links that stand on their own line are thumb-sized too. */
+@media (max-width: 767px), (pointer: coarse) {
+  /* .pg-list a: 44 px now comes from base.css (integration v8) */
+  .job-table .src, .schools .src, .t-body .src, .decree .src { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; }
+  .srcs a { display: inline-block; padding-block: 10px; }
+}
+@media (max-width: 1023px) {
+  .pg-list { scroll-padding-inline: 12px; scroll-snap-type: x proximity; }
+  .pg-list a { scroll-snap-align: start; }
+}

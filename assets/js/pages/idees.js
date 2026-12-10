@@ -1,7 +1,7 @@
-/* GaindéLab v7 — idees.html : Tableau d'idées (lot F, agent F4). Plan docs/11_refonte_v7.md §5.2 and §3.4.
+/* SenSpaceLab v7 — idees.html : Tableau d'idées (lot F, agent F4). Plan docs/11_refonte_v7.md §5.2 and §3.4.
  * Cards on a canvas, votes 1-2-3 read by physical key (e.code through GLKeys: AZERTY « & » votes 1), meeting mode for a
- * projector (?projector=1 or P), sharing by .gaindelab.json file (export / import that merges cards and votes), no real
- * time (said in the interface). Stored on the device only: localStorage key gaindelab.atelier.ideas.v1.
+ * projector (?projector=1 or P), sharing by .senspacelab.json file (export / import that merges cards and votes), no real
+ * time (said in the interface). Stored on the device only: localStorage key senspacelab.atelier.ideas.v1.
  * Classic script, no fetch, works over file://.
  */
 (function () {
@@ -9,8 +9,9 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const app = $('.id-app'); if (!app) return;
-  const KEY = 'gaindelab.atelier.ideas.v1';
-  const SCHEMA = 'gaindelab.ideas/1';
+  const KEY = 'senspacelab.atelier.ideas.v1';
+  const SCHEMA = 'senspacelab.ideas/1';
+  const LEGACY_SCHEMA = 'gaindelab.ideas/1';   // legacy name: boards saved before 7/12/2026 still import
   const CATS = { besoin: 'Besoin', idee: 'Idée', question: 'Question', risque: 'Risque' };
   const CARD_W = 232, BOARD_W = 2400, BOARD_H = 1600, GRID = 8;
   const board = $('[data-board]'), sizer = $('[data-sizer]'), canvas = $('[data-canvas]');
@@ -226,13 +227,13 @@
     if (meeting && !(e.target.matches && e.target.matches('textarea, input, select'))) { e.preventDefault(); setMeeting(false); }
   });
 
-  /* ------------------------------------------------------------------ file sharing (.gaindelab.json) */
+  /* ------------------------------------------------------------------ file sharing (.senspacelab.json) */
   function exportFile() {
     const data = { schema: SCHEMA, exported: new Date().toISOString(), board: state };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `idees-${new Date().toISOString().slice(0, 10)}.gaindelab.json`;
+    a.download = `idees-${new Date().toISOString().slice(0, 10)}.senspacelab.json`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     if (window.GLToast) GLToast.show({ title: 'Fichier enregistré', body: a.download + ' : envoie-le, l’autre l’importe sur son appareil.', state: 'success' });
@@ -249,8 +250,8 @@
   function importText(text, name) {
     let data;
     try { data = JSON.parse(text); } catch (e) { data = null; }
-    if (!data || data.schema !== SCHEMA || !data.board) {
-      if (window.GLToast) GLToast.show({ title: 'Fichier non reconnu', body: `${name || 'Ce fichier'} n’est pas un tableau d’idées GaindéLab (.gaindelab.json).`, state: 'error' });
+    if (!data || (data.schema !== SCHEMA && data.schema !== LEGACY_SCHEMA) || !data.board) {
+      if (window.GLToast) GLToast.show({ title: 'Fichier non reconnu', body: `${name || 'Ce fichier'} n’est pas un tableau d’idées SenSpaceLab (.senspacelab.json).`, state: 'error' });
       return null;
     }
     const inc = normalize(data.board);

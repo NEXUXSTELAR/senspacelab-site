@@ -10,8 +10,8 @@
   const SURF = {
     feuille: { label: 'Mil en bonne santé', red: 0.08, nir: 0.50, mark: 'S', src: 'ndvi-nasa' },
     seche: { label: 'Mil qui manque d’eau', red: 0.30, nir: 0.40, mark: 'S', src: 'ndvi-nasa' },
-    sol: { label: 'Sol nu', red: 0.25, nir: 0.30, mark: 'H', note: 'valeur typique d’un sol sableux sec, hypothèse de GaindéLab' },
-    eau: { label: 'Eau du fleuve', red: 0.05, nir: 0.02, mark: 'H', note: 'valeur typique d’une eau claire, hypothèse de GaindéLab' },
+    sol: { label: 'Sol nu', red: 0.25, nir: 0.30, mark: 'H', note: 'valeur typique d’un sol sableux sec, hypothèse de SenSpaceLab' },
+    eau: { label: 'Eau du fleuve', red: 0.05, nir: 0.02, mark: 'H', note: 'valeur typique d’une eau claire, hypothèse de SenSpaceLab' },
   };
   const BANDS = [['rouge', 'Rouge (visible)'], ['pir', 'Proche infrarouge'], ['ndvi', 'NDVI']];
   D.register('bandMixer', (ctx, p) => {
@@ -24,13 +24,13 @@
       feuille: { x: 30, y: 40, w: 230, h: 150 }, seche: { x: 270, y: 40, w: 160, h: 150 },
       sol: { x: 30, y: 200, w: 400, h: 70 }, eau: { x: 30, y: 280, w: 400, h: 70 },
     };
-    const rects = {};
+    const rects = {}, tags = [];
     Object.keys(zones).forEach(id => {
       const z = zones[id];
       const r = D.h('rect', { x: z.x, y: z.y, width: z.w, height: z.h, class: 'dg-zone', tabindex: -1, 'data-zone': id }, svg);
       r.addEventListener('click', () => { surface = id; pickS.set(id); draw(); });
-      D.h('rect', { x: z.x + 6, y: z.y + 6, width: 8 + SURF[id].label.length * 6.6, height: 20, rx: 3, class: 'dg-zone-tag' }, svg);
-      D.h('text', { x: z.x + 10, y: z.y + 20, class: 'dg-zone-label' }, svg, SURF[id].label);
+      tags.push(D.h('rect', { x: z.x + 6, y: z.y + 6, width: 8 + SURF[id].label.length * 6.6, height: 20, rx: 3, class: 'dg-zone-tag' }, svg));
+      tags.push(D.h('text', { x: z.x + 10, y: z.y + 20, class: 'dg-zone-label' }, svg, SURF[id].label));
       rects[id] = r;
     });
     // right: bars of the selected surface
@@ -38,6 +38,17 @@
     const pickB = D.choice(ctx.controls, 'Bande vue par le capteur', BANDS, bande, v => { bande = v; draw(); });
     const pickS = D.choice(ctx.controls, 'Surface', Object.keys(SURF).map(k => [k, SURF[k].label]), surface, v => { surface = v; draw(); });
     void pickB;
+    /* narrow drawing (a phone): only the field is drawn, big enough to touch; the zone names are the « Surface » buttons
+     * and the bars are the readout under the drawing, so they leave the SVG instead of covering each other (pass v8) */
+    let narrow = false;
+    const layout = () => {
+      const w = svg.getBoundingClientRect().width; if (!w) return;
+      const n = w < 520; if (n === narrow) return;
+      narrow = n; svg.setAttribute('viewBox', n ? '20 30 420 330' : `0 0 ${W} ${H}`);
+      bars.style.display = n ? 'none' : ''; tags.forEach(t => { t.style.display = n ? 'none' : ''; });
+      draw();
+    };
+    svg.addEventListener('dg:scale', layout);
     const grey = v => { const c = Math.round(255 * Math.min(1, Math.max(0, v / 0.6))); return `rgb(${c},${c},${c})`; };
     const ndviFill = n => { const t = (n + 1) / 2; const c = Math.round(255 * (1 - t)); return `rgb(${c},${c},${c})`; };   // dark = high NDVI, still monochrome
     function state() { const s = SURF[surface]; return { bande, surface, red: s.red, nir: s.nir, ndvi: P.ndvi(s.nir, s.red) }; }
@@ -63,7 +74,7 @@
       D.h('text', { x: 0, y: 316, class: 'dg-caption' }, bars, bande === 'ndvi' ? 'plus le NDVI est élevé.' : 'plus elle renvoie cette lumière.');
       const ext = s.mark === 'S' ? { mark: 'S', src: s.src } : { mark: 'H', note: s.note };
       const valS = (x, l) => window.GLMarks ? window.GLMarks.html(D.fmt(100 * x, 0) + ' %', ext) : D.fmt(100 * x, 0) + ' %';
-      ctx.readoutHtml(`<span>${s.label} : rouge ${valS(s.red)}, proche infrarouge ${valS(s.nir)}</span><span>NDVI : ${D.val(st.ndvi, 2, '', 'GLPhysics.ndvi', [s.nir, s.red])}</span>`);
+      ctx.readoutHtml(`<span>${s.label} : rouge ${valS(s.red)}, proche infrarouge ${valS(s.nir)}</span><span>NDVI : ${D.val(st.ndvi, 2, '', 'GLPhysics.ndvi', [s.nir, s.red])}</span>` + (narrow ? `<span>${bande === 'ndvi' ? 'Plus la zone est sombre, plus le NDVI est élevé.' : 'Plus la zone est claire, plus elle renvoie cette lumière.'}</span>` : ''));
       ctx.emit(st);
     }
     draw();

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the Salle des missions (missions.html), lot E, agent E1. Plan §5.1 ; design tokens only (§2).
+/* SenSpaceLab v7 — the Salle des missions (missions.html), lot E, agent E1. Plan §5.1 ; design tokens only (§2).
  * Shell layout (.gl-app, rail, canvas, inspector, status bar) comes from shell.css ; this file styles what is inside.
  * No page scroll: each panel scrolls on its own. Night surfaces only inside the globe. */
 
@@ -215,6 +215,8 @@
 @media (max-width: 600px) {
   .gl-toolbar .mx-views > button { min-width: 0; padding: 0 8px; }
   .mx-selbar, .gl-toolbar [data-copy-link] { display: none; }
+  /* pass v8: once the buttons are 44 px, the toolbar « Comparer » no longer fits; the table bar and the sheet have theirs */
+  .mx-app > .gl-toolbar > [data-compare] { display: none; }
   .mx-app .gl-crumb { display: none; }
 }
 
@@ -266,5 +268,37 @@ html[data-motion="reduced"] .mx-app > .gl-rail, html[data-motion="reduced"] .mx-
   .mx-insp-lesson { font-size: 15px; line-height: 22px; }
 }
 
+/* ---------------------------------------------------------------- touch screens (pass v8, docs/journal_v8-missions.md)
+ * A finger needs 44 × 44 px (--tap). Only the hit zone grows where the look must stay (dots of the registry, steps). */
+.mx-tb-hit { display: inline-grid; place-items: center; cursor: pointer; }
+@media (pointer: coarse) {
+  .mx-sectors button { min-height: var(--tap); padding: 0 12px; }
+  .mx-card-t a { min-height: var(--tap); align-items: center; }
+  .mx-table td, .mx-table tbody th { padding-block: 0; height: var(--tap); vertical-align: middle; }
+  .mx-table .mx-tb-sel { padding: 0; }
+  .mx-tb-hit { width: var(--tap); height: var(--tap); }
+  .mx-tb-hit input { width: 20px; height: 20px; margin: 0; }
+  .mx-tb-open { min-height: var(--tap); }
+  .mx-table thead th button { min-height: var(--tap); }
+  .mx-reg-bar .gl-seg > button { min-width: var(--tap); justify-content: center; }
+  .mx-reg-name button { min-height: var(--tap); }
+  .mx-reg-lane { min-height: 56px; }
+  .mx-reg-ev::after { content: ""; position: absolute; inset: -16px -10px; }
+  .mx-gl-np button { min-height: var(--tap); }
+}
+
 /* an open sheet has its own « Comparer » in its header: the toolbar one steps aside (no double button) */
 .mx-app[data-mode="sheet"] > .gl-toolbar > [data-compare] { display: none; }
+/* integration v8 (docs/demandes/v8-shell.md n° 5): no text under 12 px on a phone or a touch screen */
+@media (max-width: 767px), (pointer: coarse) {
+  .mx-count, .mx-card-foot { font-size: 12px; }
+  .mx-ri-s { font-size: 12px; line-height: 16px; }
+}
+/* integration v8 (docs/demandes/v8-missions.md n° 1, v8-shell.md n° 6): on a phone the status bar keeps the replay clock and its
+   buttons (44 px at the touch, shell.css) and drops the long words and the count, so nothing is cut at 360 px */
+@media (max-width: 767px) {
+  .mx-app .mx-sb-long, .mx-app .mx-sb-end { display: none; }
+  .mx-app .gl-statusbar { padding: 0 4px 0 8px; gap: 8px; }
+  .mx-sb { gap: 4px; }
+  .mx-sb .gl-sb-btn { padding: 0 6px; }
+}

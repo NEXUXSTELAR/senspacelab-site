@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/core.js : GLScene, the shared 3D scene engine (lot A, agent A1).
+/* SenSpaceLab v7 — scene3d/core.js : GLScene, the shared 3D scene engine (lot A, agent A1).
  * Contract: docs/v7/contrats.md §8.1 (frozen). Plan: docs/11_refonte_v7.md §9.1, §9.3. three.js r158 UMD (vendor).
  *
  *   GLScene.supported()                                   -> boolean (one real getContext, kept for the renderer)
@@ -91,6 +91,8 @@
   const env = () => ({
     dpr: window.devicePixelRatio || 1, mobile: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || ''),
     memory: navigator.deviceMemory || 0, cores: navigator.hardwareConcurrency || 0,
+    // v8: a phone (mobile browser, or a touch screen whose short side is a phone's): lighter start, 1k Earth texture
+    phone: /Mobi|Android|iPhone/i.test(navigator.userAgent || '') || !!(window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 600),
   });
   function supported() {
     if (probe) return !!probe.gl;
@@ -339,7 +341,7 @@
       statusColor: s => colors[s] || colors.imagined, statusDash: s => (STATUS[s] || STATUS.imagined)[2], statusAlpha: s => (STATUS[s] || STATUS.imagined)[3],
       line: o => makeLine(ctx, o), markers: o => makeMarkers(ctx, o), disposeTree,
       blankTexture() { const t = new THREE.DataTexture(new Uint8Array([2, 4, 10, 255]), 1, 1); t.needsUpdate = true; textures.add(t); return t; },
-      autoDayKey() { const T = window.GL_TEX || {}; if (T.earthDay) return 'earthDay'; return view.w * view.q.settings.pr > 900 && view.q.settings.level < 3 ? 'earthDay' : 'day1k'; },
+      autoDayKey() { const T = window.GL_TEX || {}; if (T.earthDay) return 'earthDay'; return view.w * view.q.settings.pr > 900 && view.q.settings.level < 3 && !env().phone ? 'earthDay' : 'day1k'; },
       texture(key) {
         if (texCache[key]) return texCache[key];
         texCache[key] = needTex(key).then(uri => {

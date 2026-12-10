@@ -1,4 +1,4 @@
-/* GaindéLab v7 — time simulation of a mission, "Vol" and "Vie" scales (GLMissionSim, lot B). Pure: no DOM, no unseeded randomness.
+/* SenSpaceLab v7 — time simulation of a mission, "Vol" and "Vie" scales (GLMissionSim, lot B). Pure: no DOM, no unseeded randomness.
  * Classic <script> (window.GLMissionSim; needs GLPhysics, GLMission, GLOrbitGeo, GLLifetime; uses GLPower and GLLink
  * when they are loaded) and CommonJS (tests/unit/missionsim.test.js).
  *

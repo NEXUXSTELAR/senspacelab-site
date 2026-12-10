@@ -1,4 +1,4 @@
-/* GaindéLab — pure engine for the "Soleil et batterie" simulation (power budget along an orbit).
+/* SenSpaceLab — pure engine for the "Soleil et batterie" simulation (power budget along an orbit).
  * Builds on GLPhysics (period, eclipseFraction, energyBalance). No DOM.
  * UMD: window.GLEnergie in the browser, module.exports in Node. Tests: tests/unit/energie.test.js
  *

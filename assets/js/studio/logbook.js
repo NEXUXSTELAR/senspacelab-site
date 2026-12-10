@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Journal de bord of the Atelier (lot F3). docs/11_refonte_v7.md §5.2, docs/v7/C2_concept.md §8.2.
+/* SenSpaceLab v7 — Journal de bord of the Atelier (lot F3). docs/11_refonte_v7.md §5.2, docs/v7/C2_concept.md §8.2.
  * Pure part (window.GLLogbook + module.exports): turns GLMissionSim events into French sentences written by hand
  * (data/logbook-fr.js), with repeated events of one day grouped (« 6 contacts dans la journée, 14,2 min au total »).
  * Deterministic: the same events give the same text (same mission + same seed = same logbook).

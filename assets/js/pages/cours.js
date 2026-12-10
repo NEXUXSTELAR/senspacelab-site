@@ -1,8 +1,8 @@
-/* GaindéLab v7 — cours.html: the map of the lessons (levels × tracks), the sky by floors, and the printable v6
+/* SenSpaceLab v7 — cours.html: the map of the lessons (levels × tracks), the sky by floors, and the printable v6
  * sheets kept in <template id="cours-fiches">. Lot H, agent H1. Plan §5.4 and §8, R6 §8 and §10.
  * Views: ?vue=carte (default) | ciel | fiches. Reserved v6 anchors (contrats §11): cours.html#kepler opens the lesson
  * C2 when it exists (lecon.html?l=kepler-geo), otherwise the printable sheet #kepler.
- * Progress is read from localStorage 'gaindelab.cours.v1' (written by js/ui/lesson.js) and from GLCarnet. */
+ * Progress is read from localStorage 'senspacelab.cours.v1' (written by js/ui/lesson.js) and from GLCarnet. */
 (function () {
   'use strict';
   const C = window.GL_COURS, L = window.GLLesson;
@@ -26,7 +26,7 @@
   const written = new Map(C.cours.map(l => [l.code, l]));
   const all = (C.catalogue || []).map(c => Object.assign({}, c, written.get(c.code) ? { lesson: written.get(c.code) } : {}));
   for (const l of C.cours) if (!all.some(c => c.code === l.code)) all.push({ code: l.code, titre: l.titre, palier: l.palier, filiere: l.filiere, dureeMin: l.dureeMin, etage: l.etage, lesson: l });
-  const store = () => { try { return (JSON.parse(localStorage.getItem('gaindelab.cours.v1')) || {}).lecons || {}; } catch (e) { return {}; } };
+  const store = () => { try { return (JSON.parse(localStorage.getItem('senspacelab.cours.v1')) || {}).lecons || {}; } catch (e) { return {}; } };
   function stateOf(c) {
     if (!c.lesson) return 'soon';
     const s = store()[c.lesson.id];
@@ -142,7 +142,8 @@
   app.addEventListener('pointerover', e => { const c = e.target.closest('.cs-card'); if (c && window.matchMedia && matchMedia('(hover: hover)').matches) showDetail(c.dataset.code); });
   function defaultDetail() {
     const parcours = [['Collégien', ['A1', 'A2', 'A5', 'A6', 'A7', 'A8', 'A4', 'A3', 'A9']], ['Lycéen', ['A1', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7']], ['Révision Bac STIDD', ['B1', 'B2', 'C1', 'C4']], ['Juste curieux', ['A1', 'A5', 'B7', 'A9']]];
-    detail.innerHTML = '<section class="gl-insp-section"><h2 class="cs-insp-title">Par où commencer ?</h2><p>Passe sur une leçon pour voir ce qu’elle contient, ou suis un parcours.</p></section>'
+    const hover = window.matchMedia && matchMedia('(hover: hover)').matches;   // a touch screen has no hover: say what a tap does
+    detail.innerHTML = '<section class="gl-insp-section"><h2 class="cs-insp-title">Par où commencer ?</h2><p>' + (hover ? 'Passe sur une leçon pour voir ce qu’elle contient, ou suis un parcours.' : 'Touche une leçon pour l’ouvrir, ou suis un parcours.') + '</p></section>'
       + parcours.map(([n, codes]) => `<section class="gl-insp-section"><h3>${esc(n)}</h3><p class="cs-path">${codes.map(k => { const c = all.find(x => x.code === k); return c && c.lesson ? `<a href="${esc(url('lecon.html?l=' + c.lesson.id))}" title="${esc(c.titre)}">${esc(k)}</a>` : `<span title="en préparation">${esc(k)}</span>`; }).join(' · ')}</p></section>`).join('')
       + `<section class="gl-insp-section"><h3>États d’une leçon</h3><ul class="cs-legend">${['new', 'started', 'done', 'mastered', 'soon'].map(s => `<li><span class="cs-dot" data-state="${s}" aria-hidden="true"></span>${STATE_LABEL[s]}</li>`).join('')}</ul></section>`;
   }
@@ -168,6 +169,7 @@
     if (window.GLShell) GLShell.status('main', `${ready.length} leçons disponibles sur ${all.length} prévues`);
   }
   defaultDetail();
+  if (L && L.phoneSheet) L.phoneSheet(app);   // phone: the sheet stays closed until « i »
   setView(view, false);
   if (view === 'fiches' && hash) { const t = document.getElementById(hash); if (t) setTimeout(() => t.scrollIntoView(), 0); }
   /* cours.html?vue=ciel#leo (défis, old colonne.html links): show the floor and mark it */

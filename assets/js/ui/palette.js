@@ -1,4 +1,4 @@
-/* GaindéLab — the palette (Ctrl K, "/", or the "Chercher" button). Plan §3.3, contrats §4.
+/* SenSpaceLab — the palette (Ctrl K, "/", or the "Chercher" button). Plan §3.3, contrats §4.
  * Fed by GLCommands (static commands registered by every page and lot) and by providers (dynamic results).
  * Groups, in order: Calcul · Récents · Aller à · Missions · Leçons · Simulations et outils · Observer · Données · Actions.
  * The Calcul group only calls tested engines (physics.js, mission.js; loaded on demand) and states the domain of validity.
@@ -13,8 +13,8 @@
   const fmt = (x, d) => new Intl.NumberFormat('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  /* ------------------------------------------------------------ v6 level filter (labo.js reads it), stored in 'gaindelab.level' */
-  const LKEY = 'gaindelab.level', LEVELS = ['tous', 'college', 'lycee', 'terminale', 'universite'];
+  /* ------------------------------------------------------------ v6 level filter (labo.js reads it), stored in 'senspacelab.level' */
+  const LKEY = 'senspacelab.level', LEVELS = ['tous', 'college', 'lycee', 'terminale', 'universite'];
   let level = 'tous'; try { level = localStorage.getItem(LKEY) || 'tous'; } catch (e) { /* */ }
   if (!LEVELS.includes(level)) level = 'tous';
   html.dataset.level = level;
@@ -67,6 +67,15 @@
     ['Simulations et outils', 'Les échelles', 'Simulation', 'sims/echelles.html', 'terre lune iss distance ballon'],
     ['Simulations et outils', 'Le gnomon : l’ombre de midi', 'Simulation', 'sims/gnomon.html', 'soleil ombre latitude ératosthène'],
     ['Simulations et outils', 'Tous les outils', 'Atelier', 'outils.html', 'outils calcul liste'],
+    ['Simulations et outils', 'TP guidés : tous les TP pas à pas', 'Simulation', 'tp.html', 'tp travaux pratiques tuto guidé étapes mesures tableau courbe'],
+    ['Simulations et outils', 'TP guidé : la période d’un satellite', 'Kepler', 'sims/kepler.html?tp=periode&niv=college', 'tp kepler période altitude t² r³'],
+    ['Simulations et outils', 'TP guidé : la vitesse de satellisation', 'Canon de Newton', 'sims/canon-newton.html?tp=satellisation&niv=college', 'tp canon vitesse orbitale libération'],
+    ['Simulations et outils', 'TP guidé : l’ombre de midi et la latitude', 'Gnomon', 'sims/gnomon.html?tp=ombre&niv=college', 'tp gnomon ombre latitude ératosthène'],
+    ['Simulations et outils', 'TP guidé : le bilan d’énergie du satellite', 'Soleil et batterie', 'sims/energie.html?tp=energie&niv=college', 'tp énergie panneau batterie éclipse'],
+    ['Simulations et outils', 'TP guidé : décibels et distance', 'Signal', 'sims/signal.html?tp=signal&niv=college', 'tp signal décibels distance antenne'],
+    ['Simulations et outils', 'TP guidé : une microseconde, combien de mètres ?', 'GPS', 'sims/gps.html?tp=horloge&niv=college', 'tp gps horloge microseconde vitesse lumière'],
+    ['Leçons', 'Fiches de TP à imprimer (élève et corrigé)', 'Enseignants', 'tp-fiche.html', 'fiche tp imprimer corrigé élève'],
+    ['Leçons', 'Fiche de suivi des TP de la classe', 'Enseignants', 'tp-suivi.html', 'suivi classe élèves notes tp tableau'],
     ['Observer', 'Végétation (NDVI)', 'Observer', 'observer.html?couche=vegetation-ndvi', 'plantes cultures pâturages'],
     ['Observer', 'Crues du fleuve', 'Observer', 'observer.html?couche=eau-crues', 'inondations eau fleuve sénégal'],
     ['Observer', 'Feux de brousse', 'Observer', 'observer.html?couche=feux', 'incendies'],
@@ -126,11 +135,11 @@
     layer = document.createElement('div');
     layer.className = 'gl-layer gl-palette'; layer.hidden = true;
     layer.innerHTML = `<div class="gl-backdrop" data-pal-close></div>
-      <div class="gl-dialog" role="dialog" aria-modal="true" aria-label="Chercher dans GaindéLab">
+      <div class="gl-dialog" role="dialog" aria-modal="true" aria-label="Chercher dans SenSpaceLab">
         <div class="gl-pal-in"><svg width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg>
-          <input type="text" role="combobox" aria-expanded="true" aria-controls="gl-pal-list" aria-autocomplete="list" placeholder="Une leçon, une mission, une simulation, ou « 550 km »" aria-label="Chercher" autocomplete="off" spellcheck="false"><kbd>Échap</kbd></div>
+          <input type="text" role="combobox" aria-expanded="true" aria-controls="gl-pal-list" aria-autocomplete="list" placeholder="Une leçon, une mission, une simulation, ou « 550 km »" aria-label="Chercher" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd class="gl-keyhint">Échap</kbd><button class="gl-pal-x" type="button" data-pal-close aria-label="Fermer la recherche"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
         <ul class="gl-pal-list" id="gl-pal-list" role="listbox" aria-label="Résultats"></ul>
-        <div class="gl-pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> choisir</span><span><kbd>Entrée</kbd> ouvrir</span><span><kbd>Ctrl</kbd> <kbd>E</kbd> envoyer à la mission ouverte</span><span><kbd>?</kbd> raccourcis</span></div>
+        <div class="gl-pal-foot gl-keyhint"><span><kbd>↑</kbd> <kbd>↓</kbd> choisir</span><span><kbd>Entrée</kbd> ouvrir</span><span><kbd>Ctrl</kbd> <kbd>E</kbd> envoyer à la mission ouverte</span><span><kbd>?</kbd> raccourcis</span></div>
       </div>`;
     document.body.appendChild(layer);
     input = layer.querySelector('input'); list = layer.querySelector('.gl-pal-list');

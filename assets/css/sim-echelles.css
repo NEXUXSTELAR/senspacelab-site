@@ -1,4 +1,4 @@
-/* GaindéLab v7 — "Les échelles": a light survey drawing (sheet, grid, dimension lines) instead of the night frame.
+/* SenSpaceLab v7 — "Les échelles": a light survey drawing (sheet, grid, dimension lines) instead of the night frame.
  * The scene keeps the instrument frame of sim.css (.ins-scene) but on the light surface. Tokens only. */
 .ins-scene.ech-stage { background: var(--surface); color: var(--ink); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
 .ech-stage .ins-scene-note { color: var(--ink-3); }
@@ -30,5 +30,6 @@
 
 @media (max-width: 767px) {
   .ech-zrange { width: 84px; }
-  .ech-zoom { right: 8px; bottom: 64px; }
+  .ech-zoom { right: 8px; bottom: 8px; }
+  .ech-zoom .gl-icon-btn { width: var(--tap, 44px); height: var(--tap, 44px); }
 }

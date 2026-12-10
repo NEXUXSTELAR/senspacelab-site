@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene-lab-vol.js: test bench of « Faire voler », chronologie, console, Journal de bord, revue,
+/* SenSpaceLab v7 — scene-lab-vol.js: test bench of « Faire voler », chronologie, console, Journal de bord, revue,
  * variants and sweep (agent F3). Internal page, not linked. Loaded FIRST on the page, before the studio modules.
  * When the Atelier shell of F1 is on the page (window.GLStudio with start), atelier.html is the real test and this bench
  * stays out of the way. Otherwise it poses a registry stand-in (GLStudio.registerPanel / registerAction), builds the
@@ -28,7 +28,7 @@
     if (window.GLStudioTemplates && window.GLStudioModel) { try { doc = window.GLStudioTemplates.build(tpl, env, { now: Date.UTC(2026, 11, 4) }); } catch (e) { doc = null; } }
     if (!doc) {
       const M = window.GLMission, p = M.fromPreset(tpl) || M.defaults();
-      doc = { schema: 'gaindelab.mission/2', id: 'banc-' + tpl, name: p.name, kind: 'imagined', label: 'Projet imaginé', need: { text: p.goal || '' }, requirements: [],
+      doc = { schema: 'senspacelab.mission/2', id: 'banc-' + tpl, name: p.name, kind: 'imagined', label: 'Projet imaginé', need: { text: p.goal || '' }, requirements: [],
         variants: { A: p }, active: 'A', sim: { seed: 42, days: 3, faults: [] } };
     }
     // a second variant, 100 km higher, for « Comparer »

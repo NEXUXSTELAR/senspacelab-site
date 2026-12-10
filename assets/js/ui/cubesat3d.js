@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLCubeSat : small standalone viewer for the models of scene3d (sat.js, ground.js, launcher.js).
+/* SenSpaceLab v7 — GLCubeSat : small standalone viewer for the models of scene3d (sat.js, ground.js, launcher.js).
  * Lot A, agent A2. Used by the test bench (scene-lab-modeles.html) and as a fallback while GLScene (core.js) is not there.
  * On a page that has GLScene, use scene.setSatellite / setStations instead: one WebGLRenderer per page (contract §8.1).
  *

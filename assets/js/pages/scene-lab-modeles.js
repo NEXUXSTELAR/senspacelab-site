@@ -1,4 +1,4 @@
-/* GaindéLab v7 — test bench of the 3D models (lot A, agent A2). Internal page, not linked from the site.
+/* SenSpaceLab v7 — test bench of the 3D models (lot A, agent A2). Internal page, not linked from the site.
  * Query: ?m=1U|3U|6U|yagi|dish|launcher &explode=0..1 &wings=0..1 &antennas=0..1 &part=<part or section id>
  *        &az=<rad> &el=<rad> &zoom=<factor> &pass=0..1 &minEl=<deg> &stage=0..1 &fairing=0..1 &card=0
  * window.__ml exposes { viewer, model, kind } to the e2e tests.
@@ -39,7 +39,7 @@
     $('[data-card-title]').textContent = p.name;
     $('[data-card-desc]').textContent = p.desc;
     const rows = [];
-    const H = { mark: 'H', note: 'Ordre de grandeur générique choisi par GaindéLab pour cette maquette, pas une mesure d’un satellite réel.' };
+    const H = { mark: 'H', note: 'Ordre de grandeur générique choisi par SenSpaceLab pour cette maquette, pas une mesure d’un satellite réel.' };
     if (p.massG) rows.push(['Masse', mark(`${fr(p.massG, 0)} g`, H)]);
     if (p.powerW !== null && p.powerW !== undefined) rows.push([id === 'radio' ? 'En émission' : 'Consommation', mark(`${fr(p.powerW, 2)} W`, H)]);
     if ((id === 'panels' || id === 'wings') && window.GLMission && GLMission.panelPeakW) {

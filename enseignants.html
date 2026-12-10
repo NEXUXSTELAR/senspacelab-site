@@ -2,19 +2,50 @@
 <html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Enseignants · GaindéLab</title>
-  <meta name="description" content="GaindéLab en classe : séances prêtes de 55 minutes, mode classe pour un seul écran projeté, fiches A4 par simulation, correspondance avec le programme et paquet hors ligne.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Enseignants · SenSpaceLab</title>
+  <meta name="description" content="SenSpaceLab en classe : séances prêtes de 55 minutes, mode classe pour un seul écran projeté, fiches A4 par simulation, correspondance avec le programme et paquet hors ligne.">
   <meta name="theme-color" content="#F3F2EE">
-  <meta name="gl-build-date" content="2026-12-04">
-  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="gl-build-date" content="2026-12-10">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="./assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="./assets/img/favicon-16.png" type="image/png" sizes="16x16">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./assets/css/tokens.css">
   <link rel="stylesheet" href="./assets/css/base.css">
   <link rel="stylesheet" href="./assets/css/shell.css">
   <link rel="stylesheet" href="./assets/css/enseignants.css">
   <link rel="stylesheet" href="./assets/css/couleurs.css">
-  <script>(function (d) { var h = d.documentElement, p = {}; h.classList.replace('no-js', 'js'); try { p = JSON.parse(localStorage.getItem('gaindelab.profile.v1') || '{}') || {}; } catch (e) { /* private mode */ }
+  <script>/* Name migration (7/12/2026): the site was renamed SenSpaceLab. Every key written under the legacy name prefix
+ * moves ONCE to 'senspacelab.*' (carnet, progress, folds, settings…), in localStorage and sessionStorage, before any
+ * other script reads them. A key already present under the new name wins; the old key is removed either way.
+ * Marker: localStorage 'senspacelab.migrated.name' = '1'. Pure function GLStorageRename.move(store) for tests/unit/rename.test.js. */
+(function (w) {
+  var OLD = 'gaindelab.', NEW = 'senspacelab.', MARK = 'senspacelab.migrated.name';   // legacy name, on purpose
+  function move(store) {
+    var keys = [], moved = 0, i, k, to, v;
+    if (!store) return 0;
+    for (i = 0; i < store.length; i++) { k = store.key(i); if (k && k.indexOf(OLD) === 0) keys.push(k); }
+    for (i = 0; i < keys.length; i++) {
+      k = keys[i]; to = NEW + k.slice(OLD.length); v = store.getItem(k);
+      try { if (v !== null && store.getItem(to) === null) { store.setItem(to, v); moved++; } store.removeItem(k); }
+      catch (e) { /* storage full: keep the old key, the next page tries again */ }
+    }
+    return moved;
+  }
+  function run(local, session) {
+    var n = move(local) + move(session);
+    try { if (local && local.getItem(MARK) === null) local.setItem(MARK, '1'); } catch (e) { /* private mode */ }
+    return n;
+  }
+  w.GLStorageRename = { OLD: OLD, NEW: NEW, MARK: MARK, move: move, run: run };
+  var ls = null, ss = null;
+  try { ls = w.localStorage; } catch (e) { /* blocked */ }
+  try { ss = w.sessionStorage; } catch (e) { /* blocked */ }
+  try { run(ls, ss); } catch (e) { /* storage blocked */ }
+})(window);</script>
+
+  <script>(function (d) { var h = d.documentElement, p = {}; h.classList.replace('no-js', 'js'); try { p = JSON.parse(localStorage.getItem('senspacelab.profile.v1') || '{}') || {}; } catch (e) { /* private mode */ }
     var sys = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     h.dataset.motion = p.motion === 'reduced' || p.motion === 'full' ? p.motion : (sys ? 'reduced' : 'full');
     h.dataset.depth = p.depth || 'lycee';
@@ -109,8 +140,8 @@
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="appbar gl-bar " data-header>
   <div class="gl-bar-in">
-    <a class="gl-brand" href="./index.html" aria-label="GaindéLab, accueil" data-tip="Accueil" data-keys="g h"><svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#111418"/><circle cx="11" cy="13" r="5" fill="none" stroke="#ECEAE4" stroke-width="1.5"/><path d="M2.6 16.6C7 19.2 17.4 13.6 21.4 7.4" fill="none" stroke="#FFC629" stroke-width="1.5" stroke-linecap="round"/><circle cx="20.6" cy="8" r="1.9" fill="#111418" stroke="#FFC629" stroke-width="1.5"/></svg>
-<span>GaindéLab</span></a>
+    <a class="gl-brand" href="./index.html" aria-label="SenSpaceLab, accueil" data-tip="Accueil" data-keys="g h"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span></a>
     <nav class="gl-tabs" aria-label="Espaces">
       <a class="gl-tab " href="./cours.html" data-tab="cours" data-tip="Comprendre : leçons à manipuler, parcours, annales, expériences, métiers" data-keys="g c">Cours</a>
       <a class="gl-tab " href="./labo.html" data-tab="simulations" data-tip="Expérimenter : orbites, fusée, énergie, liaison, GPS…" data-keys="g s">Simulations</a>
@@ -137,6 +168,7 @@
         <div class="gl-menu gl-menu-me" role="menu" aria-label="Moi" data-me-menu hidden>
           <a role="menuitem" href="./carnet.html">Mon carnet</a>
           <a role="menuitem" href="./atelier.html">Mes missions</a>
+          <a role="menuitem" href="./tp.html">Mes TP guidés</a>
           <a role="menuitem" class="gl-only-narrow" href="./enseignants.html">Enseignants</a>
           <div class="gl-menu-sep" role="separator"></div>
           <div class="gl-menu-label" id="gl-depth-l">Profondeur</div>
@@ -152,7 +184,7 @@
             <button type="button" role="menuitemradio" aria-checked="false" data-set-motion="full">Complet</button>
           </div>
           <div class="gl-menu-sep" role="separator"></div>
-          <button type="button" role="menuitem" data-shortcuts>Raccourcis clavier <kbd>?</kbd></button>
+          <button type="button" role="menuitem" class="gl-keyhint" data-shortcuts>Raccourcis clavier <kbd>?</kbd></button>
           <a role="menuitem" href="./a-propos.html">À propos et méthode</a>
         </div>
       </div>
@@ -169,6 +201,7 @@
     <div class="gl-menu gl-menu-plus" role="menu" aria-label="Plus" data-plus-menu hidden>
       <a role="menuitem" class="" href="./observer.html">Observer</a>
       <a role="menuitem" class="" href="./actualites.html">Actualités</a>
+      <a role="menuitem" href="./tp.html">TP guidés</a>
       <a role="menuitem" class="is-active" aria-current="page" href="./enseignants.html">Enseignants</a>
       <a role="menuitem" href="./atelier.html" data-plus-open hidden>Mission ouverte</a>
     </div>
@@ -178,7 +211,7 @@
 <main id="main">
 <div class="en">
   <header class="en-hero en-wrap">
-    <h1 class="en-title">En classe avec GaindéLab</h1>
+    <h1 class="en-title">En classe avec SenSpaceLab</h1>
     <p class="en-lead">Un ordinateur et un vidéoprojecteur suffisent. Les élèves n'ont besoin d'aucun appareil, d'aucun compte ni d'internet. Vous trouverez ici des séances prêtes, un mode classe pour faire voter toute la salle, et une fiche A4 par simulation.</p>
     <nav class="en-toc" aria-label="Sur cette page">
       <a href="#besoin">Ce dont vous avez besoin</a>
@@ -186,6 +219,7 @@
       <a href="#en-classe">Trois façons de l'utiliser</a>
       <a href="#hors-ligne">Sans internet</a>
       <a href="#programme">Le programme</a>
+      <a href="#tp-guides">TP guidés</a>
       <a href="#fiches">Les onze fiches A4</a>
     </nav>
   </header>
@@ -199,7 +233,7 @@
           <tr><th scope="row"><a href="./prof.html">Préparer une séance</a></th><td>Douze séances prêtes, une par défi&nbsp;: accroche, pari, essai au projecteur, débat, trace écrite et plan B à la craie. Vous réordonnez les étapes, puis vous imprimez.</td><td class="en-dur">55&nbsp;min</td><td><a class="btn btn-sm" href="./prof.html">Bureau du prof<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
           <tr><th scope="row"><a href="./veillee.html">Faire voter la classe</a></th><td>Le mode classe projette un défi en très grand. Vote à main levée, deux minutes de débat en binômes, second vote, puis la simulation tranche. Les deux votes s'affichent côte à côte.</td><td class="en-dur">—</td><td><a class="btn btn-sm btn-line" href="./veillee.html">Mode classe<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
           <tr><th scope="row"><a href="#fiches">Mener une simulation</a></th><td>Une fiche d'une page par simulation&nbsp;: objectif, déroulé en trois temps, questions et réponses attendues, erreurs fréquentes.</td><td class="en-dur">25 à 40&nbsp;min</td><td><a class="btn btn-sm btn-line" href="#fiches">Les onze fiches<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
-          <tr><th scope="row"><a href="./prof.html#annales">Préparer le Bac</a></th><td>Les deux exercices «&nbsp;satellite&nbsp;» du Bac 2026 (S2 et STIDD), question par question, avec un corrigé GaindéLab et la simulation qui fait voir chaque question.</td><td class="en-dur">—</td><td><a class="btn btn-sm btn-line" href="./prof.html#annales">Annales<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
+          <tr><th scope="row"><a href="./prof.html#annales">Préparer le Bac</a></th><td>Les deux exercices «&nbsp;satellite&nbsp;» du Bac 2026 (S2 et STIDD), question par question, avec un corrigé SenSpaceLab et la simulation qui fait voir chaque question.</td><td class="en-dur">—</td><td><a class="btn btn-sm btn-line" href="./prof.html#annales">Annales<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
           <tr><th scope="row"><a href="#hors-ligne">Travailler sans internet</a></th><td>Le site entier tient dans un dossier à copier sur une clé USB. Il s'ouvre dans le navigateur, sans installation.</td><td class="en-dur">—</td><td><a class="btn btn-sm btn-line" href="#hors-ligne">Paquet hors ligne<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a></td></tr>
         </tbody>
       </table>
@@ -238,13 +272,13 @@
     <div class="gl-fold-body">
     <div class="en-split">
       <ol class="en-steps">
-        <li><b>Récupérez le dossier du site.</b> C'est la version construite de GaindéLab, avec ses pages et son sous-dossier <code>assets</code>. Demandez-le à la personne qui vous l'a transmis, ou copiez-le depuis un ordinateur qui l'a déjà.</li>
+        <li><b>Récupérez le dossier du site.</b> C'est la version construite de SenSpaceLab, avec ses pages et son sous-dossier <code>assets</code>. Demandez-le à la personne qui vous l'a transmis, ou copiez-le depuis un ordinateur qui l'a déjà.</li>
         <li><b>Copiez tout le dossier sur la clé.</b> Le dossier entier, pas une page seule&nbsp;: chaque page a besoin de <code>assets</code>.</li>
         <li><b>Ouvrez <code>index.html</code>.</b> Sur l'ordinateur de la classe, double-cliquez sur le fichier. Tous les liens marchent sans internet.</li>
         <li><b>Projetez.</b> Ouvrez le mode classe, ou une simulation avec son bouton projecteur.</li>
       </ol>
       <dl class="en-facts">
-        <div><dt>Version de ce paquet</dt><dd>Contenu à jour au <time datetime="2026-12-04">04/12/2026</time></dd></div>
+        <div><dt>Version de ce paquet</dt><dd>Contenu à jour au <time datetime="2026-12-10">10/12/2026</time></dd></div>
         <div><dt>Ce qu'il contient</dt><dd>Toutes les pages, les simulations, les polices et les données. Rien n'est chargé depuis internet.</dd></div>
         <div><dt>Ce qui a changé</dt><dd><a href="./actualites.html#journal">Journal du site</a></dd></div>
         <div><dt>Navigateurs</dt><dd>Chrome, Firefox ou Edge récents.</dd></div>
@@ -272,9 +306,20 @@
         </tbody>
       </table>
     </div>
-    <p class="en-src"><a href="sources.html#s-programme">Programme de sciences physiques, Terminales S1 et S2, Office du Bac</a>. Pour le collège et les classes de 2nde et 1re, GaindéLab propose des notions (vitesse, énergie, numération, ondes) sans numéro de chapitre&nbsp;: le <a href="parcours.html">parcours par niveau</a> indique l'ordre conseillé.</p>
+    <p class="en-src"><a href="sources.html#s-programme">Programme de sciences physiques, Terminales S1 et S2, Office du Bac</a>. Pour le collège et les classes de 2nde et 1re, SenSpaceLab propose des notions (vitesse, énergie, numération, ondes) sans numéro de chapitre&nbsp;: le <a href="parcours.html">parcours par niveau</a> indique l'ordre conseillé.</p>
     </div>
   </details>
+
+  <section class="en-sec en-wrap" id="tp-guides" aria-labelledby="h-tp-guides">
+    <h2 class="en-h2" id="h-tp-guides">Des TP guidés, pas à pas</h2>
+    <p class="en-p">Six travaux pratiques s'ouvrent dans les simulations, chacun en trois niveaux : collège, lycée, Terminale S. L'élève suit des étapes numérotées : régler, observer, noter la mesure. Son tableau et sa courbe se remplissent, et chaque réponse est vérifiée puis expliquée. Sa progression reste sur l'appareil, il peut reprendre plus tard.</p>
+    <p class="en-p">Pour chaque TP et chaque niveau, vous imprimez une fiche élève et un corrigé : valeurs attendues avec leur tolérance, erreurs fréquentes, déroulé minuté, lien avec le programme. La fiche de suivi croise vos élèves et les TP.</p>
+    <div class="en-fiche-bar">
+      <a class="btn btn-sm" href="tp.html"><svg width="14" height="14" aria-hidden="true"><use href="#i-flask"/></svg>Les six TP guidés</a>
+      <a class="btn btn-sm btn-line" href="tp-fiche.html?tp=periode&amp;niv=terminale&amp;v=corrige"><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Fiches élève et corrigés</a>
+      <a class="btn btn-sm btn-line" href="tp-suivi.html"><svg width="14" height="14" aria-hidden="true"><use href="#i-teacher"/></svg>Fiche de suivi de la classe</a>
+    </div>
+  </section>
 
   <section class="en-sec en-wrap fiches" id="fiches" aria-labelledby="h-fiches">
     <div class="no-print">
@@ -293,7 +338,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-canon">Le canon de Newton</h3>
-          <p class="sub">Pourquoi un satellite ne tombe-t-il pas&nbsp;? · <a href="sims/canon-newton.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/canon-newton.html</span></p>
+          <p class="sub">Pourquoi un satellite ne tombe-t-il pas&nbsp;? · <a href="sims/canon-newton.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/canon-newton.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> 4e → Tle S</span><span><b>Durée</b> 30 min</span><span><b>Programme</b> Tle S : P3, P4</span><span><b>Cours</b> <a href="cours.html#gravitation">gravitation</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -319,7 +364,8 @@
           <ul class="errors"><li>« Dans l'espace, il n'y a pas de gravité. » À 500 km, la pesanteur vaut encore 86 % de sa valeur au sol.</li><li>« Il faut un moteur allumé pour rester en orbite. » Sans air, rien ne freine le satellite : aucun moteur n'est nécessaire.</li><li>« Les astronautes flottent parce qu'ils n'ont plus de poids. » Ils tombent avec leur cabine, à la même accélération.</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · canon de Newton</span><span>Calculs : moteur physics.js, testé</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · canon de Newton</span><span>Calculs : moteur physics.js, testé</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -332,7 +378,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-kepler">Plus haut, plus lent</h3>
-          <p class="sub">La troisième loi de Kepler et l'orbite géostationnaire · <a href="sims/kepler.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/kepler.html</span></p>
+          <p class="sub">La troisième loi de Kepler et l'orbite géostationnaire · <a href="sims/kepler.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/kepler.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> Tle S, licence</span><span><b>Durée</b> 40 min</span><span><b>Programme</b> Tle S : P4</span><span><b>Cours</b> <a href="cours.html#kepler">Kepler</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -358,7 +404,8 @@
           <ul class="errors"><li>Utiliser l'altitude h au lieu du rayon r = R + h, avec R = 6 378 km.</li><li>Prendre 24 h pour la période géostationnaire au lieu du jour sidéral de 23 h 56 min 4 s.</li><li>Penser que T est proportionnel à r : la période d'une orbite deux fois plus grande est multipliée par 2,8.</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · Kepler</span><span>Calculs : moteur physics.js, testé</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · Kepler</span><span>Calculs : moteur physics.js, testé</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -371,7 +418,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-gaindesat">Suis GaindéSat-1A</h3>
-          <p class="sub">Le vrai vol du premier satellite sénégalais · <a href="sims/gaindesat.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/gaindesat.html</span></p>
+          <p class="sub">Le vrai vol du premier satellite sénégalais · <a href="sims/gaindesat.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/gaindesat.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> 2nde → master</span><span><b>Durée</b> 40 min</span><span><b>Programme</b> Tle S : P4</span><span><b>Cours</b> <a href="cours.html#orbites-reelles">orbites réelles</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -397,7 +444,8 @@
           <ul class="errors"><li>Croire que le satellite reste au-dessus du Sénégal, comme un satellite géostationnaire.</li><li>Confondre la trace au sol, qui se décale, et l'orbite, dont le plan change très peu.</li><li>Attribuer la fin de mission à une panne : la rentrée vient du freinage atmosphérique, accéléré par l'activité solaire.</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · GaindéSat-1A</span><span>Données : 280 TLE CelesTrak, étude SunuGround ; fin de mission : Le Soleil, 2026</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · GaindéSat-1A</span><span>Données : 280 TLE CelesTrak, étude SunuGround ; fin de mission : Le Soleil, 2026</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -410,7 +458,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-energie">Soleil et batterie</h3>
-          <p class="sub">Trente-six minutes d'ombre à chaque tour · <a href="sims/energie.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/energie.html</span></p>
+          <p class="sub">Trente-six minutes d'ombre à chaque tour · <a href="sims/energie.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/energie.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> 3e → Tle S</span><span><b>Durée</b> 30 min</span><span><b>Programme</b> énergie, puissance ; lien P13</span><span><b>Cours</b> <a href="cours.html#energie">énergie</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -436,7 +484,8 @@
           <ul class="errors"><li>Confondre puissance (W) et énergie (Wh).</li><li>Croire que les panneaux fournissent leur puissance crête en permanence, même mal orientés.</li><li>Penser qu'un satellite est toujours au Soleil puisqu'il est « au-dessus des nuages ».</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · énergie</span><span>Éclairement solaire : Kopp et Lean, 2011 ; calculs : physics.js, testé</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · énergie</span><span>Éclairement solaire : Kopp et Lean, 2011 ; calculs : physics.js, testé</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -449,7 +498,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-fusee">Construis ta fusée</h3>
-          <p class="sub">L'équation de Tsiolkovski et les étages · <a href="sims/fusee.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/fusee.html</span></p>
+          <p class="sub">L'équation de Tsiolkovski et les étages · <a href="sims/fusee.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/fusee.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> 2nde → licence</span><span><b>Durée</b> 30 min</span><span><b>Programme</b> Tle S : P1, P4</span><span><b>Cours</b> <a href="cours.html#fusee">fusée</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -475,7 +524,8 @@
           <ul class="errors"><li>« La fusée pousse sur l'air. » Elle avance en éjectant ses gaz et marche aussi dans le vide.</li><li>Penser qu'il suffit de monter à 500 km : l'essentiel est la vitesse horizontale de 7,6 km/s.</li><li>Confondre la masse de carburant et le gain de vitesse, qui ne sont pas proportionnels.</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · fusée</span><span>Calculs : physics.js (Tsiolkovski, étages), testé</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · fusée</span><span>Calculs : physics.js (Tsiolkovski, étages), testé</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -488,7 +538,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-signal">Le signal arrive-t-il&nbsp;?</h3>
-          <p class="sub">Ondes radio et bilan de liaison de GaindéSat-1A · <a href="sims/signal.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/signal.html</span></p>
+          <p class="sub">Ondes radio et bilan de liaison de GaindéSat-1A · <a href="sims/signal.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/signal.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> 1re → master</span><span><b>Durée</b> 30 min</span><span><b>Programme</b> Tle S : P12</span><span><b>Cours</b> <a href="cours.html#ondes">ondes</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -514,7 +564,8 @@
           <ul class="errors"><li>Confondre ondes radio et son : le son ne traverse pas le vide.</li><li>Croire que le signal arrive instantanément : il met 1,67 ms depuis 500 km.</li><li>Ajouter des puissances en watts au lieu d'ajouter des décibels.</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · signal</span><span>Hypothèses du bilan : étude SunuGround § 19 ; calculs : physics.js, testé</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · signal</span><span>Hypothèses du bilan : étude SunuGround § 19 ; calculs : physics.js, testé</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -527,7 +578,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-gps">Comment marche le GPS</h3>
-          <p class="sub">Trilatération et horloges · <a href="sims/gps.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/gps.html</span></p>
+          <p class="sub">Trilatération et horloges · <a href="sims/gps.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/gps.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> 3e → Tle S</span><span><b>Durée</b> 25 min</span><span><b>Programme</b> célérité de la lumière, P12</span><span><b>Cours</b> <a href="cours.html#gps">GPS</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -553,7 +604,8 @@
           <ul class="errors"><li>Penser que le téléphone communique avec le satellite dans les deux sens.</li><li>Croire qu'un seul satellite suffit pour se situer.</li><li>Confondre les satellites GPS, à 20 200 km, avec des satellites géostationnaires.</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · GPS</span><span>Altitude du GPS : GPS.gov ; distances : physics.js, testé</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · GPS</span><span>Altitude du GPS : GPS.gov ; distances : physics.js, testé</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -566,7 +618,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-decodeur">Décode un vrai message</h3>
-          <p class="sub">La trame de 158 octets du 23 août 2025 · <a href="sims/decodeur.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/decodeur.html</span></p>
+          <p class="sub">La trame de 158 octets du 23 août 2025 · <a href="sims/decodeur.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/decodeur.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> 4e → master</span><span><b>Durée</b> 30 min</span><span><b>Programme</b> numération (mathématiques, technologie)</span><span><b>Cours</b> <a href="cours.html#numerique">numérique</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -592,7 +644,8 @@
           <ul class="errors"><li>Lire <code>c9</code> comme un nombre décimal ou ignorer la lettre c (qui vaut 12).</li><li>Inverser l'ordre des bits : le bit de gauche vaut 128.</li><li>Oublier le coefficient de 20 mV et annoncer « 201 volts ».</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · décodeur</span><span>Trame SatNOGS n° 12246473, étude SunuGround</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · décodeur</span><span>Trame SatNOGS n° 12246473, étude SunuGround</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -605,7 +658,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-echelles">Les échelles</h3>
-          <p class="sub">La Terre devient un ballon de foot de 22&nbsp;cm · <a href="sims/echelles.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/echelles.html</span></p>
+          <p class="sub">La Terre devient un ballon de foot de 22&nbsp;cm · <a href="sims/echelles.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/echelles.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> 6e → Tle</span><span><b>Durée</b> 25 min</span><span><b>Programme</b> 6e géographie : échelle, leçon 1</span><span><b>Leçon</b> <a href="lecon.html?l=espace-tout-pres">l'espace tout près</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -631,7 +684,8 @@
           <ul class="errors"><li>Placer l'ISS à plusieurs mètres du ballon, « parce que l'espace est loin ».</li><li>Mesurer la distance de la Lune depuis la surface : 384 400&nbsp;km se comptent de centre à centre.</li><li>Oublier de convertir : 400&nbsp;km ne font pas 400&nbsp;mm à cette échelle.</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · échelles</span><span>ISS et Lune : NASA ; calculs : echelles.js et physics.js, testés</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · échelles</span><span>ISS et Lune : NASA ; calculs : echelles.js et physics.js, testés</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -644,7 +698,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-gnomon">Le gnomon&nbsp;: l'ombre de midi</h3>
-          <p class="sub">Les deux jours sans ombre de Dakar · <a href="sims/gnomon.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/gnomon.html</span></p>
+          <p class="sub">Les deux jours sans ombre de Dakar · <a href="sims/gnomon.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/gnomon.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> 5e → 1re</span><span><b>Durée</b> 35 min</span><span><b>Programme</b> 2nde géographie : les mouvements de la Terre</span><span><b>Défi</b> <a href="defi.html?id=ombre">le jour sans ombre</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -670,7 +724,8 @@
           <ul class="errors"><li>Croire que le Soleil est à la verticale chaque jour à midi, partout en Afrique.</li><li>Lire l'heure de la montre : le midi du Soleil n'est pas 12 h 00 au Sénégal.</li><li>Expliquer les saisons par la distance au Soleil plutôt que par l'inclinaison de l'axe.</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · gnomon</span><span>Position du Soleil : NOAA Solar Calculator (Meeus, 1998), dates pour 2026 ; calculs : sky.js, testé</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · gnomon</span><span>Position du Soleil : NOAA Solar Calculator (Meeus, 1998), dates pour 2026 ; calculs : sky.js, testé</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -683,7 +738,7 @@
       <div class="fiche-head">
         <div>
           <h3 id="f-vie-1a">La vie de GaindéSat-1A</h3>
-          <p class="sub">Dix-sept mois avant la rentrée · <a href="sims/vie-1a.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · GaindéLab, sims/vie-1a.html</span></p>
+          <p class="sub">Dix-sept mois avant la rentrée · <a href="sims/vie-1a.html?projector=1">Ouvrir en mode projecteur</a><span class="print-url"> · SenSpaceLab, sims/vie-1a.html</span></p>
           <div class="fiche-meta"><span><b>Niveau</b> 3e → Tle S</span><span><b>Durée</b> 35 min</span><span><b>Programme</b> Tle S : P3 (chute dans un fluide)</span><span><b>Cours</b> <a href="cours.html#orbites-reelles">orbites réelles</a></span></div>
         </div>
         <button class="btn btn-sm btn-line print-btn" type="button" data-print><svg width="14" height="14" aria-hidden="true"><use href="#i-print"/></svg>Imprimer cette fiche</button>
@@ -709,7 +764,8 @@
           <ul class="errors"><li>Croire qu'il n'y a plus du tout d'air à 500&nbsp;km : il en reste assez pour freiner un satellite.</li><li>Penser que le freinage ralentit le satellite : en descendant, il va au contraire plus vite.</li><li>Prolonger la courbe en ligne droite : la descente n'est pas régulière, elle s'emballe à la fin.</li></ul>
         </div>
       </div>
-      <p class="fiche-foot"><span>GaindéLab · fiche enseignant · vie de 1A</span><span>Données : 280 TLE (Space-Track, CelesTrak, SatNOGS) ; lancement : UN-SPIDER ; calculs : decay.js, testé</span></p>
+      <p class="fiche-foot"><span class="gl-print-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span> · fiche enseignant · vie de 1A</span><span>Données : 280 TLE (Space-Track, CelesTrak, SatNOGS) ; lancement : UN-SPIDER ; calculs : decay.js, testé</span><span class="fiche-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</span></p>
     </article>
       </div>
     </details>
@@ -721,6 +777,8 @@
 </main>
 <footer class="site-footer">
   <div class="gl-footer-in">
+    <p class="gl-footer-brand"><svg class="brand-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#111418"/><circle cx="21" cy="27" r="10" fill="none" stroke="#F3F2EE" stroke-width="2.6"/><path d="M5 34C14 40 33 31 40 16" fill="none" stroke="#FFC629" stroke-width="2.6" stroke-linecap="round"/><path d="M39.50 5.80L41.28 10.55L46.35 10.78L42.38 13.93L43.73 18.82L39.50 16.02L35.27 18.82L36.62 13.93L32.65 10.78L37.72 10.55Z" fill="#FFC629"/></svg>
+<span class="gl-wordmark">SenSpace<span class="gl-wordmark-lab">Lab</span></span></p>
     <nav class="gl-footer-nav" aria-label="Pied de page">
       <a href="./a-propos.html">À propos</a>
       <a href="./methode.html">Méthode</a>
@@ -729,11 +787,12 @@
       <a href="./a-propos.html#contact">Indépendance</a>
       <a href="./a-propos.html#hors-ligne">Télécharger le site</a>
     </nav>
-    <p class="gl-footer-date">Contenu à jour au <time datetime="2026-12-04">04/12/2026</time></p>
+    <p class="gl-footer-date">Contenu à jour au <time datetime="2026-12-10">10/12/2026</time></p>
     <p class="gl-footer-indep">Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p>
   </div>
 </footer>
 
+<p class="gl-print-indep">SenSpaceLab · Projet éducatif indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p>
 <div class="toast-zone" aria-live="polite"></div>
 <script src="./assets/js/ui/migrate.js"></script>
 <script src="./assets/js/ui/progress.js"></script>

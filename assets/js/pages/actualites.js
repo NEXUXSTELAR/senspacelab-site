@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Actualités (actualites.html), lot I. Plan §5.6, contrats §6.3 (anchors #veille #calendrier #journal #defis)
+/* SenSpaceLab v7 — Actualités (actualites.html), lot I. Plan §5.6, contrats §6.3 (anchors #veille #calendrier #journal #defis)
  * and §9.3 to §9.5 (GL_VEILLE, GL_AGENDA, GL_JOURNAL, written by lot C). Raycast: list on the left, detail on the right.
  * Neutral wording (plan, rules of honesty): no date is crossed out, nothing is judged; « date annoncée la plus récente : … ;
  * aucun lancement constaté au <date> ». Every veille row shows « vérifié le ». Nothing is live: everything is dated.
@@ -116,7 +116,7 @@
     if (e.time) { const [h, m] = e.time.split(':'); dt = `DTSTART:${d0}T${pad(h)}${pad(m)}00Z`; }
     else { const endD = new Date((evEnd(e) || evStart(e)) + DAY); dt = `DTSTART;VALUE=DATE:${d0}\r\nDTEND;VALUE=DATE:${endD.getUTCFullYear()}${pad(endD.getUTCMonth() + 1)}${pad(endD.getUTCDate())}`; }
     const s = src(e.src);
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GaindeLab//Actualites//FR', 'BEGIN:VEVENT', `UID:${e.id}@gaindelab`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`, dt,
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SenSpaceLab//Actualites//FR', 'BEGIN:VEVENT', `UID:${e.id}@senspacelab`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`, dt,
       `SUMMARY:${String(e.title).replace(/[,;]/g, '\\$&')}`, e.place ? `LOCATION:${String(e.place).replace(/[,;]/g, '\\$&')}` : '', `DESCRIPTION:Source : ${(s && (s.label || s.publisher)) || e.src || ''}. Vérifié le ${e.verified || '?'}.`.replace(/[,;]/g, '\\$&'), 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
   }
 
@@ -248,7 +248,7 @@
         ${it.mission ? `<p class="ac-insp-act"><a class="btn btn-sm" href="missions.html?m=${encodeURIComponent(it.mission)}">Ouvrir la fiche mission</a></p>` : ''}</section>
       ${hist}
       ${ids.length ? `<section class="gl-insp-section"><h3>Sources</h3><ul class="ac-srcs">${ids.map(srcBlock).join('')}</ul></section>` : ''}
-      <section class="gl-insp-section"><p class="caption">GaindéLab documente et ne juge pas. Projet indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p></section>`;
+      <section class="gl-insp-section"><p class="caption">SenSpaceLab documente et ne juge pas. Projet indépendant, sans lien officiel avec l’ASES ni le programme SENSAT.</p></section>`;
   }
   function detailEvent(e) {
     const soon = inDays(e);
@@ -324,7 +324,7 @@
     const sec = $(`[data-view="${view}"]`);
     if (changed && !opts.silent && window.GLMotion) GLMotion.animate(sec, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 'd3', easing: 'enter' });
     if (changed) $('.ac-canvas').scrollTop = 0;
-    document.title = TITLES[view] + ' · Actualités · GaindéLab';
+    document.title = TITLES[view] + ' · Actualités · SenSpaceLab';
   }
   function select(view, id, opts = {}) {
     state.sel[view] = id;

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/launcher.js : a GENERIC two-stage launcher with a fairing, built in code for three.js r158.
+/* SenSpaceLab v7 — scene3d/launcher.js : a GENERIC two-stage launcher with a fairing, built in code for three.js r158.
  * Lot A, agent A2. For the climb of the home page (plan §4.5) and the rocket lessons. It copies no real launcher:
  * no name, no logo, no flag ; proportions are those of a small orbital launcher in general.
  *
@@ -30,6 +30,54 @@
   function stageOffset(k) { k = clamp(k, 0, 1); return { drop: -(5 * k * k + 1.0 * k) + 0, drift: 0.9 * k * k, tumble: 0.28 * k * k }; }
   /** Fairing halves: opening angle around their base hinge (rad) and sideways drift (m). */
   function fairingOffset(k) { k = clamp(k, 0, 1); return { angle: 0.55 * Math.min(1, k * 1.6), out: 3.2 * Math.max(0, k - 0.35) / 0.65 }; }
+
+  const countMeshes = g => { let n = 0; g.traverse(x => { if (x.isMesh) n++; }); return n; };
+  /** Merge the direct mesh children of `parent` that share a material into one mesh (positions, normals and uv baked
+   *  in the parent's frame). Plumes (noPick) and meshes with other attributes stay as they are. */
+  function mergeByMaterial(THREE, parent, B) {
+    const byMat = new Map();
+    parent.children.forEach(x => {
+      if (!x.isMesh || x.userData.noPick || Array.isArray(x.material)) return;
+      const a = x.geometry.attributes;
+      if (!a.position || !a.normal || !a.uv || Object.keys(a).length !== 3) return;
+      if (!byMat.has(x.material)) byMat.set(x.material, []);
+      byMat.get(x.material).push(x);
+    });
+    byMat.forEach((list, mat) => {
+      if (list.length < 2) return;
+      let nv = 0, ni = 0;
+      list.forEach(x => { const g = x.geometry; nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; });
+      const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2);
+      const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+      const v = new THREE.Vector3(), nm = new THREE.Matrix3();
+      let ov = 0, oi = 0;
+      list.forEach(x => {
+        x.updateMatrix();
+        nm.getNormalMatrix(x.matrix);
+        const g = x.geometry, P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv;
+        for (let i = 0; i < P.count; i++) {
+          v.fromBufferAttribute(P, i).applyMatrix4(x.matrix); pos.set([v.x, v.y, v.z], (ov + i) * 3);
+          v.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); nor.set([v.x, v.y, v.z], (ov + i) * 3);
+          uv[(ov + i) * 2] = U.getX(i); uv[(ov + i) * 2 + 1] = U.getY(i);
+        }
+        if (g.index) for (let i = 0; i < g.index.count; i++) idx[oi + i] = g.index.getX(i) + ov;
+        else for (let i = 0; i < P.count; i++) idx[oi + i] = i + ov;
+        oi += g.index ? g.index.count : P.count; ov += P.count;
+      });
+      const merged = B.add(new THREE.BufferGeometry());
+      merged.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      merged.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+      merged.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      merged.setIndex(new THREE.BufferAttribute(idx, 1));
+      merged.computeBoundingBox(); merged.computeBoundingSphere();
+      const mesh = new THREE.Mesh(merged, mat);
+      mesh.castShadow = mesh.receiveShadow = true;
+      const parts = new Set(list.map(x => x.userData.part));
+      if (parts.size === 1 && list[0].userData.part) mesh.userData.part = list[0].userData.part;
+      list.forEach(x => { parent.remove(x); x.geometry.dispose(); });
+      parent.add(mesh);
+    });
+  }
 
   function create(THREE, opts) {
     THREE = THREE || root.THREE;
@@ -182,6 +230,13 @@
     const p1 = plume(16, 1.0, 2.6, false); p1.position.y = -0.9; s1.add(p1);
     const p2 = plume(12, 0.78, 3.4, true); p2.position.y = L.stage2.y0 - 1.9; s2.add(p2);
 
+    /* ---------- fewer draw calls (v8): the fixed meshes of each moving part are merged by material. The first stage,
+       the second stage, the payload and each fairing half keep their own group (they move, and pick() reads the names). */
+    const before = countMeshes(group);
+    [s1, s2, pay].forEach(g => mergeByMaterial(THREE, g, B));
+    halves.forEach(h => mergeByMaterial(THREE, h.hinge, B));
+    const after = countMeshes(group);
+
     /* ---------- state */
     const S = { stage: kit.track(clamp(o.stage, 0, 1), 'ui'), fairing: kit.track(clamp(o.fairing, 0, 1), 'ui'), thrust: kit.track(clamp(o.thrust, 0, 1), 'ui'), time: 0 };
     function apply() {
@@ -227,6 +282,7 @@
     }
     const api = {
       group, unitMeters: 1, generic: true, label: 'Lanceur générique à deux étages, unités en mètres',
+      meshes: { before, after },
       view: { az: -0.45, el: 0.1, pad: 0.98 },
       setStage(k, opt) { S.stage.set(clamp(k, 0, 1), inst(opt)); apply(); return api; },
       setFairing(k, opt) { S.fairing.set(clamp(k, 0, 1), inst(opt)); apply(); return api; },

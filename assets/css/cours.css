@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Cours (cours.html, lecon.html) and the lesson diagrams (js/ui/diagram/), lot H, agent H1.
+/* SenSpaceLab v7 — Cours (cours.html, lecon.html) and the lesson diagrams (js/ui/diagram/), lot H, agent H1.
  * Space « Cours »: trait --tint / --tint-soft ; the object you handle is --mine. Diagrams are drawn with a line,
  * no gradient, no glow. Tokens only. */
 
@@ -322,6 +322,10 @@ a.cs-card:hover, a.cs-card:focus-visible { border-color: var(--tint); background
 .dg-bit-on + .dg-bit-t { fill: var(--surface) !important; }
 .dg-bit-t { font-family: var(--f-mono) !important; font-size: max(16px, var(--dg-min, 0px)); fill: var(--ink) !important; }
 
+/* a caption wider than the drawing leaves the SVG and is written under it (core.js keepInside, pass v8) */
+.dg-svgnote { margin: -4px 0 0; font-size: var(--t-small); line-height: var(--lh-small, 18px); color: var(--ink-3); }
+[data-surface="night"] .dg-svgnote { color: var(--n-text-2); }
+
 /* diagrams inside a night scene */
 [data-surface="night"] .dg-svg text { fill: var(--n-text-2); }
 [data-surface="night"] .dg-label { fill: var(--n-text); }
@@ -444,4 +448,66 @@ a.cs-card:hover, a.cs-card:focus-visible { border-color: var(--tint); background
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-card, .ls-choice { transition: none; }
+}
+
+/* ================================================================== phone and touch (pass v8: 360 × 740, 390 × 844, 412 × 915, 844 × 390)
+ * The rules below come last so they win over the low-window block above (a 360 × 740 phone is also « ≤ 760 px high »). */
+@media (max-width: 1023px) {
+  /* the sheet slides behind the bottom tab bar: shell.css puts the bars at z-index 170 (integration v8) */
+  /* lesson and map: the sheet is closed until « i » (GLLesson.phoneSheet), no room kept for its peek */
+  .ls-app[data-inspector="hidden"] .ls-canvas { padding-bottom: 0; }
+  .ls-app[data-inspector="hidden"] .ls-nav { box-shadow: none; }
+  .cs-app[data-inspector="hidden"] .cs-canvas { padding-bottom: 24px; }
+  /* the lesson name gives way (ellipsis) so that « … » and « i » stay in the toolbar */
+  .ls-crumb { flex: 1 1 auto; }
+  .ls-crumb [data-lesson-crumb] { min-width: 0; }
+  .ls-app .gl-toolbar > .gl-spacer { display: none; }
+}
+/* phone, and a phone held sideways: the status bar of the lesson only repeats « Écran 3 sur 10 » */
+@media (max-width: 767px), (max-width: 1023px) and (max-height: 500px) {
+  .ls-app { --status-h: 0px; }
+  .ls-app > .gl-statusbar { display: none; }
+}
+@media (max-width: 767px) {
+  .ls-canvas { padding-inline: 14px; }
+  .ls-screen { padding: 10px 0 14px; }
+  .ls-nav { gap: 10px; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); }
+  .ls-nav .btn { flex: none; }
+  .ls-formula { font-size: 15px; line-height: 24px; padding: 10px 12px; }
+  .ls-steps li { grid-template-columns: 22px minmax(0, 1fr); }
+  .ls-steps li > :nth-child(n+2) { grid-column: 2; }
+  .ls-answer-input { width: 140px; }
+  .cs-head h2 { font-size: 24px; line-height: 30px; }
+  /* a choice of the diagram: its name above, the buttons on as many rows as needed, each as wide as its words */
+  .dg-control-choice { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .dg-control-choice > .dg-seg { justify-self: stretch; }
+  .dg-seg > button { flex: 1 1 auto; justify-content: center; }
+  .dg-controls { gap: 8px 14px; }
+}
+/* fingers, not a mouse: every control is 44 px high at least, every input 16 px (no zoom on focus, readable) */
+@media (max-width: 767px), (pointer: coarse) {
+  .ls-app, .cs-app { --toolbar-h: 48px; }
+  .ls-app .gl-toolbar .gl-icon-btn, .cs-app .gl-toolbar .gl-icon-btn { width: 44px; height: 44px; }
+  .cs-views > a { height: 44px; }
+  .ls-crumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  .cs-chip { min-height: 44px; padding-block: 2px; font-size: 14px; }
+  .cs-chip-id { height: 24px; min-width: 24px; }
+  .ls-app .btn, .ls-app .btn-sm, .ls-fade button, .ls-decide-seg button { min-height: 44px; height: auto; }
+  .ls-nav kbd { display: none; }
+  .ls-depth > button { height: 44px; }
+  .ls-choice { min-height: 48px; padding: 10px 12px; font-size: 16px; line-height: 22px; }
+  .ls-prose > summary, .ls-moment-src > summary { min-height: 44px; }
+  .ls-app .gl-input, .cs-app .gl-input { min-height: 44px; font-size: 16px; }
+  .ls-why textarea { min-height: 72px; }
+  .ls-links a, .ls-screen > p > a.link:only-child, .ls-src-inline a { display: inline-block; min-height: 44px; padding-block: 11px; }
+  .ls-next-item { min-height: 48px; align-items: center; }
+  .ls-plan-item { min-height: 44px; }
+  .dg-seg button { min-height: 44px; padding-inline: 12px; }
+  .dg-range { height: 44px; }
+  .dg-range::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -11px; }
+  .dg-range::-moz-range-thumb { width: 24px; height: 24px; }
+}
+/* integration v8 (docs/demandes/v8-shell.md n° 5): no text under 12 px on a phone or a touch screen */
+@media (max-width: 767px), (pointer: coarse) {
+  .cs-chip-id, .ls-plan-state { font-size: 12px; }
 }

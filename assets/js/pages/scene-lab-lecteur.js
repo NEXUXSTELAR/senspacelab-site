@@ -1,4 +1,4 @@
-/* GaindéLab — bench page of the mission Player (scene-lab-lecteur.html, internal, not linked).
+/* SenSpaceLab — bench page of the mission Player (scene-lab-lecteur.html, internal, not linked).
  * ?only=mini|full|sim|1b|small|still shows one case; ?at=<ISO date> starts there (paused) ; ?paused=1 does not autoplay.
  * ?shift=-0.1 raises the Earth (view.shiftY of the home page) ; ?fleuve=1 adds the imagined FLEUVE orbit as on the home
  * page (used by tools/render-stills.js for home.webp and home-phone.webp).

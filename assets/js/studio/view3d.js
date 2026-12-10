@@ -1,4 +1,4 @@
-/* GaindéLab v7 — studio/view3d.js : the « 3D » view of the Atelier (agent F2), client of the shared scene GLScene (§8.1).
+/* SenSpaceLab v7 — studio/view3d.js : the « 3D » view of the Atelier (agent F2), client of the shared scene GLScene (§8.1).
  * Plan §5.2, R5 §8.4, R0 (the 3D is the signature of the site).
  *
  * Two framings, one scene (one WebGLRenderer for the page, shared by GLScene ; dispose() on destroy):
@@ -15,7 +15,7 @@
  * The core keeps rendering while a spring moves: no frame pumping here.
  * Pass S, rule 3 « la 3D respire » (agent S4b): on the scene, only a short pill (status + model) top left. The caption
  * (values, date, contact, elevation), the orbit details and the card of a picked part live in the « Données » drawer of
- * S1 (details.gl-drawer data-fold="atelier.3d.legend", bottom-right corner ; remembered in gaindelab.folds.v1, always
+ * S1 (details.gl-drawer data-fold="atelier.3d.legend", bottom-right corner ; remembered in senspacelab.folds.v1, always
  * closed at first in compact mode and on a phone, open the first time on a tall screen). Its panel sits beside the scene
  * when there is room (data-pos br), else under it (data-pos bottom) ; the scene frame shrinks so the Earth is never covered.
  * The « Orbite » framing shows the whole Earth (no forced distance), centred between the satellite and the station.

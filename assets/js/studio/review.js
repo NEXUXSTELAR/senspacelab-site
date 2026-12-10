@@ -1,4 +1,4 @@
-/* GaindéLab v7 — revue de mission A4 of the Atelier (lot F3). docs/11_refonte_v7.md §5.2, R5 §8.6.
+/* SenSpaceLab v7 — revue de mission A4 of the Atelier (lot F3). docs/11_refonte_v7.md §5.2, R5 §8.6.
  * Action 'review' (Maj R): one printable format for a pupil and for an agency: cover, need, verification matrix (GLReq),
  * architecture, simulation results, lifetime, hypotheses (H), Journal de bord, methods and independence notice.
  * Printed by the browser (window.print, « Enregistrer en PDF »): @media print in studio-panels.css shows only the review.
@@ -110,7 +110,7 @@
     const hyp = sim.assumptions().map(a => '<tr><th scope="row">' + esc(a.label) + '</th><td>' + F().markH(fmtVal(a.value), 'hypothèse par défaut de la simulation') + '</td></tr>').join('');
     const faults = sim.faults.length ? sim.faults.map(f => esc((root.GLMissionSim.FAULTS[f.id] || f.id)) + ' à ' + fmtVal(f.atH, 1) + ' h').join(' ; ') : 'aucune';
     const mrows = mx.rows.map(r => '<tr data-status="' + r.status + '"><td>' + esc(r.id) + '</td><td>' + esc(r.text) + '</td><td>' + esc(r.method || '') + '</td><td class="num">' + (r.target != null ? esc(({ '<=': '≤', '>=': '≥' })[r.op] || r.op || '') + ' ' + fmtVal(r.target) + ' ' + esc(r.unit || '') : '–') + '</td><td class="num">' + (r.value != null ? fmtVal(r.value) + ' ' + esc(r.unit || '') : '–') + '</td><td class="num">' + (r.margin != null ? fmtVal(r.margin * 100, 0) + ' %' : '–') + '</td><td><span class="rv-st" data-st="' + r.status + '">' + esc(r.label) + '</span></td><td class="rv-proof">' + esc(r.proof || '') + '</td></tr>').join('');
-    const pg = (n, body) => '<section class="rv-page" aria-label="Page ' + n + '">' + body + '<footer class="rv-foot"><span>' + esc(name) + ' · variante ' + esc(variant) + ' · revue de mission</span><span>GaindéLab · projet indépendant, sans lien officiel avec l’ASES ni SENSAT</span><span>page ' + n + '</span></footer></section>';
+    const pg = (n, body) => '<section class="rv-page" aria-label="Page ' + n + '">' + body + '<footer class="rv-foot"><span>' + esc(name) + ' · variante ' + esc(variant) + ' · revue de mission</span><span>SenSpaceLab · projet indépendant, sans lien officiel avec l’ASES ni SENSAT</span><span>page ' + n + '</span></footer></section>';
 
     return pg(1, '<header class="rv-cover"><p class="rv-kicker">Revue de mission</p><h2 class="rv-title">' + esc(name) + '</h2>'
         + '<p class="rv-meta"><span class="status" data-status="' + status + '">' + esc(doc.label || KIND_LABEL[kind] || 'Conçue sur cet appareil') + '</span> Variante ' + esc(variant) + ' · éditée le ' + longDate(today) + (doc.author ? ' · ' + esc(doc.author) : '') + '</p>'
@@ -127,7 +127,7 @@
       + pg(3, '<h3>6. Journal de bord</h3><div class="rv-book">' + bookHtml + '</div>'
         + '<h3>7. Hypothèses (H)</h3><p class="rv-small">Valeurs que le dossier ne donne pas : la simulation prend ces valeurs par défaut. À remplacer par des valeurs sourcées.</p><table class="rv-table rv-kv"><tbody>' + hyp + '</tbody></table>'
         + '<h3>8. Méthodes et sources</h3><p class="rv-small">Moteurs : GLMissionSim (simulation de vol, tests/unit/missionsim.test.js), GLReq (exigences, tests/unit/requirements.test.js), GLLifetime (durée de vie, formules du service australien de météo de l’espace, tests/unit/lifetime.test.js), GLThermal (un nœud, tests/unit/thermal.test.js). Chaque moteur a sa fiche sur la page Méthode du site, avec formules, domaine de validité et sources. Marques : S source, C calcul, H hypothèse.</p>'
-        + '<p class="rv-small">GaindéLab est un projet éducatif indépendant, sans lien officiel avec l’Agence sénégalaise d’études spatiales (ASES) ni avec SENSAT. ' + (kind === 'imagined' ? 'Cette mission est un projet imaginé.' : kind === 'student' ? 'Cette mission a été conçue sur cet appareil.' : '') + '</p>');
+        + '<p class="rv-small">SenSpaceLab est un projet éducatif indépendant, sans lien officiel avec l’Agence sénégalaise d’études spatiales (ASES) ni avec SENSAT. ' + (kind === 'imagined' ? 'Cette mission est un projet imaginé.' : kind === 'student' ? 'Cette mission a été conçue sur cet appareil.' : '') + '</p>');
   }
 
   function open(ctx) {

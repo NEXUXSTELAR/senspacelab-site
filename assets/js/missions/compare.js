@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLMissionCompare: several missions side by side (lot E, agent E2). Plan §5.1 (Tableau, Comparer).
+/* SenSpaceLab v7 — GLMissionCompare: several missions side by side (lot E, agent E2). Plan §5.1 (Tableau, Comparer).
  * Contract (docs/v7/contrats-vague2.md): GLMissionCompare.mount(el, [missionId, ...], { onClose, onChange?(ids) }) -> { destroy() }
  * Same rule as the sheet: every number is computed by its engine when the table opens (C), or sourced (S), or a
  * hypothesis of an imagined project (H). For a real or announced mission an unpublished value reads « non publié »,
@@ -79,7 +79,7 @@
       const n = k => ch.filter(c => c.status === k).length;
       return { html: ['ok', 'warn', 'ko', 'na'].filter(k => n(k)).map(k => `<span class="ms-verdict" data-verdict="${k}">${n(k)} ${{ ok: n(k) > 1 ? 'tiennent' : 'tient', warn: 'limite', ko: 'échec', na: 'non vérifiable' + (n(k) > 1 ? 's' : '') }[k]}</span>`).join(' ') };
     } },
-    { id: 'rank', label: 'Classement GaindéLab (impact × faisabilité, sur 5)', cell: m => (m.rank && m.rank.impact ? { text: m.rank.impact + ' × ' + m.rank.feasibility, mark: 'H', note: 'appréciation éditoriale de GaindéLab (R4b), pas une mesure' } : NA('non classée')) },
+    { id: 'rank', label: 'Classement SenSpaceLab (impact × faisabilité, sur 5)', cell: m => (m.rank && m.rank.impact ? { text: m.rank.impact + ' × ' + m.rank.feasibility, mark: 'H', note: 'appréciation éditoriale de SenSpaceLab (R4b), pas une mesure' } : NA('non classée')) },
     { id: 'cost', label: 'Coût de référence', cell: m => { const c = (m.cost || [])[0]; return c && c.value != null ? { text: D().money(c.value, c.currency), mark: c.src ? 'S' : 'H', src: c.src, note: c.item } : NP; } },
     { id: 'unknowns', label: 'Ce qu’on ne sait pas', cell: m => ({ text: (m.unknowns || []).length + ' point' + ((m.unknowns || []).length > 1 ? 's' : '') + ' ouvert' + ((m.unknowns || []).length > 1 ? 's' : '') }) },
   ];
@@ -133,7 +133,7 @@
       if (rm) { list = list.filter(x => x !== rm.dataset.cmpRemove); change(); return; }
       if (e.target.closest('[data-cmp-close]') && o.onClose) { o.onClose(); return; }
       if (e.target.closest('[data-cmp-csv]')) {
-        const text = '﻿' + csv(), name = 'gaindelab-comparaison-' + list.join('-') + '.csv';
+        const text = '﻿' + csv(), name = 'senspacelab-comparaison-' + list.join('-') + '.csv';
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
         if (root.GLToast) root.GLToast.show({ title: 'Comparaison téléchargée (' + name + ')', state: 'success' });
       }

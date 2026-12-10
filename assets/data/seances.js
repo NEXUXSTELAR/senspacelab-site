@@ -1,9 +1,9 @@
-/* GaindéLab — Le Bureau du prof: one ready-made 55-minute lesson per défi (prof.html).
+/* SenSpaceLab — Le Bureau du prof: one ready-made 55-minute lesson per défi (prof.html).
  * The lesson content itself (bet, reality, why, "chez nous", recall) is read from data/defis.js; this file only adds
  * what the teacher needs around it. No dependency: loadable before or after defis.js, and from Node (tests/unit/annales.test.js).
  *
  * Curriculum links: ONLY chapters read in the official programmes published by the Office du Bac (texts checked on
- * 3/12/2026, see PROG). lien: 'direct' = the programme names the notion; 'propose' = a bridge suggested by GaindéLab.
+ * 3/12/2026, see PROG). lien: 'direct' = the programme names the notion; 'propose' = a bridge suggested by SenSpaceLab.
  * No official text was found online for the collège and for 2nde-1re sciences physiques: the page then says
  * « à relier au programme par vos soins ».
  *

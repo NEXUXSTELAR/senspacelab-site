@@ -103,7 +103,7 @@
   }
   // drag satellite A radially: its altitude follows (the slider too)
   const satA = () => { const { cx, cy, k } = geom(), r = (P.C.R_EARTH + state.hA) * k; return [cx + r * Math.cos(state.angA), cy - r * Math.sin(state.angA), cx, cy, k]; };
-  cv.addEventListener('pointerdown', e => { const b = cv.getBoundingClientRect(), [x, y] = satA(); if (Math.hypot(e.clientX - b.left - x, e.clientY - b.top - y) < 20) { state.drag = true; cv.setPointerCapture(e.pointerId); } });
+  cv.addEventListener('pointerdown', e => { const b = cv.getBoundingClientRect(), [x, y] = satA(); if (Math.hypot(e.clientX - b.left - x, e.clientY - b.top - y) < (S.grabRadius ? S.grabRadius(e, 20) : 20)) { state.drag = true; cv.setPointerCapture(e.pointerId); } });
   cv.addEventListener('pointermove', e => {
     const b = cv.getBoundingClientRect(), [x, y, cx, cy, k] = satA();
     if (!state.drag) { cv.style.cursor = Math.hypot(e.clientX - b.left - x, e.clientY - b.top - y) < 20 ? 'grab' : ''; return; }

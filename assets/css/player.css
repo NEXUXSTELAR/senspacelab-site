@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the mission Player (GLPlayer), its telemetry panel (GLTelemetry) and tracks (GLTracks).
+/* SenSpaceLab v7 — the mission Player (GLPlayer), its telemetry panel (GLTelemetry) and tracks (GLTracks).
  * Lot A (A3). Night surface only inside the frame; numbers in Plex Mono with tabular figures; no shadow, no glow,
  * no gradient in the interface (the only gradients are the physical rendering of the scene). Radius 0 for the scene.
  * S4 (4/12/2026): the scene breathes — pill and « Données » button on the scene, the panel next to it or under it. */
@@ -190,6 +190,23 @@
   .gl-track-value { display: none; }
   .gl-track-label small { display: none; }
   .gl-player-chip { padding: 0 8px; }
+}
+
+/* v8 phone pass (7/12/2026): on a touch screen every control of the Player is at least 44 px (WCAG 2.5.5) ; the
+   desktop sizes do not change. The scrub keeps its thin look and gets a 44 px touch band. */
+@media (pointer: coarse) {
+  .gl-player-btn, .gl-player-chip, .gl-player-rate, .gl-player-seg button { height: 44px; }
+  .gl-player-btn { width: 44px; }
+  .gl-player-data-btn { height: 44px; padding: 0 12px 0 10px; }
+  .gl-player-scrub { height: 44px; }
+  .gl-player-link { min-height: 44px; }
+  .gl-player-bar { gap: 4px; }
+  .gl-player[data-density="mini"] .gl-player-bar { min-height: 52px; }
+  .gl-track-mark::after { content: ""; position: absolute; inset: -11px -10px; }
+}
+@container player (max-width: 520px) {
+  /* phone: the separators give their width to the buttons */
+  .gl-player-sep { display: none; }
 }
 
 /* reduced motion: the scene is frozen at the clock's instant; panels update in place */

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Observer « le Sénégal vu d’en haut » (observer.html) and the enquêtes (enquete.html).
+/* SenSpaceLab v7 — Observer « le Sénégal vu d’en haut » (observer.html) and the enquêtes (enquete.html).
  * Software space of the shell (shell.css .gl-app): rail of calques, map or globe, inspector, timeline, status bar.
  * Rules: docs/DESIGN.md v7. Neutral space (ink trait). Real images and scenes: radius 0. Sand only for an open use. */
 
@@ -30,7 +30,8 @@
 .ob-row:hover { background: var(--surface-2); }
 .ob-row .ob-item { flex: 1; min-width: 0; min-height: 30px; padding: 0 6px; gap: 8px; }
 .ob-row .ob-item:hover { background: transparent; }
-.ob-row.is-active { background: var(--accent-tint); }
+.ob-row.is-active { background: var(--sp-observer-tint); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.ob-row.is-active .ob-item-t > span:first-child { font-weight: 600; }
 .ob-row.is-active .ob-item { background: transparent; box-shadow: none; color: var(--ink); }
 .ob-item.is-static { cursor: default; }
 .ob-item-t { display: flex; align-items: baseline; gap: 8px; flex: 1; min-width: 0; line-height: 18px; }
@@ -244,7 +245,7 @@
 }
 /* Overflow menu of the toolbar (phone): the hidden tools are reached from « Autres outils » */
 .ob-narrow { display: none !important; }
-.ob-app .ob-more-menu { position: fixed; top: 0; right: 8px; min-width: 220px; }
+.ob-app .ob-more-menu { position: fixed; top: 0; right: calc(8px + var(--safe-r)); min-width: 220px; }
 .ob-more-menu .ob-more-sep { height: 1px; margin: 4px 6px; background: var(--line); }
 .ob-more-menu [aria-checked="true"]::after, .ob-more-menu [aria-pressed="true"]::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 @media (max-width: 767px) {
@@ -364,4 +365,53 @@
  * the frise (and the readout of an enquête) stay above it, only the status bar goes under it */
 @media (max-width: 1023px) {
   .ob-app, .eq-app { padding-bottom: calc(64px - var(--status-h)); }
+}
+
+/* ------------------------------------------------------------------ touch screens and phones (pass v8, docs/journal_v8-espaces.md)
+ * A finger is the pointer: every control of the rail, the map and the frise offers 44 px (--tap). Nothing that is
+ * only shown on hover: the pin button and the detail of the active row are always visible. The mouse keeps 30 px rows. */
+@media (pointer: coarse) {
+  .ob-grp-t { height: var(--tap); }
+  .ob-grp-n, .ob-sub, .ob-item-t small, .ob-item-t small.ob-item-n, .ob-tick small, .ob-tick em { font-size: 12px; }
+  .ob-row .ob-item { min-height: var(--tap); }
+  .ob-eye, .ob-pinb, .ob-eye-sp { width: var(--tap); height: var(--tap); }
+  .ob-pinb { opacity: 1; color: var(--line-strong); }
+  .ob-pinb[aria-pressed="true"] { color: var(--ink); }
+  .ob-row.is-active .ob-item-t small { display: block; }
+  .ob-tbtn { height: var(--tap); }
+  .ob-zoom button { width: var(--tap); height: var(--tap); font-size: 22px; }
+  .ob-handle::after { left: -22px; width: 44px; height: 44px; margin-top: -22px; }
+  .ob-app { --timeline-h: 100px; }
+  .ob-time { grid-template-rows: var(--tap) minmax(0, 1fr); }
+  .ob-track { height: 52px; }
+  .ob-tick { height: 52px; width: var(--tap); margin-left: calc(var(--tap) / -2); }
+  .ob-tick i { top: 4px; width: 12px; height: 12px; margin-left: -6px; }
+  .ob-axis { top: 10px; }
+  .ob-tick > span { top: 22px; }
+  .ob-ctl .gl-input, .ob-insp .btn-sm { min-height: var(--tap); }
+  .ob-link { min-height: var(--tap); }
+  .ob-insp .gl-fold > summary, .eq-folds .gl-fold > summary { min-height: var(--tap); }
+  .eq-app .gl-crumb a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  /* enquête */
+  .eq-dates button, .eq-tools button { height: var(--tap); padding: 0 12px; font-size: 14px; }
+  .eq-table button { min-height: var(--tap); padding: 0 10px; font-size: 13px; }
+}
+/* landscape phone (844 × 390): the toolbar keeps only the essentials, like the portrait phone, and the frise shrinks */
+@media (max-height: 500px) and (max-width: 1023px) {
+  .ob-app .ob-wide { display: none !important; }
+  .ob-app .ob-narrow { display: inline-flex !important; }
+  .ob-app .gl-crumb { display: none; }
+  .ob-app { --timeline-h: 92px; }
+  .ob-app .gl-inspector { height: 86vh; }
+}
+/* phone toolbar with 44 px controls: tighter segments so that « Fiche » stays on screen down to 360 px */
+@media (max-width: 767px), (max-height: 500px) and (max-width: 1023px) {
+  .ob-app .gl-toolbar { gap: 2px; padding: 0 4px; }
+  .ob-app .gl-toolbar .gl-tool-sep { display: none; }
+  .ob-app .gl-seg > button { padding: 0 7px; }
+  .ob-app .gl-toolbar > .gl-seg + .gl-seg, .ob-app .gl-toolbar > .gl-tool-sep + .gl-seg { margin-left: 4px; }
+}
+@media (max-width: 380px) {
+  .ob-app .gl-seg > button { padding: 0 4px; }
+  .ob-app .gl-toolbar > .gl-seg + .gl-seg, .ob-app .gl-toolbar > .gl-tool-sep + .gl-seg { margin-left: 2px; }
 }

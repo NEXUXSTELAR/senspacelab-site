@@ -1,4 +1,4 @@
-/* GaindéLab v7 — small pure helpers used by the second half of the lessons (lot H, agent H2) and by their diagrams.
+/* SenSpaceLab v7 — small pure helpers used by the second half of the lessons (lot H, agent H2) and by their diagrams.
  * Each one only combines functions of the tested engines (GLPhysics, GLMission): no new physics, no constant typed
  * here except unit conversions. UMD: window.GLDiagramB (+ module.exports for tests/unit/pages-apprendre.test.js). */
 (function (root, factory) {

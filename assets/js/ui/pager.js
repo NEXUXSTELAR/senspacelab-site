@@ -1,4 +1,4 @@
-/* GaindéLab — "software" layout for reading pages (parcours, enseignants, métiers, Sénégal spatial, à propos).
+/* SenSpaceLab — "software" layout for reading pages (parcours, enseignants, métiers, Sénégal spatial, à propos).
  * The page stays one plain HTML document (without JS, and in print, everything is there). With JS:
  * the page header goes into a left rail with one button per <section id aria-labelledby>, and only the chosen
  * section is shown on the right, scrolling inside its own panel. #anchors inside a section open that section. */

@@ -1,4 +1,4 @@
-/* GaindéLab v7 — bench page of the mission sheet (lot E, agent E2). Internal, not linked.
+/* SenSpaceLab v7 — bench page of the mission sheet (lot E, agent E2). Internal, not linked.
  *   scene-lab-fiche.html?m=fleuve&d=recit|dossier&s=1..8   one sheet (GLMissionSheet)
  *   scene-lab-fiche.html?cmp=fleuve,gaal,gaindesat-1a      comparison (GLMissionCompare)
  * The address follows the sheet (history.replaceState), as missions.html does with &lecture= and &etape=.

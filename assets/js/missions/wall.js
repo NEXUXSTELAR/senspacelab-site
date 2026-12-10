@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLMissionsWall: the wall of cards of the Salle des missions (lot E, agent E1). Plan §5.1 (Things 3, Linear).
+/* SenSpaceLab v7 — GLMissionsWall: the wall of cards of the Salle des missions (lot E, agent E1). Plan §5.1 (Things 3, Linear).
  * One card per mission: status first, kind A/B/C, the problem in one sentence with its sourced figure, impact and
  * feasibility gauges (R4b §1), the AI image labelled for imagined projects only, « vérifié le ».
  *   GLMissionsWall.mount(el, ctx) -> { update(), destroy() }
@@ -51,7 +51,7 @@
     const wall = el.querySelector('[data-wall]');
     function update() {
       const ms = ctx.visible();
-      const groups = [['agency', 'Agence', 'Information publique seulement, datée et sourcée.'], ['gaindelab', 'GaindéLab', 'Projets imaginés pour apprendre : aucun n’est un projet officiel.'], ['mine', 'Les miennes', 'Conçues sur cet appareil, dans l’Atelier.']];
+      const groups = [['agency', 'Agence', 'Information publique seulement, datée et sourcée.'], ['senspacelab', 'SenSpaceLab', 'Projets imaginés pour apprendre : aucun n’est un projet officiel.'], ['mine', 'Les miennes', 'Conçues sur cet appareil, dans l’Atelier.']];
       wall.innerHTML = groups.map(([g, t, sub]) => {
         const list = ms.filter(m => m.group === g);
         if (!list.length) return '';

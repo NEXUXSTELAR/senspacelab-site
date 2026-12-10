@@ -1,4 +1,4 @@
-/* GaindéLab — « apprendre » pages: labo.html, cours.html, parcours.html, enseignants.html.
+/* SenSpaceLab — « apprendre » pages: labo.html, cours.html, parcours.html, enseignants.html.
    Rules: docs/DESIGN.md. Only base.css tokens; data colours only inside dark figures. */
 
 /* ---------------------------------------------------------------- page head */
@@ -488,3 +488,21 @@ a.pc-step-t:hover { text-decoration: underline; text-underline-offset: 3px; }
 .job-table tbody tr:hover { background: var(--surface); }
 .job-table .tag { font-weight: 500; border-color: var(--line); background: var(--surface); }
 .portrait h3 { font-family: var(--f-serif); font-weight: 400; letter-spacing: -0.01em; }
+
+/* ================================================================ pass v8, phones (parcours.html)
+ * The page title and its sections stay on the first screen: the rail lead is said again by « Par où commencer ».
+ * Every entry takes a finger: section tabs 44 px, a whole lesson row is the link. */
+@media (max-width: 767px) {
+  .body-parcours .pg-rail { padding: 12px 12px 4px; gap: 8px; }
+  .body-parcours .pg-rail > header .lead { display: none !important; }
+  .body-parcours .pg-view > section { padding-top: 16px !important; }
+  .pc-title { font-size: 26px; line-height: 32px; }
+  .pc-lead { margin-top: 10px; font-size: 17px; line-height: 26px; }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .body-parcours .pg-list { gap: 4px; }
+  .pc-step { position: relative; }
+  .pc-step a.pc-step-t::after { content: ''; position: absolute; inset: 0; }
+  .pc-doors a { min-height: 56px; }
+  .pc-list li a { display: inline-block; padding-block: 8px; }
+}

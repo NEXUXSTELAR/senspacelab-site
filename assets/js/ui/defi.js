@@ -1,4 +1,4 @@
-/* GaindéLab v6 — the défi engine: one loop for every notion.
+/* SenSpaceLab v6 — the défi engine: one loop for every notion.
  *   1 Je parie   (mandatory bet, "je ne sais pas" accepted, kept in the carnet)
  *   2 J’essaie   (the real simulation, embedded with ?embed=1; its challenges report back by postMessage)
  *   3 Je compare (your bet / what happened / why people think so)

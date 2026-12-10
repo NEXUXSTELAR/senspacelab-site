@@ -1,4 +1,4 @@
-/* GaindéLab v7 — parameter sweep of the Atelier (lot F3). docs/11_refonte_v7.md §5.2 « Analyses », R5 §8.7.
+/* SenSpaceLab v7 — parameter sweep of the Atelier (lot F3). docs/11_refonte_v7.md §5.2 « Analyses », R5 §8.7.
  * Action 'sweep': one parameter of the open variant across a range (altitude, battery, bit rate); each point is flown
  * one day (GLMissionSim, same seed), one point per slice so the page never freezes; three indicators drawn as curves
  * (and the lifetime, GLLifetime, for the altitude). A point can be applied to the variant (ctx.set, undoable).

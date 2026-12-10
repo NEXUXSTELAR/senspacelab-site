@@ -1,4 +1,4 @@
-/* GaindéLab v7 — the home page (lot D, agent D1). Plan docs/11_refonte_v7.md §4.1 to §4.7.
+/* SenSpaceLab v7 — the home page (lot D, agent D1). Plan docs/11_refonte_v7.md §4.1 to §4.7.
  *
  * Loading (budget: the first screen paints with the shell, this file, physics.js and three small data files; the
  * still image home.webp stands in for the 3D):
@@ -22,7 +22,8 @@
   const url = p => ROOT + p;
   const isStatic = html.classList.contains('static');
   const reduced = () => isStatic || (window.GLMotion && GLMotion.reduced ? GLMotion.reduced() : html.dataset.motion === 'reduced');
-  const narrow = () => window.innerWidth < 768;
+  // a phone, upright (< 768 px) or held sideways (touch screen, short window): the 3D of the first screen waits for a touch
+  const narrow = () => window.innerWidth < 768 || !!(window.matchMedia && matchMedia('(pointer: coarse) and (max-height: 500px)').matches);
   const NB = ' ', NNB = ' ';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fr = (v, d = 1) => Number(v).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/ |\s/g, NNB);
@@ -260,7 +261,16 @@
         imagined.map(m => `<li><a href="${esc(url('missions.html?m=' + m.id))}"><span class="status" data-status="imagined">Projet imaginé</span> <b>${esc(m.short)}</b> <span class="muted">· ${esc(m.title)}</span></a></li>`).join('') + '</ul>';
     }
     box.innerHTML = out;
+    fitNow();
   }
+  // v8: the « contenu à jour » label goes to the left of its line when it would pass the right edge (360 px phones)
+  function fitNow() {
+    const now = $('[data-gantt] .hm-g-now'), axis = $('[data-gantt] .hm-g-axis'); if (!now || !axis) return;
+    now.classList.remove('is-end');
+    const b = now.querySelector('b');
+    if (b && b.getBoundingClientRect().right > Math.min(axis.getBoundingClientRect().right, html.clientWidth) - 2) now.classList.add('is-end');
+  }
+  window.addEventListener('resize', fitNow);
   renderGantt();
 
   /* ================================================================== separators: the real ground track of 1A */
@@ -486,7 +496,7 @@
     if (!sec) { cube.sel = secId; syncToc(); return; }
     cube.sel = secId;
     const box = $('[data-part]');
-    const H = { mark: 'H', note: 'Ordre de grandeur générique choisi par GaindéLab pour cette maquette, pas une mesure d’un satellite réel.' };
+    const H = { mark: 'H', note: 'Ordre de grandeur générique choisi par SenSpaceLab pour cette maquette, pas une mesure d’un satellite réel.' };
     box.innerHTML = `<h3 class="hm-part-title">${esc(sec.num)} · ${esc(sec.title)}</h3>` + sec.parts.map(id => {
       const p = cube.parts.find(x => x.id === id); if (!p) return '';
       const rows = [];

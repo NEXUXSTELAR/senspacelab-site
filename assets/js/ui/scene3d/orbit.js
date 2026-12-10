@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/orbit.js : orbits for GLScene (lot A, agent A1). docs/v7/contrats.md §8.1.
+/* SenSpaceLab v7 — scene3d/orbit.js : orbits for GLScene (lot A, agent A1). docs/v7/contrats.md §8.1.
  *
  * Pure part (no DOM, no THREE; also loads in Node for tests/unit/scene-states.test.js):
  *   astro: jd(ms), gmst(ms) (IAU 1982, same as satellite.js gstime), sunEci(ms) (low-precision solar ephemeris,

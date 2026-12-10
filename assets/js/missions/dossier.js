@@ -1,4 +1,4 @@
-/* GaindéLab v7 — GLMissionDossier: the Dossier reading of a mission sheet (lot E, agent E2).
+/* SenSpaceLab v7 — GLMissionDossier: the Dossier reading of a mission sheet (lot E, agent E2).
  * Contract (docs/v7/contrats-vague2.md):
  *   GLMissionDossier.rows(mission) -> [{ group, label, value, unit, mark: 'S'|'C'|'H'|'R'|'NP', method, src, checked, ... }]
  *   GLMissionDossier.csv(rows)     -> string (semicolon separated, decimal comma, RFC 4180 quoting)

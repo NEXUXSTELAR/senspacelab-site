@@ -1,4 +1,4 @@
-/* GaindéLab v7 — Guided mode of the Atelier (window.GLStudioGuided). Lot F1. Plan §5.2, R5 §8.9 (façon Brilliant).
+/* SenSpaceLab v7 — Guided mode of the Atelier (window.GLStudioGuided). Lot F1. Plan §5.2, R5 §8.9 (façon Brilliant).
  * Seven scenes; each screen asks one question, offers one setting and gives one answer computed by the engines; a check
  * question waits in a folded section (« Vérifie que tu as compris »):
  *   1 Le problème · 2 L’œil · 3 L’orbite · 4 L’énergie · 5 La radio · 6 La vie · 7 Lancement et impact.
@@ -11,7 +11,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const G = () => root.GLStudio, S = () => root.GLStudioModel;
   const MOD_SCENE = { need: 0, req: 0, payload: 1, orbit: 2, power: 3, thermal: 3, adcs: 1, obc: 4, radio: 4, ground: 4, life: 5, cost: 6, risks: 6, impact: 6 };
-  const KEY = 'gaindelab.atelier.guide';
+  const KEY = 'senspacelab.atelier.guide';
   let idx = 0, last = '', lastSel = null, answers = {}, wired = false;
   try { idx = Math.max(0, Math.min(6, Number(sessionStorage.getItem(KEY)) || 0)); } catch (e) { /* */ }
 

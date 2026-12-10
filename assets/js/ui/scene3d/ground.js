@@ -1,4 +1,4 @@
-/* GaindéLab v7 — scene3d/ground.js : generic ground stations built in code for three.js r158 (lot A, agent A2).
+/* SenSpaceLab v7 — scene3d/ground.js : generic ground stations built in code for three.js r158 (lot A, agent A2).
  * Plan docs/11_refonte_v7.md §9.1 and §9.3 (4) ; contract docs/v7/contrats.md §8.1 (setStations, kind 'yagi' | 'dish').
  *
  *   const st = GLGroundModel.create(THREE, { kind: 'yagi'|'dish', minElDeg: 10, quality, reduced, sky: false, satellite: true, coneRadius: 10 })

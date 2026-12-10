@@ -1,4 +1,4 @@
-/* GaindéLab v7 — templates of the Atelier (GLStudioTemplates). Plan §5.2 « Gabarits », R5 §7.
+/* SenSpaceLab v7 — templates of the Atelier (GLStudioTemplates). Plan §5.2 « Gabarits », R5 §7.
  * Classic <script> (window.GLStudioTemplates) and CommonJS (tests/unit/studio-model.test.js).
  * Built from the data (window.GL_MISSIONS: agency sheets of lot C1 with their `reconstruction`, imagined projects of C2 with
  * their `studio` file) and from GLMission.PRESETS as a fallback. Every template opens viable (GLMission.evaluate, test).
@@ -7,7 +7,7 @@
  * MANGROVES, blank page.
  *
  *   GLStudioTemplates.list(env) -> [{ id, title, subtitle, kind, label, line }]
- *   GLStudioTemplates.build(id, env, { now }) -> gaindelab.mission/2 doc (id = template id) | null
+ *   GLStudioTemplates.build(id, env, { now }) -> senspacelab.mission/2 doc (id = template id) | null
  *   GLStudioTemplates.resolve(id) -> canonical id ('constellation' -> 'constellation-securite', '1a' -> 'gaindesat-1a'…)
  *   env = { GL_MISSIONS, GLMission, GLStudioModel }
  */

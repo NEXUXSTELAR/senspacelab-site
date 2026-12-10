@@ -1,4 +1,4 @@
-/* GaindéLab — L’Établi: hands-on experiments with cheap material (etabli.html, experience.html?id=…).
+/* SenSpaceLab — L’Établi: hands-on experiments with cheap material (etabli.html, experience.html?id=…).
  * Load after js/core/physics.js and js/core/etabli.js: figures shown in texts are computed there (tested).
  *
  * Schema of an experiment:
@@ -340,6 +340,6 @@
   const ORDER = ['ballon', 'ficelle', 'bouteille', 'ecrou', 'feuille', 'radio-alu', 'cellule', 'gnomon', 'fusee-eau', 'lampe-binaire', 'parabole', 'ficelles'];
   L.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
-  root.GL_ETABLI = { list: L, byId: Object.fromEntries(L.map(x => [x.id, x])), villes: VILLES, KEY: 'gaindelab.etabli' };
+  root.GL_ETABLI = { list: L, byId: Object.fromEntries(L.map(x => [x.id, x])), villes: VILLES, KEY: 'senspacelab.etabli' };
   if (typeof module === 'object' && module.exports) module.exports = root.GL_ETABLI;
 })(typeof window !== 'undefined' ? window : globalThis);

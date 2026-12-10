@@ -1,4 +1,4 @@
-/* GaindéLab — L'Établi (etabli.html, experience.html). Direction « relevé de terrain » :
+/* SenSpaceLab — L'Établi (etabli.html, experience.html). Direction « relevé de terrain » :
  * planches au trait, cotes, cartouche de dessin technique. Colours: tokens of base.css only. */
 
 /* ---------- line drawings ---------- */
@@ -240,3 +240,9 @@
 .et-cart dd { font-size: 13px; }
 @media (max-width: 1023px) { .et-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .et-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* touch screens (pass v8): fields and the floor filter at 44 px, 16 px text (no zoom on focus) */
+@media (pointer: coarse) {
+  .et-fe select, .et-in input, .et-in select { height: var(--tap); font-size: 16px; }
+  .et-nextprev a, .et-meta a.link { display: inline-flex; align-items: center; min-height: var(--tap); }
+}

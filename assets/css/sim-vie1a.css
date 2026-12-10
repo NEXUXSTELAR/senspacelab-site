@@ -1,4 +1,4 @@
-/* GaindéLab v7 — « La vie de GaindéSat-1A » (agent G2).
+/* SenSpaceLab v7 — « La vie de GaindéSat-1A » (agent G2).
  * « Courbe »: light field-survey sheet, the chart is a technical drawing (thin grid, dimension lines with arrows and values).
  * « En orbite »: the shared GLScene (night) over the sheet, or a to-scale flat drawing. Ink = data, --mine = the cursor
  * (the object the student moves), --ko = the student's bet (always dashed). Common parts: sims-signal.css (.ins-*). */
@@ -59,9 +59,9 @@
 .v1f-lab { fill: var(--n-text-2); font: 400 11px var(--f-mono); }
 
 @media (max-width: 1023px) {
-  .v1-scene { padding: 8px 12px 72px; gap: 6px; }
+  .v1-scene { padding: 8px 12px; gap: 6px; }
   .v1-chart { min-height: 200px; }
-  .v1-globe { bottom: calc(var(--v1-ctrl-h, 100px) + 64px); }
+  .v1-svg { touch-action: pan-y; }
   .v1-globe-note { left: 12px; right: 12px; font-size: 12px; line-height: 16px; }
   .v1-app .gl-crumb, .v1-app [data-sim-prev], .v1-app [data-sim-next], .v1-app .gl-toolbar .gl-tool-sep { display: none; }
 }

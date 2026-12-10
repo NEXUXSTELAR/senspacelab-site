@@ -1,4 +1,4 @@
-/* GaindéLab v7 — « Suis GaindéSat-1A » (agent G2): night map (d3, equirectangular) in the canvas, time line below,
+/* SenSpaceLab v7 — « Suis GaindéSat-1A » (agent G2): night map (d3, equirectangular) in the canvas, time line below,
  * city, passes, sky plot and altitude chart in the inspector. Common instrument parts: sims-signal.css (.ins-*). */
 
 /* ---- scene: the map keeps the aspect ratio of its view, centred in the canvas */
@@ -91,8 +91,7 @@ html.expert .gs-expert.expert-only { display: block; }
   .gs-map-wrap { inset: 34px 8px 56px; }
   .gs-timeline { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 8px 12px 6px; }
   .gs-legend { display: none; }
-  .gs-tag { font-size: 11px; padding: 1px 6px; transform: translate(9px, -50%); }
+  .gs-tag { font-size: 12px; padding: 1px 6px; transform: translate(9px, -50%); }
   .gs-app .gs-speed { display: none; }
 }
-@media (max-width: 1023px) { .gs-app .gs-timeline { margin-bottom: 64px; } }
 @media (max-width: 1023px) { .gs-app .gl-crumb, .gs-app [data-sim-prev], .gs-app [data-sim-next], .gs-app .gl-toolbar .gl-tool-sep { display: none; } }
