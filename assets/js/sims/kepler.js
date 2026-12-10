@@ -27,6 +27,7 @@
 
   const state = { hA: 567, hB: 21400, inc: 0, compare: false, angA: 0, angB: 0, rot: 0, t: 0, playing: !reduced(), speedI: 0, scale: 0, drag: false };
   let ctl = null, s3 = null;
+  let fit = null, ctx = null; // déclarés avant le premier update() : en mouvement réduit, draw() part dès l'initialisation
 
   /* ---- controls */
   const res = $('[data-result]'), big = $('[data-result-big]'), txt = $('[data-result-text]');
@@ -68,7 +69,6 @@
 
   /* ---- 2D: view from the North pole */
   const cv = $('[data-kepler-canvas]');
-  let fit = null, ctx = null;
   fit = S.fitCanvas(cv, () => draw());
   ctx = fit.ctx;
   const geom = () => {

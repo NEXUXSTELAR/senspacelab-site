@@ -77,8 +77,9 @@
 .en-split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 @media (max-width: 1023px) { .en-split { grid-template-columns: 1fr; } }
 .en-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
-.en-steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); color: var(--ink-2); font-size: var(--t-dense); line-height: 22px; }
-.en-steps li::before { content: counter(s); font-family: var(--f-mono); font-size: 13px; color: var(--ink); }
+/* bloc, pas grille : le texte d'une étape mêle <b>, texte et <code>, qui devenaient chacun une cellule (un mot par ligne) */
+.en-steps li { counter-increment: s; position: relative; padding-left: 28px; color: var(--ink-2); font-size: var(--t-dense); line-height: 22px; }
+.en-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; font-family: var(--f-mono); font-size: 13px; color: var(--ink); }
 .en-steps li b { color: var(--ink); }
 .en-facts { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
 .en-facts > div { padding: 10px 16px; border-top: 1px solid var(--line); display: grid; gap: 2px; }

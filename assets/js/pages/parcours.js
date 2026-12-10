@@ -117,15 +117,7 @@
     $('[data-c-reset]').disabled = P.count() === 0 && P.xp === 0;
   }
   const say = t => { $('[data-c-msg]').textContent = t; };
-  $('[data-c-export]').addEventListener('click', () => {
-    const blob = new Blob([P.export()], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `senspacelab-carnet-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    say('Carnet téléchargé : garde ce fichier pour le montrer à ton professeur.');
-  });
+  // la sauvegarde passe par Moi > Réglages (« Enregistrer le fichier ») : seul fichier que le site sait recharger
   const box = $('[data-c-confirm]'), resetBtn = $('[data-c-reset]');
   const openConfirm = open => { box.hidden = !open; resetBtn.setAttribute('aria-expanded', String(open)); if (open) $('[data-c-no]').focus(); };
   resetBtn.addEventListener('click', () => { say(''); openConfirm(box.hidden); });
