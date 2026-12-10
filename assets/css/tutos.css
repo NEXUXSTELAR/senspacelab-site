@@ -1,0 +1,26 @@
+/* SenSpaceLab — liste des tutos PDF (page Tutos et accueil). Une ligne par tuto : vignette de la couverture,
+ * espace (carré de sa teinte, posée par [data-space] dans tokens.css), titre, poids, deux actions. */
+.tt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.tt-item { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); align-items: start; }
+.tt-item:last-child { border-bottom: 1px solid var(--line); }
+.tt-thumb { display: block; border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--surface); }
+.tt-thumb img { display: block; width: 100%; height: auto; }
+.tt-thumb:hover { border-color: var(--tint); }
+.tt-space { display: flex; align-items: center; gap: 8px; font-size: var(--t-small); line-height: var(--lh-small); font-weight: 500; color: var(--tint); }
+.tt-sq { width: 8px; height: 8px; background: var(--tint); flex: none; }
+.tt-title { font-family: var(--f-serif); font-weight: 500; font-size: var(--t-section); line-height: var(--lh-section); margin: 4px 0 6px; }
+.tt-sub { color: var(--ink-2); max-width: 44em; }
+.tt-meta { margin-top: 8px; font-family: var(--f-mono); font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.tt-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+@media (max-width: 640px) { .tt-item { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; } .tt-title { font-size: 20px; line-height: 26px; } }
+@media (max-width: 767px), (pointer: coarse) { .tt-acts .btn { min-height: 44px; } }
+/* page Tutos */
+.tt-head { padding-block: var(--s-9) var(--s-7); }
+.tt-head .ed-lead { margin-top: 16px; }
+.tt-page { padding-bottom: var(--s-9); }
+.tt-note { margin-top: 24px; color: var(--ink-3); font-size: var(--t-dense); line-height: var(--lh-dense); max-width: 44em; }
+@media (max-height: 760px) { .tt-head { padding-block: var(--s-7) var(--s-6); } }
+/* accueil */
+.hm-tutos { padding-bottom: 120px; }
+.hm-tutos .tt-more { margin-top: 20px; }
+@media (max-width: 767px) { .hm-tutos { padding-bottom: 72px; } }
